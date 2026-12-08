@@ -1,5 +1,35 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head>
+<script id="lm-timergen">
+/* Level menu: timer generations. Timeouts/intervals scheduled before a jump are dropped after it,
+   so an old level can never change the new one. Campfire Rescue's crackle sound is restarted after a jump. */
+(function(){
+  if(window.__lmT) return;
+  const oST=window.setTimeout.bind(window), oSI=window.setInterval.bind(window);
+  const oCI=window.clearInterval.bind(window);
+  let gen=0; const ivs=[];
+  window.setTimeout=function(fn,ms){
+    if(typeof fn!=='function') return oST.apply(null,arguments);
+    const a=Array.prototype.slice.call(arguments,2), g=gen;
+    return oST(function(){ if(g===gen) return fn.apply(null,a); },ms);
+  };
+  window.setInterval=function(fn,ms){
+    if(typeof fn!=='function') return oSI.apply(null,arguments);
+    const a=Array.prototype.slice.call(arguments,2), g=gen;
+    const id=oSI(function(){ if(g===gen) return fn.apply(null,a); },ms);
+    ivs.push({id:id,g:g});
+    return id;
+  };
+  window.__lmT={
+    bump(){
+      gen++;
+      for(let i=ivs.length-1;i>=0;i--){ const e=ivs[i];
+        if(e.g!==gen){ oCI(e.id); ivs.splice(i,1); } }
+    }
+  };
+})();
+</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Animals Know</title>
 <style>
@@ -165,4 +195,155 @@ $('again').onclick=()=>{sfx('click');start(li)};$('next').onclick=()=>{sfx('clic
 })();
 
 </script>
+<style id="lm-style">
+#lmBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:2px solid rgba(255,255,255,.75);
+ background:linear-gradient(180deg,#ffb13b,#ff7a1a);color:#fff;font-family:'Fredoka','Baloo 2','Trebuchet MS',system-ui,sans-serif;font-weight:700;
+ font-size:clamp(12px,2.2vmin,22px);line-height:1;padding:.45em .85em;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.25);
+ white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.25);flex:none}
+#lmBtn:hover{filter:brightness(1.08)}
+#lmBtn.lm-fixed{position:fixed;z-index:99990}
+#lmBtn .lm-ic{font-size:1.05em}
+#lmPanel{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(5,8,25,.55);backdrop-filter:blur(2px);
+ font-family:'Fredoka','Baloo 2','Trebuchet MS',system-ui,sans-serif}
+#lmPanel.lm-open{display:flex}
+#lmCard{background:#fffaf0;color:#2b2340;border:5px solid #ffb13b;border-radius:26px;box-shadow:0 12px 0 rgba(0,0,0,.25);
+ width:min(92vw,560px);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+#lmCard.lm-wide{width:min(96vw,900px)}
+#lmHead{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:linear-gradient(180deg,#ffe3b0,#ffd08a);font-weight:800;font-size:clamp(18px,3.6vmin,30px)}
+#lmClose{border:0;background:rgba(0,0,0,.12);color:#2b2340;border-radius:50%;width:1.6em;height:1.6em;font-size:clamp(16px,3vmin,26px);cursor:pointer;line-height:1;font-weight:800}
+#lmBody{padding:14px 16px 16px;overflow:auto}
+.lm-list{display:flex;flex-direction:column;gap:10px}
+.lm-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid #e8d7b8;background:#fff;border-radius:18px;padding:10px 14px;cursor:pointer;
+ font:inherit;color:inherit;transition:transform .12s}
+.lm-item:hover{transform:scale(1.015);border-color:#ffb13b}
+.lm-item.lm-cur{border-color:#22b14c;background:#eefbea}
+.lm-num{flex:none;width:1.9em;height:1.9em;border-radius:50%;background:#ff8a1f;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,3.2vmin,26px)}
+.lm-item.lm-cur .lm-num{background:#22b14c}
+.lm-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lm-name{font-weight:800;font-size:clamp(16px,3.2vmin,26px)}
+.lm-desc{font-size:clamp(12px,2.3vmin,18px);color:#6b5b7a}
+.lm-here{margin-left:auto;font-size:clamp(11px,2vmin,16px);font-weight:800;color:#22b14c;white-space:nowrap}
+.lm-sec{margin:14px 0 8px;font-weight:800;font-size:clamp(13px,2.5vmin,20px);color:#8a5a1a;text-transform:uppercase;letter-spacing:.04em}
+.lm-sec:first-child{margin-top:0}
+.lm-actions{display:flex;flex-wrap:wrap;gap:10px}
+.lm-act{flex:1 1 auto;border:3px solid #e8d7b8;background:#fff;border-radius:16px;padding:10px 14px;cursor:pointer;font:inherit;font-weight:800;font-size:clamp(14px,2.8vmin,22px);color:inherit}
+.lm-act:hover{border-color:#ffb13b}
+.lm-act.lm-cur{border-color:#22b14c;background:#eefbea}
+.lm-grid{display:grid;gap:6px}
+.lm-grid .lm-cat{background:#3b4cc0;color:#fff;border-radius:10px;padding:6px 4px;font-weight:800;text-align:center;font-size:clamp(11px,2.1vmin,17px);display:flex;align-items:center;justify-content:center;min-height:2.4em;line-height:1.1}
+.lm-tile{border:0;border-radius:10px;background:linear-gradient(180deg,#4f7cff,#2a4fd6);color:#ffe066;font:inherit;font-weight:800;font-size:clamp(15px,3vmin,26px);cursor:pointer;min-height:2.1em;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.lm-tile:hover{filter:brightness(1.1)}
+.lm-tile.lm-used{background:#9aa3b8;color:#eef;text-decoration:line-through}
+.lm-tile.lm-cur{outline:4px solid #ff8a1f}
+.lm-note{margin-top:8px;font-size:clamp(11px,2vmin,15px);color:#6b5b7a;text-align:center}
+.lm-squares{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.lm-sq{border:3px solid rgba(0,0,0,.12);border-radius:12px;min-height:2.6em;cursor:pointer;font:inherit;font-weight:800;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:4px 2px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.lm-sq small{font-size:.6em;opacity:.9}
+.lm-sq .lm-tok{font-size:.8em;letter-spacing:1px}
+.lm-sq:hover{filter:brightness(1.1)}
+.lm-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:clamp(11px,2vmin,15px);color:#4a3f5a}
+.lm-legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-2px;margin-right:4px}
+</style>
+<script id="lm-ui">
+(function(){
+  if(window.LevelMenu) return;
+  const LM={cfg:null};
+  function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function click(){try{window.SFX&&SFX.click&&SFX.click()}catch(e){}}
+  LM.build=function(){
+    if(document.getElementById('lmBtn')) return;
+    const b=el('button','','<span class="lm-ic">☰</span><span>Levels</span>');b.id='lmBtn';b.type='button';b.title='Switch level';
+    const p=el('div');p.id='lmPanel';
+    p.innerHTML='<div id="lmCard"><div id="lmHead"><span id="lmTitle">Levels</span><button id="lmClose" type="button" aria-label="Close">✕</button></div><div id="lmBody"></div></div>';
+    document.body.appendChild(p);
+    const c=LM.cfg;
+    if(c.buttonText) b.querySelector('span:last-child').textContent=c.buttonText;
+    const pl=c.place||{};
+    if(pl.into){
+      const host=document.querySelector(pl.into);
+      if(host){
+        if(pl.cls) b.classList.add(pl.cls);
+        if(pl.css) Object.assign(b.style, pl.css);
+        let ref=null;
+        if(pl.before){ for(const sel of [].concat(pl.before)){ ref=host.querySelector(sel); if(ref) break; } }
+        if(pl.after){ const a=host.querySelector(pl.after); host.insertBefore(b, a?a.nextSibling:null); }
+        else host.insertBefore(b, ref);
+      } else { b.classList.add('lm-fixed'); document.body.appendChild(b); }
+    } else {
+      b.classList.add('lm-fixed');
+      Object.assign(b.style, pl.css||{top:'10px',left:'10px'});
+      document.body.appendChild(b);
+    }
+    b.addEventListener('click',e=>{e.stopPropagation();click();LM.open();});
+    p.addEventListener('click',e=>{ if(e.target===p) LM.close(); });
+    p.querySelector('#lmClose').addEventListener('click',()=>{click();LM.close();});
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') LM.close(); });
+  };
+  LM.open=function(){ LM.render(); document.getElementById('lmPanel').classList.add('lm-open'); };
+  LM.close=function(){ const p=document.getElementById('lmPanel'); if(p) p.classList.remove('lm-open'); };
+  LM.isOpen=function(){ const p=document.getElementById('lmPanel'); return !!p && p.classList.contains('lm-open'); };
+  LM.render=function(){
+    const c=LM.cfg, body=document.getElementById('lmBody');
+    document.getElementById('lmTitle').textContent=c.title||'Levels';
+    document.getElementById('lmCard').classList.toggle('lm-wide', !!c.wide);
+    body.innerHTML='';
+    (c.sections||[]).forEach(sec=>{
+      if(sec.label) body.appendChild(el('div','lm-sec',sec.label));
+      if(sec.type==='list'){
+        const list=el('div','lm-list');
+        const cur=sec.current?sec.current():null;
+        sec.items().forEach(it=>{
+          const b=el('button','lm-item'+(it.id===cur?' lm-cur':''));b.type='button';
+          b.innerHTML='<span class="lm-num">'+it.num+'</span><span class="lm-txt"><span class="lm-name">'+it.name+'</span>'+(it.desc?'<span class="lm-desc">'+it.desc+'</span>':'')+'</span>'+(it.id===cur?'<span class="lm-here">▶ here</span>':'');
+          b.addEventListener('click',()=>{click();LM.close();sec.go(it.id);});
+          list.appendChild(b);
+        });
+        body.appendChild(list);
+      } else if(sec.type==='actions'){
+        const row=el('div','lm-actions');
+        const cur=sec.current?sec.current():null;
+        sec.items().forEach(it=>{
+          const b=el('button','lm-act'+(it.id===cur?' lm-cur':''),it.name);b.type='button';
+          b.addEventListener('click',()=>{click();LM.close();sec.go(it.id);});
+          row.appendChild(b);
+        });
+        body.appendChild(row);
+      } else if(sec.type==='board'){
+        body.appendChild(sec.render());
+      }
+    });
+  };
+  LM.bump=function(){ if(window.__lmT) window.__lmT.bump(); };
+  LM.init=function(cfg){ LM.cfg=cfg; if(document.body) LM.build(); else document.addEventListener('DOMContentLoaded',LM.build); };
+  window.LevelMenu=LM;
+})();
+</script>
+
+<script id="lm-game">
+(function(){
+  const isOn=id=>$(id).classList.contains('on');
+  function jump(id){
+    LevelMenu.bump();
+    clearT();
+    document.querySelectorAll('.float').forEach(f=>f.remove());
+    if(id==='start'){ li=0; setTop(); show('start'); return; }
+    start(+id);
+  }
+  function current(){
+    if(isOn('start')) return 'start';
+    if(isOn('end')) return null;
+    return String(li);
+  }
+  const items=LV.map((l,i)=>({id:String(i),num:i+1,name:l.name,desc:l.desc}));
+  LevelMenu.init({
+    title:'Levels',
+    place:{into:'.top', before:['#muteBtn','#sfxMute'], cls:'pill'},
+    sections:[
+      {type:'list', current:current, go:jump, items:()=>items},
+      {type:'actions', current:current, go:jump, items:()=>[{id:'start',name:'🏠 Start screen'}]}
+    ]
+  });
+})();
+</script>
+
 </body></html>
