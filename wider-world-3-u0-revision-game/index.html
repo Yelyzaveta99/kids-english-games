@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The revision game</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Nunito","Poppins","Segoe UI",system-ui,sans-serif;background:#fdf0f5;color:#2b3a4a}
+button{font:inherit;cursor:pointer}
+#logo{position:fixed;right:12px;bottom:8px;font-size:13px;font-weight:800;letter-spacing:.5px;color:#d62870;opacity:.55;z-index:50;pointer-events:none}
+#menuBtn{position:fixed;top:10px;left:10px;z-index:60;border:0;border-radius:999px;background:#ffb13b;color:#fff;font-weight:800;font-size:18px;padding:9px 16px;box-shadow:0 4px 0 #c97f14;display:none}
+#sfxMute{position:fixed;bottom:10px;left:10px;z-index:99999;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:rgba(20,30,60,.55);color:#fff;font-size:22px;padding:0}
+.screen{display:none;min-height:100%;padding:16px}
+.screen.on{display:block}
+h1{margin:0;color:#d62870;font-size:clamp(30px,5vw,56px);text-align:center}
+.sub{text-align:center;font-size:20px;margin:6px 0 20px;color:#52657a;font-weight:700}
+.big{display:block;margin:10px auto;border:0;border-radius:22px;background:#d62870;color:#fff;font-weight:800;font-size:26px;padding:16px 34px;box-shadow:0 6px 0 #9c1b52}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #9c1b52}
+.names{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px}
+.names input{font:inherit;font-weight:800;font-size:20px;padding:10px 14px;border-radius:14px;border:3px solid #f0c5d9;width:210px;text-align:center}
+.jump{max-width:760px;margin:18px auto 0;text-align:center}
+.jump h3{margin:8px 0;color:#52657a}
+.jgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.jgrid button{border:3px solid;border-radius:14px;padding:8px 4px;font-weight:800;font-size:15px;background:#fff;line-height:1.15}
+.jgrid .g,.cell.g{background:#cdeacd;border-color:#64af6e}.jgrid .y,.cell.y{background:#fff1af;border-color:#e8c432}.jgrid .b,.cell.b{background:#c4e2fa;border-color:#4696d7}.jgrid .s,.cell.s{background:#b03c8c;border-color:#7e2a63;color:#fff}
+.game{display:none;max-width:1250px;margin:0 auto;gap:18px;align-items:flex-start;justify-content:center;flex-wrap:wrap;padding-top:46px}
+.game.on{display:flex}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;width:min(92vw,640px);background:#f8dbe8;padding:10px;border-radius:22px}
+.cell{position:relative;border:4px solid;border-radius:16px;aspect-ratio:1/0.88;padding:4px 4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(10px,1.7vw,15px);line-height:1.1;cursor:default}
+.cell .num{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:#d62870;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.cell.s .num{background:#7e1e64}
+.tokens{display:flex;gap:3px;margin-top:3px;min-height:22px}
+.tok{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);animation:pop .35s}
+.t0{background:#e5453a}.t1{background:#2b7de0}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.panel{width:min(92vw,470px);background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 20px rgba(214,40,112,.18)}
+.turn{font-size:24px;font-weight:800;text-align:center;margin-bottom:8px}
+.turn .dot{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-3px;margin-right:6px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.die{font-size:92px;text-align:center;line-height:1;height:100px}
+.die.roll{animation:shake .5s}
+@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(-18deg) scale(1.1)}50%{transform:rotate(16deg)}75%{transform:rotate(-10deg)}100%{transform:rotate(0)}}
+.card{margin:8px 0;border:5px solid;border-radius:20px;padding:14px;font-size:22px;font-weight:800;text-align:center;min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.card .cn{font-size:15px;opacity:.7}
+.ans{display:none;margin-top:10px;background:rgba(255,255,255,.8);border-radius:12px;padding:8px 10px;font-size:17px;font-weight:700;color:#2b3a4a}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;border-radius:16px;font-weight:800;font-size:20px;padding:12px 20px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn.roll{background:#d62870}.btn.chk{background:#1f8fa0}.btn.ok{background:#2fb36b}.btn.no{background:#e5453a}
+.btn:disabled{opacity:.35;cursor:default}
+.msg{min-height:26px;text-align:center;font-weight:800;color:#d62870;font-size:19px;margin-top:6px}
+.win{position:fixed;inset:0;background:rgba(253,240,245,.96);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:70;text-align:center}
+.win.on{display:flex}.win .trophy{font-size:120px}
+</style></head><body>
+<button id="menuBtn" type="button">☰ Menu</button>
+<div id="logo">MovaLand</div>
+
+<div class="screen on" id="menu">
+  <h1>The revision game</h1>
+  <div class="sub">Starter Unit · play with your teacher</div>
+  <div class="names"><input id="n0" value="You" maxlength="14" aria-label="Player 1"><input id="n1" value="Teacher" maxlength="14" aria-label="Player 2"></div>
+  <button class="big" id="playBtn" type="button">🎲 Play</button>
+  <div class="jump"><h3>Teacher: open any square</h3><div class="jgrid" id="jgrid"></div></div>
+</div>
+
+<div class="game" id="game">
+  <div class="board" id="board"></div>
+  <div class="panel">
+    <div class="turn" id="turn"></div>
+    <div class="die" id="die">🎲</div>
+    <div class="row"><button class="btn roll" id="rollBtn" type="button">Roll the die</button></div>
+    <div class="card" id="card"><div class="cn">Roll the die to start!</div></div>
+    <div class="ans" id="ans"></div>
+    <div class="row"><button class="btn chk" id="chkBtn" type="button" disabled>🔍 Check</button><button class="btn ok" id="okBtn" type="button" disabled>✔ Got it</button><button class="btn no" id="noBtn" type="button" disabled>✘ Not this time</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+<div class="win" id="win"><div class="trophy">🏆</div><h1 id="winTxt">You win!</h1><button class="big" id="againBtn" type="button">Play again</button></div>
+
+<script>/* ===== Light sound effects (Web Audio API, no files, no voice) ===== */
+(function(){
+  if(window.SFX && window.SFX.__v) return;
+  let AC=null, master=null, unlocked=false, muted=false;
+  try{ muted = localStorage.getItem('lessonGameMuted')==='1'; }catch(e){}
+  function ctx(){
+    if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
+      AC=new C(); master=AC.createGain(); master.gain.value=muted?0:0.55; master.connect(AC.destination); }
+    return AC;
+  }
+  function unlock(){ const ac=ctx(); if(!ac) return; if(ac.state==='suspended'){ try{ ac.resume(); }catch(e){} } unlocked=true; }
+  ['pointerdown','mousedown','touchstart','keydown','click'].forEach(ev=>window.addEventListener(ev,unlock,{capture:true,passive:true}));
+  function ok(){ const ac=ctx(); return ac && unlocked && !muted; }
+  function tone(f,dur,type,vol,when,slideTo){
+    if(!ok()) return; const t=AC.currentTime+(when||0);
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f,t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.2,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g).connect(master); o.start(t); o.stop(t+dur+0.05);
+  }
+  function noise(dur,vol,when,freq,type){
+    if(!ok()) return; const t=AC.currentTime+(when||0);
+    const buf=AC.createBuffer(1,Math.max(1,Math.floor(AC.sampleRate*dur)),AC.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const flt=AC.createBiquadFilter(); flt.type=type||'bandpass'; flt.frequency.value=freq||1500;
+    const g=AC.createGain(); g.gain.setValueAtTime(vol||0.1,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    src.connect(flt).connect(g).connect(master); src.start(t);
+  }
+  const SFX={
+    __v:1,
+    correct(){ tone(784,.16,'triangle',.22,0); tone(1047,.18,'triangle',.22,.09); tone(1319,.34,'sine',.2,.18); tone(2637,.3,'sine',.05,.18); },
+    wrong(){ tone(392,.16,'sine',.2,0,370); tone(311,.3,'sine',.18,.15,294); },
+    fanfare(){ const n=[[523,0],[659,.14],[784,.28],[1047,.42],[784,.62],[1047,.76]]; n.forEach(([f,t],i)=>tone(f,i===n.length-1?.7:.22,'triangle',.2,t)); tone(1319,.7,'sine',.08,.76); },
+    click(){ tone(880,.06,'sine',.12,0,1200); },
+    flip(){ noise(.12,.12,0,2600,'bandpass'); tone(600,.06,'triangle',.06,0,900); },
+    dice(){ for(let i=0;i<7;i++){ noise(.05,.12,i*.07+Math.random()*.02,1200+Math.random()*1500,'bandpass'); } },
+    tick(){ tone(1200,.04,'sine',.06); },
+    whoosh(){ noise(.45,.1,0,900,'bandpass'); },
+    pop(){ tone(500,.09,'sine',.16,0,1000); },
+    alarm(){ for(let i=0;i<3;i++){ tone(740,.1,'triangle',.1,i*.22); tone(587,.1,'triangle',.1,i*.22+.11); } },
+    plane(){ noise(1.6,.07,0,500,'lowpass'); tone(110,.9,'sawtooth',.03,0,220); },
+    night(){ tone(392,.5,'sine',.1,0); tone(294,.8,.4,'sine',.1); },
+    setMuted(m){ muted=!!m; if(master) master.gain.value=muted?0:0.55; try{ localStorage.setItem('lessonGameMuted',muted?'1':'0'); }catch(e){} const b=document.getElementById('sfxMute'); if(b){ b.textContent=muted?'🔇':'🔊'; b.setAttribute('aria-label',muted?'Sound off':'Sound on'); } },
+    isMuted(){ return muted; },
+    unlocked(){ return unlocked; }
+  };
+  window.SFX=SFX;
+  function addBtn(){
+    if(document.getElementById('sfxMute')) return;
+    const own=document.getElementById('muteBtn');
+    if(own){ // the game already has its own mute button: use it
+      own.id='sfxMute';
+      own.addEventListener('click',e=>{ e.stopPropagation(); unlock(); SFX.setMuted(!muted); if(!muted) SFX.click(); });
+      SFX.setMuted(muted); return;
+    }
+    const b=document.createElement('button'); b.id='sfxMute'; b.type='button';
+    b.textContent=muted?'🔇':'🔊'; b.title='Sound on/off';
+    b.style.cssText='position:fixed;bottom:10px;left:10px;z-index:99999;width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:rgba(20,30,60,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.3)';
+    b.addEventListener('click',e=>{ e.stopPropagation(); unlock(); SFX.setMuted(!muted); if(!muted) SFX.click(); });
+    document.body.appendChild(b);
+  }
+  if(document.body) addBtn(); else document.addEventListener('DOMContentLoaded',addBtn);
+})();
+</script>
+<script>
+const SQ=[{"n": 1, "k": "g", "t": "Name six wild animals.", "sp": null, "a": "For example: gorilla, shark, lion, cheetah, elephant, wolf, bear.", "s": "Wild animals"}, {"n": 2, "k": "y", "t": "What do you usually do on a Sunday morning?", "sp": null, "a": "Present Simple + usually: I usually get up late and have a big breakfast with my family.", "s": "Sunday morning"}, {"n": 3, "k": "g", "t": "Name the rooms in your house.", "sp": null, "a": "kitchen, bathroom, bedroom, living room, dining room, hall, garage.", "s": "Rooms"}, {"n": 4, "k": "b", "t": "Define two jobs.", "sp": null, "a": "For example: A mechanic repairs cars. A dentist looks after your teeth. A farmer works on the land.", "s": "Jobs"}, {"n": 5, "k": "s", "t": "MISS A TURN!", "sp": "miss", "a": "Miss your next turn.", "s": "Miss a turn"}, {"n": 6, "k": "b", "t": "What are you wearing today?", "sp": null, "a": "Present Continuous: I'm wearing a hoodie, jeans and trainers.", "s": "Clothes today"}, {"n": 7, "k": "g", "t": "A girl opened a secret cupboard. What was inside? Name clothes and accessories.", "sp": null, "a": "hoodie, jumper, jacket, trainers, earrings, watch, hat, scarf.", "s": "Secret cupboard"}, {"n": 8, "k": "s", "t": "GO FORWARD THREE SQUARES", "sp": "+3", "a": "Move forward three squares.", "s": "Forward 3"}, {"n": 9, "k": "y", "t": "What are you doing this weekend?", "sp": null, "a": "Present Continuous for an arrangement: I'm meeting my friends on Saturday. We're going to the cinema.", "s": "This weekend"}, {"n": 10, "k": "g", "t": "Name six geographical features.", "sp": null, "a": "mountain, river, beach, desert, waterfall, valley, cliff, jungle, ocean, field.", "s": "Geography"}, {"n": 11, "k": "y", "t": "Ask someone three questions about last summer.", "sp": null, "a": "Where did you go? Who did you go with? What did you do there? Did you have a good time? What was the weather like?", "s": "Last summer"}, {"n": 12, "k": "y", "t": "Complete: 'If I won €1 million ...'", "sp": null, "a": "Second Conditional: ... I'd buy a big house / I'd travel round the world.", "s": "€1 million"}, {"n": 13, "k": "s", "t": "GO FORWARD TWO SQUARES", "sp": "+2", "a": "Move forward two squares.", "s": "Forward 2"}, {"n": 14, "k": "g", "t": "Name five parts of the body below the neck.", "sp": null, "a": "shoulder, elbow, finger, knee, ankle (also: arm, hand, leg, foot, back).", "s": "Body"}, {"n": 15, "k": "s", "t": "GO BACK THREE SQUARES", "sp": "-3", "a": "Move back three squares.", "s": "Back 3"}, {"n": 16, "k": "b", "t": "Define a place. Ask someone: Can you guess the place?", "sp": null, "a": "For example: You buy clothes and eat pizza here. It has a food court and a multi-screen cinema. (a shopping centre)", "s": "Guess the place"}, {"n": 17, "k": "y", "t": "Complete: 'If it snows this winter, ...'", "sp": null, "a": "First Conditional: ... we'll make a snowman / I'll stay at home.", "s": "If it snows"}, {"n": 18, "k": "y", "t": "Complete: 'I was (...) when I (....) a UFO!!!'", "sp": null, "a": "Past Continuous + Past Simple: I was walking home when I saw a UFO.", "s": "UFO!"}, {"n": 19, "k": "b", "t": "Say three sentences about yourself: using 'I keep ...', 'I want ...' and 'I enjoy ...'.", "sp": null, "a": "I keep forgetting my keys. I want to be a journalist. I enjoy playing tennis.", "s": "About you"}, {"n": 20, "k": "s", "t": "GO BACK TO SQUARE FIVE", "sp": "->5", "a": "Go back to square 5.", "s": "Back to 5"}, {"n": 21, "k": "b", "t": "What's on your dream breakfast menu?", "sp": null, "a": "For example: pancakes with strawberries, orange juice, an omelette and a hot chocolate.", "s": "Dream breakfast"}, {"n": 22, "k": "y", "t": "Say two sentences about yourself: 'I've already ... today.', 'I haven't ... yet today.'", "sp": null, "a": "Present Perfect: I've already had breakfast today. I haven't done my homework yet today.", "s": "Already / yet"}, {"n": 23, "k": "y", "t": "Make three predictions about the future.", "sp": null, "a": "There will be more robots. We'll live on Mars. People won't use cash.", "s": "Predictions"}, {"n": 24, "k": "b", "t": "Name four languages you would like to learn.", "sp": null, "a": "Chinese, Portuguese, Turkish, German, French, Italian, Polish.", "s": "Languages"}, {"n": 25, "k": "y", "t": "Name two things you used to do that you don't do now.", "sp": null, "a": "I used to play with toys. I used to go to bed at eight o'clock.", "s": "Used to"}];
+const FACES=['⚀','⚁','⚂','⚃','⚄','⚅'];
+const ICON={g:'🟩',y:'🟨',b:'🟦',s:'⭐'};
+const $=id=>document.getElementById(id);
+const sfx=n=>{try{window.SFX&&SFX[n]&&SFX[n]()}catch(e){}};
+let names=['You','Teacher'],pos=[0,0],skip=[0,0],turn=0,prev=0,phase='roll',practice=false;
+const pcell=n=>SQ[n-1];
+function order(){ // snake 5x5: grid index -> square number
+  const a=[];for(let r=0;r<5;r++){for(let c=0;c<5;c++){const cc=r%2?4-c:c;a.push(r*5+cc+1);}}return a;}
+function buildBoard(){
+  const b=$('board');b.innerHTML='';
+  order().forEach(n=>{const s=pcell(n);const d=document.createElement('div');d.className='cell '+s.k;d.id='c'+n;
+    d.innerHTML='<span class="num">'+n+'</span><span>'+s.s+'</span><div class="tokens" id="tk'+n+'"></div>';b.appendChild(d);});
+  renderTokens();}
+function renderTokens(){
+  for(let n=1;n<=25;n++){const t=$('tk'+n);if(t)t.innerHTML='';}
+  const startTk=$('startTk');
+  pos.forEach((p,i)=>{if(p>0){const e=document.createElement('span');e.className='tok t'+i;e.title=names[i];$('tk'+p).appendChild(e);}});
+  $('turn').innerHTML='<span class="dot t'+turn+'" style="background:'+(turn?'#2b7de0':'#e5453a')+'"></span>'+names[turn]+' · '+(pos[turn]?'square '+pos[turn]:'start');}
+function setMsg(t){$('msg').textContent=t||'';}
+function showCard(n){
+  const s=pcell(n);const c=$('card');
+  const col={g:['#cdeacd','#64af6e'],y:['#fff1af','#e8c432'],b:['#c4e2fa','#4696d7'],s:['#b03c8c','#7e2a63']}[s.k];
+  c.style.background=col[0];c.style.borderColor=col[1];c.style.color=s.k==='s'?'#fff':'#1e5a4a';
+  c.innerHTML='<div class="cn">Square '+n+'</div>'+s.t;
+  $('ans').style.display='none';$('ans').textContent='Sample answer: '+s.a;}
+function setBtns(roll,chk,ok,no){$('rollBtn').disabled=!roll;$('chkBtn').disabled=!chk;$('okBtn').disabled=!ok;$('noBtn').disabled=!no;}
+function startGame(){
+  names=[$('n0').value.trim()||'You',$('n1').value.trim()||'Teacher'];pos=[0,0];skip=[0,0];turn=0;practice=false;
+  show('game');$('menuBtn').style.display='block';buildBoard();$('card').innerHTML='<div class="cn">'+names[0]+' starts. Roll the die!</div>';$('ans').style.display='none';
+  $('die').textContent='🎲';setBtns(true,false,false,false);setMsg('You start.');phase='roll';sfx('click');}
+function show(id){['menu'].forEach(x=>$(x).classList.remove('on'));$('game').classList.remove('on');$('win').classList.remove('on');
+  if(id==='menu'){$('menu').classList.add('on');$('menuBtn').style.display='none';}else $('game').classList.add('on');}
+function nextTurn(){turn=1-turn;
+  if(skip[turn]>0){skip[turn]--;setMsg(names[turn]+' misses a turn.');renderTokens();turn=1-turn;}
+  renderTokens();phase='roll';setBtns(true,false,false,false);$('die').textContent='🎲';
+  if(!$('msg').textContent) setMsg('Your turn.');}
+function roll(){
+  if(phase!=='roll')return;phase='move';setBtns(false,false,false,false);sfx('dice');
+  const d=$('die');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');
+  const r=1+Math.floor(Math.random()*6);setTimeout(()=>{d.textContent=FACES[r-1];setMsg('Roll the die: '+r);move(r);},550);}
+function move(r){
+  prev=pos[turn];let target=Math.min(25,prev+r);animate(target,()=>landed(target));}
+function animate(target,done){
+  const step=()=>{ if(pos[turn]===target){done();return;} pos[turn]+=pos[turn]<target?1:-1; sfx('pop'); renderTokens(); setTimeout(step,230); };
+  setTimeout(step,200);}
+function landed(n){
+  const s=pcell(n);
+  if(s.k==='s'){ setMsg(s.t.replace(/\b(\w)(\w*)/g,(m,a,b)=>a+b.toLowerCase())+'.'); sfx('whoosh');
+    if(s.sp==='miss'){skip[turn]=1;showCard(n);setTimeout(()=>{$('card').innerHTML='<div class="cn">Square 5</div>MISS A TURN!';nextTurn();},1300);return;}
+    let dest=n; if(s.sp==='+3')dest=n+3; if(s.sp==='+2')dest=n+2; if(s.sp==='-3')dest=n-3; if(s.sp==='->5')dest=5;
+    showCard(n);setTimeout(()=>animate(dest,()=>afterSpecial(dest)),900);return;}
+  askCard(n);}
+function afterSpecial(n){const s=pcell(n);
+  if(s.k==='s'){setMsg('Stay on the square.');setTimeout(()=>{nextTurn();},900);return;}
+  askCard(n,true);}
+function askCard(n,fromSpecial){showCard(n);phase='ask';setBtns(false,true,false,false);if(fromSpecial)prev=prev;setMsg(names[turn]+': say your answer! Then press Check.');}
+function check(){if(phase!=='ask')return;$('ans').style.display='block';sfx('flip');setBtns(false,false,true,true);setMsg(names[1-turn]+': was it correct?');}
+function judge(ok){
+  if(phase!=='ask'&&phase!=='judge')return;
+  if(practice){sfx(ok?'correct':'wrong');return;}
+  if(ok){sfx('correct');setMsg("That's correct!");
+    if(pos[turn]>=25){win();return;}
+    setBtns(false,false,false,false);phase='wait';setTimeout(()=>{$('msg').textContent='';nextTurn();},1100);}
+  else{sfx('wrong');setMsg("That's incorrect. Back to square "+(prev||'start')+'.');setBtns(false,false,false,false);phase='wait';
+    const back=prev;setTimeout(()=>animate(back,()=>{setTimeout(()=>{$('msg').textContent='';nextTurn();},700);}),900);}}
+function win(){sfx('fanfare');$('winTxt').textContent=names[turn]+' wins!';$('win').classList.add('on');}
+function jumpCard(n){practice=true;show('game');$('menuBtn').style.display='block';
+  if(!$('board').children.length)buildBoard();
+  showCard(n);phase='ask';setBtns(false,true,false,false);setMsg('Teacher mode: square '+n+'. Say it, then Check.');sfx('click');}
+$('menuBtn').onclick=()=>{sfx('click');show('menu');};
+$('playBtn').onclick=startGame;$('againBtn').onclick=()=>{$('win').classList.remove('on');startGame();};
+$('rollBtn').onclick=roll;$('chkBtn').onclick=()=>{check();if(practice){setBtns(false,false,true,true);}};
+$('okBtn').onclick=()=>judge(true);$('noBtn').onclick=()=>judge(false);
+const jg=$('jgrid');SQ.forEach(s=>{const b=document.createElement('button');b.type='button';b.className=s.k;b.innerHTML=s.n+'<br><small>'+s.s+'</small>';b.onclick=()=>jumpCard(s.n);jg.appendChild(b);});
+buildBoard();
+</script></body></html>
