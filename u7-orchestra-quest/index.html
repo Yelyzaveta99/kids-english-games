@@ -45,7 +45,7 @@ h1{font-size:clamp(34px,10vmin,100px);line-height:1;text-shadow:0 4px 0 #ff2e93,
 .bk.bad{animation:no .4s}
 .bk.good{box-shadow:0 0 0 6px #3fd38a}
 @keyframes no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-.bk[data-b=HIT] .lab{background:#ff6e46}.bk[data-b=BLOW] .lab{background:#46a0ff}.bk[data-b=SHAKE] .lab{background:#f5b300}.bk[data-b=STRINGS] .lab{background:#a064e6}
+.bk[data-b=HIT] .lab{background:#ff6e46}.bk[data-b=BLOW] .lab{background:#46a0ff}.bk[data-b=SHAKE] .lab{background:#f5b300}.bk[data-b=PLUCK] .lab{background:#a064e6}
 /* level 2 */
 #l2{flex-direction:column;gap:clamp(6px,1.4vmin,14px)}
 .theatre{flex:1;min-height:0;position:relative;border-radius:22px;overflow:hidden;border:5px solid #fff;background:linear-gradient(#2a1768,#5a2d96 60%,#9a6a3a 60%,#7d5228)}
@@ -71,6 +71,14 @@ h1{font-size:clamp(34px,10vmin,100px);line-height:1;text-shadow:0 4px 0 #ff2e93,
 .notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .notes i{position:absolute;bottom:-10%;font-style:normal;animation:fly linear forwards;font-size:clamp(20px,5vmin,48px)}
 @keyframes fly{to{transform:translateY(-120vh) rotate(40deg);opacity:.2}}
+
+.bigbtn{font:inherit;font-weight:800;border:0;border-radius:22px;padding:.3em 1.4em;font-size:clamp(22px,5vmin,52px);cursor:pointer;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.35);display:none;min-width:clamp(200px,30vw,420px)}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.bigbtn.check{background:linear-gradient(#ffb13d,#f07d12)}.bigbtn.got{background:linear-gradient(#3fd38a,#13a05c)}.bigbtn.not{background:linear-gradient(#ff6a6a,#d92b2b)}
+.bigbtn.on{display:block}
+.it.reveal{background:#fff;border-radius:22px;box-shadow:0 0 0 8px #ffe14a,0 0 40px #ffe14a;animation:glow 1s infinite alternate;position:relative;flex-direction:column}
+@keyframes glow{to{box-shadow:0 0 0 8px #ffb400,0 0 60px #ffb400}}
+.it .nm{position:absolute;bottom:-.2em;left:50%;transform:translateX(-50%);background:#ffb400;color:#3a1d00;border-radius:99px;padding:0 .6em;font-weight:800;font-size:clamp(16px,3.4vmin,36px);white-space:nowrap;border:4px solid #fff}
 </style>
 <style id="mlwm-style">@font-face{font-family:'MovaLandMark';src:url(data:font/woff;base64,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) format('woff');font-weight:400 900;font-display:block}.mlwm{font-family:'MovaLandMark','Baloo 2','Fredoka','Trebuchet MS',sans-serif;letter-spacing:.02em;line-height:1;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none}.top .mlwm{color:#fff;font-size:clamp(12px,2.6vmin,24px);opacity:.92;text-shadow:0 2px 0 rgba(0,0,0,.25);order:0}@media (max-width:520px){.top>span:first-child{display:none}}</style>
 </head><body><div id="app">
@@ -80,7 +88,7 @@ h1{font-size:clamp(34px,10vmin,100px);line-height:1;text-shadow:0 4px 0 #ff2e93,
   <h1>Orchestra Quest</h1>
   <div class="sub">The concert starts soon, but the instruments are all mixed up backstage. Help the orchestra!<br>Say the sentence out loud, then click.</div>
   <div class="levels">
-   <button class="lv" data-l="1"><div class="ic">🧺</div><b>Level 1</b><span>Baskets: HIT, BLOW, SHAKE or STRINGS?</span></button>
+   <button class="lv" data-l="1"><div class="ic">🧺</div><b>Level 1</b><span>Baskets: HIT, BLOW, SHAKE or PLUCK?</span></button>
    <button class="lv" data-l="2"><div class="ic">🎭</div><b>Level 2</b><span>The curtain closes. What's missing?</span></button>
   </div>
  </div>
@@ -93,7 +101,7 @@ h1{font-size:clamp(34px,10vmin,100px);line-height:1;text-shadow:0 4px 0 #ff2e93,
  <div id="l2" class="screen">
   <div class="sayline" id="ask2"></div>
   <div class="theatre" id="theatre"><div class="items" id="items"></div><div class="cd" id="cd"></div><div class="curtL"></div><div class="curtR"></div><div class="curtmsg">What's missing?</div></div>
-  <div class="choices" id="choices"></div>
+  <div class="choices" id="choices"><button class="bigbtn check" id="checkBtn">🔍 Check</button><button class="bigbtn got" id="gotBtn">✔ Got it</button><button class="bigbtn not" id="notBtn">✘ Not this time</button></div>
  </div>
  <div id="end" class="screen center">
   <div class="badge" id="badge">🏆</div><h1 id="endT">Orchestra Star!</h1><div class="sub" id="endS"></div>
@@ -106,9 +114,9 @@ const A={"trombone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAAFACAYA
 const $=id=>document.getElementById(id);
 function sfx(n){try{window.SFX&&SFX[n]&&SFX[n]()}catch(e){}}
 const INS=['trombone','triangle','keyboard','drums','tambourine','saxophone','trumpet','violin','harp'];
-const BASK={trombone:'BLOW',triangle:'HIT',keyboard:'HIT',drums:'HIT',tambourine:'SHAKE',saxophone:'BLOW',trumpet:'BLOW',violin:'STRINGS',harp:'STRINGS'};
+const BASK={trombone:'BLOW',triangle:'HIT',keyboard:'HIT',drums:'HIT',tambourine:'SHAKE',saxophone:'BLOW',trumpet:'BLOW',violin:'PLUCK',harp:'PLUCK'};
 const SENT={trombone:'We blow the trombone.',triangle:'We hit the triangle.',keyboard:'We hit the keys of the keyboard.',drums:'We hit the drums.',tambourine:'We shake the tambourine.',saxophone:'We blow the saxophone.',trumpet:'We blow the trumpet.',violin:'We use a bow on the violin.',harp:'We pluck the strings of the harp.'};
-const BS=[['HIT','with sticks or fingers'],['BLOW','with your mouth'],['SHAKE','with your hand'],['STRINGS','pluck or use a bow']];
+const BS=[['HIT','with sticks or fingers'],['BLOW','with your mouth'],['SHAKE','with your hand'],['PLUCK','with your fingers or a bow']];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let level=0,score=0,lives=3,queue=[],cur=null,busy=false,tmr=null,tleft=0,tmax=0,counts={},timers=[];
 function setTop(){$('lvl').textContent=level?'Level '+level:'Menu';$('score').textContent=score;$('lives').textContent=level?'❤️'.repeat(Math.max(0,lives))+'🖤'.repeat(Math.max(0,3-lives)):''}
@@ -146,19 +154,18 @@ function answer(n){if(busy||!cur)return;const b=[...document.querySelectorAll('.
 const R2=[{n:5,show:7,ch:3},{n:5,show:6,ch:3},{n:6,show:6,ch:3},{n:7,show:5,ch:4},{n:8,show:5,ch:4},{n:9,show:4,ch:4}];
 let r2=0,miss=null;
 function startL2(){show('l2');r2=0;roundL2()}
-function roundL2(){if(r2>=R2.length){end(true);return}const R=R2[r2];busy=true;$('choices').innerHTML='';$('ask2').textContent='Look and remember the instruments!';
+function roundL2(){if(r2>=R2.length){end(true);return}const R=R2[r2];busy=true;btns();$('ask2').textContent='Look and remember the instruments!';
  const set=shuffle(INS).slice(0,R.n);miss=set[Math.random()*set.length|0];
  const cols=R.n<=6?3:R.n===7?4:(R.n===8?4:5);const it=$('items');it.style.gridTemplateColumns='repeat('+cols+',1fr)';it.style.gridTemplateRows='repeat('+Math.ceil(R.n/cols)+',1fr)';
  it.innerHTML=set.map(n=>'<div class="it" data-n="'+n+'"><img src="'+A[n]+'" alt=""></div>').join('');
  const th=$('theatre');th.classList.remove('closed');let t=R.show;$('cd').textContent=t;sfx('tick');
  const iv=setInterval(()=>{t--;$('cd').textContent=t>0?t:'';if(t>0)sfx('tick');if(t<=0){clearInterval(iv);close()}},1000);timers.push(iv);
- function close(){sfx('whoosh');th.classList.add('closed');later(()=>{const g=it.querySelector('[data-n="'+miss+'"]');g.classList.add('gap');g.innerHTML='?';later(()=>{sfx('whoosh');th.classList.remove('closed');later(()=>{$('ask2').textContent="What's missing? Say: The ___ is missing!";busy=false;
-   const opts=shuffle([miss].concat(shuffle(INS.filter(x=>x!==miss)).slice(0,R.ch-1)));
-   $('choices').innerHTML=opts.map(n=>'<div class="ch" data-n="'+n+'"><img src="'+A[n]+'" alt="">'+n+'</div>').join('');
-   document.querySelectorAll('.ch').forEach(c=>c.onclick=()=>pick(c));},1000)},1700)},1100)}}
-function pick(c){if(busy)return;const n=c.dataset.n;if(n===miss){busy=true;sfx('correct');c.classList.add('good');score+=3+(R2[r2].show<6?2:0);setTop();const g=$('items').querySelector('.gap');if(g){g.classList.remove('gap');g.innerHTML='<img src="'+A[miss]+'" alt="">'}$('ask2').textContent='The '+miss+(miss==='drums'?' are':' is')+' missing!  ✓';r2++;later(roundL2,2300)}
- else{sfx('wrong');c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),400);lives--;setTop();if(lives<=0){busy=true;later(lose,500)}}}
-</script><script>
+ function close(){sfx('whoosh');th.classList.add('closed');later(()=>{const g=it.querySelector('[data-n="'+miss+'"]');g.classList.add('gap');g.innerHTML='?';later(()=>{sfx('whoosh');th.classList.remove('closed');later(()=>{$('ask2').textContent="What's missing? Say: The ___ is missing!";busy=false;btns('check');},1000)},1700)},1100)}}
+function btns(which){['check','got','not'].forEach(b=>{$(b+'Btn').classList.toggle('on',b===which)})}
+$('checkBtn').onclick=()=>{if(busy)return;busy=true;sfx('pop');const g=$('items').querySelector('.gap');if(g){g.classList.remove('gap');g.classList.add('reveal');g.innerHTML='<img src="'+A[miss]+'" alt=""><span class="nm">'+miss+'</span>'}
+ $('ask2').textContent='The '+miss+(miss==='drums'?' are':' is')+' missing!';btns('got','not');$('gotBtn').classList.add('on');$('notBtn').classList.add('on')};
+$('gotBtn').onclick=()=>{sfx('correct');score+=3;setTop();r2++;btns();later(roundL2,900)};
+$('notBtn').onclick=()=>{sfx('wrong');lives--;setTop();r2++;btns();if(lives<=0){later(lose,700)}else later(roundL2,900)};
 /* ===== Light sound effects (Web Audio API, no files, no voice) ===== */
 (function(){
   if(window.SFX && window.SFX.__v) return;
@@ -224,7 +231,6 @@ function pick(c){if(busy)return;const n=c.dataset.n;if(n===miss){busy=true;sfx('
   }
   if(document.body) addBtn(); else document.addEventListener('DOMContentLoaded',addBtn);
 })();
-
 
 setTop();
 </script></body></html>
