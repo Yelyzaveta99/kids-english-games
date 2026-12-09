@@ -76,9 +76,14 @@ h2{font-size:clamp(22px,6vmin,58px)}
 .stars{font-size:clamp(40px,11vmin,120px);color:#ffe14a;text-shadow:0 4px 0 #b37a00}
 .trophy{font-size:clamp(60px,18vmin,180px);line-height:1}
 @media (max-aspect-ratio:1/1){ .bwrap{flex-direction:column} .pic{flex:0 0 38%} .opts{grid-template-columns:1fr} .ogrid{--c:2 !important} }
+
+/* timer on/off toggle */
+#timerBtn{cursor:pointer;white-space:nowrap}
+#timerBtn.off{background:rgba(0,0,0,.28);opacity:.85}
+body.timer-off .tbar{visibility:hidden}
 </style><style id="mlwm-style">@font-face{font-family:'MovaLandMark';src:url(data:font/woff;base64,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) format('woff');font-weight:400 900;font-display:block}.mlwm{font-family:'MovaLandMark','Baloo 2','Fredoka','Trebuchet MS',sans-serif;letter-spacing:.02em;line-height:1;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none}.top .mlwm{color:#fff;font-size:clamp(12px,2.6vmin,24px);opacity:.92;text-shadow:0 2px 0 rgba(0,0,0,.25);order:0}@media (max-width:520px){.top>span:first-child{display:none}}</style></head><body>
 <div id="app">
- <div class="top"><span>🐴 Animals Know</span><span class="pill" id="lvl">Level 1</span><span class="pill">⭐ <span id="score">0</span></span><span class="pill" id="lives"></span><span class="mlwm" aria-hidden="true">MovaLand</span><button id="muteBtn" class="pill" style="cursor:pointer">🔊</button></div>
+ <div class="top"><span>🐴 Animals Know</span><span class="pill" id="lvl">Level 1</span><span class="pill">⭐ <span id="score">0</span></span><span class="pill" id="lives"></span><span class="mlwm" aria-hidden="true">MovaLand</span><button id="muteBtn" class="pill" style="cursor:pointer">🔊</button><button id="timerBtn" class="pill" type="button" aria-pressed="true" title="Turn the timer off">⏱ Timer on</button></div>
  <div class="stage">
   <div class="screen center on" id="start"><h1>ANIMALS<br>KNOW!</h1><div class="sub">2 levels: story order and story questions. Watch the timer!</div><div class="levels" id="levels"></div></div>
   <div class="screen" id="quiz"><div class="tbar"><i id="qtm"></i></div>
@@ -107,7 +112,7 @@ function nextQ(){clearT();const l=LV[li];if(lives<=0||qn>=qs.length)return finis
  $('qq').textContent=it.q||l.q||'';$('qrep').textContent='';
  const box=$('opts');box.innerHTML='';shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=e=>pick(b,o===it.o[0],it,e);box.appendChild(b)});
  let t=l.time||12;const tot=t;$('qtm').style.width='100%';
- const iv=setInterval(()=>{t-=.1;$('qtm').style.width=Math.max(0,t/tot*100)+'%';if(t<=3.05&&Math.abs(t-Math.round(t))<.05)sfx('tick');if(t<=0){clearInterval(iv);lives--;setTop();sfx('alarm');$('qrep').textContent='⏰ '+(it.a||it.o[0]);lock();mark(it.o[0]);timers.push(setTimeout(nextQ,2200))}},100);timers.push(iv)}
+ const iv=setInterval(()=>{if(!timerOn)return;t-=.1;$('qtm').style.width=Math.max(0,t/tot*100)+'%';if(t<=3.05&&Math.abs(t-Math.round(t))<.05)sfx('tick');if(t<=0){clearInterval(iv);lives--;setTop();sfx('alarm');$('qrep').textContent='⏰ '+(it.a||it.o[0]);lock();mark(it.o[0]);timers.push(setTimeout(nextQ,2200))}},100);timers.push(iv)}
 function lock(){document.querySelectorAll('.opt').forEach(b=>b.onclick=null)}
 function mark(r){document.querySelectorAll('.opt').forEach(x=>{if(x.textContent===r)x.classList.add('good')})}
 function pick(b,ok,it,e){clearT();lock();if(ok){b.classList.add('good');score+=3;good++;sfx('correct');floatTxt('+3',e.clientX,e.clientY-30);if(it.a)$('qrep').textContent='🗨 '+it.a}
@@ -119,13 +124,20 @@ function startOrder(l){show('order');seq=l.items;need=0;total=seq.length;$('oq')
  shuffle(seq.map((x,i)=>i)).forEach(i=>{const it=seq[i];const d=document.createElement('div');d.className='oc'+(it.i?'':' txt');
   d.innerHTML=(it.i?'<img src="'+A[it.i]+'">':'')+'<div class="t">'+(it.t||'')+'</div><div class="n">'+(i+1)+'</div>';
   d.onclick=e=>{if(d.classList.contains('done'))return;if(i===need){d.classList.add('done');need++;good++;score+=2;setTop();sfx('pop');floatTxt('+2',e.clientX,e.clientY-30);if(need>=seq.length){clearT();sfx('fanfare');timers.push(setTimeout(finish,900))}}
-   else{d.classList.remove('bad');void d.offsetWidth;d.classList.add('bad');sfx('wrong');t=Math.max(1,t-5);floatTxt('−5 s',e.clientX,e.clientY-30)}};g.appendChild(d)});
- let t=l.time||90;const tot=t;const iv=setInterval(()=>{t-=.1;$('otm').style.width=Math.max(0,t/tot*100)+'%';if(t<=5.05&&Math.abs(t-Math.round(t))<.05)sfx('tick');if(t<=0){clearInterval(iv);lives=0;sfx('alarm');finish()}},100);timers.push(iv)}
+   else{d.classList.remove('bad');void d.offsetWidth;d.classList.add('bad');sfx('wrong');if(timerOn){t=Math.max(1,t-5);floatTxt('−5 s',e.clientX,e.clientY-30)}}};g.appendChild(d)});
+ let t=l.time||90;const tot=t;const iv=setInterval(()=>{if(!timerOn)return;t-=.1;$('otm').style.width=Math.max(0,t/tot*100)+'%';if(t<=5.05&&Math.abs(t-Math.round(t))<.05)sfx('tick');if(t<=0){clearInterval(iv);lives=0;sfx('alarm');finish()}},100);timers.push(iv)}
 function finish(){clearT();show('end');const win=lives>0;const ratio=total?good/total:0;const st=!win?1:(ratio>=.9?3:ratio>=.65?2:1);
  $('stars').textContent='★'.repeat(st)+'☆'.repeat(3-st);$('trophy').textContent=win?'🏆':'🙈';
  $('endTitle').textContent=win?(li===LV.length-1?'Animal expert! 🐘':'Level '+(li+1)+' complete!'):'Try again!';
  $('endText').textContent='Score: '+score+' · Correct: '+good+' / '+total;$('next').style.display=(win&&li<LV.length-1)?'':'none';if(win)sfx('fanfare')}
 $('again').onclick=()=>{sfx('click');start(li)};$('next').onclick=()=>{sfx('click');start(li+1)};setTop();
+
+/* ===== Timer on/off toggle (top bar). Off = countdown paused and hidden, no life lost for time. Setting stays across level switches. ===== */
+let timerOn=true;
+function applyTimerBtn(){const b=$('timerBtn');b.textContent=timerOn?'⏱ Timer on':'⏱ Timer off';b.classList.toggle('off',!timerOn);
+ b.setAttribute('aria-pressed',timerOn?'true':'false');b.title=timerOn?'Turn the timer off':'Turn the timer on';document.body.classList.toggle('timer-off',!timerOn);}
+$('timerBtn').onclick=e=>{e.stopPropagation();timerOn=!timerOn;sfx('click');applyTimerBtn()};
+applyTimerBtn();
 </script>
 <script>
 /* ===== Light sound effects (Web Audio API, no files, no voice) ===== */
