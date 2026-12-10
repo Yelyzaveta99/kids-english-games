@@ -79,18 +79,18 @@ const OW={tom:['tom'],rosy:['rosy'],theo:['theo'],jade:['jade'],lucy:['lucy'],be
 const CAP={tom:'Tom',rosy:'Rosy',theo:'Theo',jade:'Jade',lucy:'Lucy',ben:'Ben',twins:'Anna and Mia',lb:'Lucy and Ben',me:'ME',you:'TEACHER',us:'TEACHER + ME'};
 // item, owner, question, answer, hint
 const R=[
-['trombone','tom','Whose is this trombone?',"It's his.",'Say: It\'s …'],
-['tambourine','rosy','Whose is this tambourine?',"It's hers.",'Say: It\'s …'],
-['sticks','twins','Whose are these drumsticks?',"They're theirs.",'Say: They\'re …'],
-['backpack_yellow','me','Whose is this backpack?',"It's mine.",'It is in the photo: ME!'],
-['headphones','you','Whose are these headphones? (Say it to your teacher!)',"They're yours.",'Say: They\'re …'],
-['books','us','Whose are these books?',"They're ours.",'Say: They\'re …'],
-['guitar','lucy','Whose is this guitar? Say two sentences!',"It's her guitar. It's hers.",'my → mine · her → …'],
-['cap_blue','ben','Whose is this cap? Say two sentences!',"It's his cap. It's his.",'his cap → …'],
+['trombone','tom','Whose trombone is this?',"It's his.",'Say: It\'s …'],
+['tambourine','rosy','Whose tambourine is this?',"It's hers.",'Say: It\'s …'],
+['sticks','twins','Whose drumsticks are these?',"They're theirs.",'Say: They\'re …'],
+['backpack_yellow','me','Whose backpack is this?',"It's mine.",'It is in the photo: ME!'],
+['headphones','you','Whose headphones are these? (Say it to your teacher!)',"They're yours.",'Say: They\'re …'],
+['books','us','Whose books are these?',"They're ours.",'Say: They\'re …'],
+['guitar','lucy','Whose guitar is this? Say two sentences!',"It's her guitar. It's hers.",'my → mine · her → …'],
+['cap_blue','ben','Whose cap is this? Say two sentences!',"It's his cap. It's his.",'his cap → …'],
 ['recorder_bw','theo',"Is this Jade's recorder?","No, it isn't. It's his.",'Say yes or no, then tell who!'],
 ['violin','lb',"Is this Rosy's violin?","No, it isn't. It's theirs.",'Say yes or no, then tell who!'],
 ['bottle_yellow','jade',"Is this Jade's bottle?","Yes, it's hers.",'Say yes or no, then tell who!'],
-['trumpet','me','Last one! Whose is the golden trumpet?',"It's mine! 🎺",'Look at the photo…']];
+['trumpet','me','Last one! Whose golden trumpet is this?',"It's mine! 🎺",'Look at the photo…']];
 let q=[],idx=0,score=0,done=[],answered=false,again={};
 function badge(t){const b=document.createElement('div');b.className='bdg';b.textContent=t=='YOU'?'★':t;b.style.background=t=='ME'?'#f07a1a':'#14a0b0';if(t=='YOU')b.style.fontSize='clamp(30px,9vmin,80px)';return b}
 function setup(){q=R.map((r,i)=>i);idx=0;score=0;done=[];again={};$('score').textContent=0;buildProg();show()}
