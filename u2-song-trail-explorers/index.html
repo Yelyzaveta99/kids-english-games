@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Song Trail Explorers: Take a Look at the World Outside</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b2e25;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;color:#fff;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;flex:none;width:1280px;height:720px;transform-origin:center center;overflow:hidden;
+ background:radial-gradient(ellipse 760px 440px at 50% 62%,#1f7a55 0%,rgba(31,122,85,0) 75%),linear-gradient(180deg,#0f3b2f 0%,#155a43 55%,#0c3328 100%)}
+.bgnote{position:absolute;font-size:34px;color:rgba(255,236,150,.16);animation:floatn 9s linear infinite;pointer-events:none;z-index:1}
+@keyframes floatn{0%{transform:translateY(40px) rotate(-10deg);opacity:0}15%{opacity:1}100%{transform:translateY(-640px) rotate(20deg);opacity:0}}
+#top{position:absolute;left:0;right:0;top:0;height:64px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(6,30,24,.94);border-bottom:3px solid #ffc94d}
+.brand{display:flex;align-items:center;gap:14px}
+.ml{font-size:27px;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#ffe066,#ffa94d 50%,#8ce99a);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.ttl{font-size:16px;color:#fff1c9;letter-spacing:1.5px;text-transform:uppercase;border-left:2px solid rgba(255,255,255,.25);padding-left:14px;white-space:nowrap}
+.ctrls{display:flex;align-items:center;gap:10px}
+.pill{height:40px;padding:0 15px;border-radius:20px;border:2px solid rgba(255,201,77,.8);background:rgba(18,72,56,.96);color:#fff8e0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:7px;font-family:inherit;white-space:nowrap}
+button.pill{cursor:pointer;transition:transform .12s,background .2s}
+button.pill:hover{background:rgba(32,110,84,.96);transform:translateY(-1px)}
+.pill.off{opacity:.62}
+#timerBtn.warn{background:#e8590c;border-color:#ffe066}
+#banner{position:absolute;left:0;right:290px;top:70px;height:56px;z-index:5;display:flex;align-items:center;justify-content:flex-start;padding-left:44px;gap:16px}
+.stagetag{font-size:16px;font-weight:800;padding:7px 16px;border-radius:14px;background:linear-gradient(90deg,#ffd43b,#ff922b);color:#3a1d00;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 14px rgba(255,160,40,.4);white-space:nowrap}
+.instr{font-size:22px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+#staff{position:absolute;right:22px;top:72px;z-index:5}
+#area{position:absolute;left:0;right:0;top:128px;bottom:92px;z-index:4}
+#bottom{position:absolute;left:0;right:0;bottom:0;height:92px;z-index:6;display:flex;align-items:center;justify-content:center;gap:18px}
+.btn{font-family:inherit;font-size:26px;font-weight:900;border:none;border-radius:22px;padding:12px 32px;cursor:pointer;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.35);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btn.check{background:linear-gradient(180deg,#ffe066,#f59f00);color:#3a1d00}
+.btn.ok{background:linear-gradient(180deg,#69db7c,#2b8a3e)}
+.btn.no{background:linear-gradient(180deg,#d0a8ff,#7048e8)}
+.btn.next{background:linear-gradient(180deg,#63e6be,#0ca678)}
+.btn.pulse{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.nav{position:absolute;bottom:18px;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,201,77,.8);background:rgba(18,72,56,.96);color:#fff;font-size:24px;cursor:pointer;font-family:inherit;z-index:7}
+.nav:hover{background:rgba(32,110,84,.96)}
+#prev{left:24px}#next{right:24px}
+.hide{display:none!important}
+/* round layout */
+.row{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;gap:26px;padding-top:4px}
+.pic{position:relative;width:640px;height:486px;border-radius:24px;overflow:hidden;border:5px solid #ffd66b;box-shadow:0 0 0 4px #6b4a10,0 14px 40px rgba(0,0,0,.5);background:#fff}
+.pic svg{display:block;width:100%;height:100%}
+.tagc{position:absolute;left:14px;top:14px;background:#fff8e6;color:#5c3b06;font-weight:900;font-size:18px;padding:4px 12px;border-radius:12px;border:3px solid #ffa94d}
+.card{width:520px;height:486px;border-radius:24px;background:linear-gradient(170deg,#fffbea,#fff0bf);border:5px solid #8a5a16;box-shadow:0 6px 0 #5a3a08,0 14px 40px rgba(0,0,0,.45);color:#2f2105;padding:22px 26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.lbl{font-size:17px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#a0661a}
+.q{font-size:34px;font-weight:900;line-height:1.2;color:#1f5c40}
+.tiles{display:flex;gap:9px;flex-wrap:nowrap;justify-content:center;margin:6px 0}
+.tile{width:70px;height:86px;border-radius:14px;background:#fff;border:4px dashed #e0a040;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;color:#1f5c40}
+.tile.on{border:4px solid #2b8a3e;background:#e6fcf0;animation:flip .45s both}
+@keyframes flip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.rndp{font-size:16px;font-weight:900;background:rgba(255,255,255,.15);border:2px solid rgba(255,214,107,.7);border-radius:12px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.hint{font-size:20px;font-weight:800;color:#7048e8;text-align:center}
+.lyric{border-radius:18px;background:#fff;border:4px solid #ffc94d;padding:12px 18px;font-size:29px;font-weight:800;line-height:1.55;color:#2f2105;position:relative}
+.lyric .nt{position:absolute;right:12px;top:6px;font-size:26px;color:#f59f00}
+.gap{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:120px;height:44px;vertical-align:middle;border-radius:12px;border:3px dashed #9775fa;background:#f3f0ff;padding:0 10px;margin:0 3px;color:#7048e8;font-size:27px}
+.gap svg{width:34px;height:34px}
+.gap.on{border:3px solid #2b8a3e;background:#d3f9d8;color:#1d5f33;animation:popw .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes popw{0%{transform:scale(.5)}100%{transform:scale(1)}}
+.rhymes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rh{font-size:19px;font-weight:800;color:#5f3dc4;background:#f3f0ff;border:2px solid #b197fc;border-radius:14px;padding:5px 12px}
+.rh b{color:#2f2105}
+.chips{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap}
+.act{display:flex;flex-direction:column;align-items:center;gap:2px;width:178px;padding:6px 8px;border-radius:16px;background:#fff;border:3px solid #ffc94d;font-size:22px;font-weight:900;color:#2f2105;text-align:center;line-height:1.15}
+.act svg{width:48px;height:48px}
+.act.neg{border-color:#9775fa}
+.conn{font-size:24px;font-weight:900;color:#fff;padding:8px 10px;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.c-and{background:#2b9a4e}.c-but{background:#8a4fe0}.c-so{background:#f08c00}.c-because{background:#0b9a9a}
+.starter{font-size:22px;font-weight:800;color:#a0661a;text-align:center}
+.model{border-radius:18px;background:#e6fcf0;border:4px solid #2b9a4e;padding:10px 14px;font-size:26px;font-weight:900;color:#1d5f33;line-height:1.3;animation:popw .45s cubic-bezier(.3,1.6,.5,1) both}
+.model small{display:block;font-size:16px;color:#2b8a3e;font-weight:800;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase}
+.pv{color:#e67700;text-decoration:underline;text-decoration-thickness:3px}
+.pairs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pair{font-size:20px;font-weight:900;background:#fff4e6;border:2px solid #ffa94d;border-radius:12px;padding:4px 12px;color:#5c3b06}
+.yours{font-size:16px;font-weight:800;color:#7048e8;text-align:center}
+.sing{font-size:22px;font-weight:800;color:#1d5f33;text-align:center;background:#e6fcf0;border-radius:14px;padding:6px 10px;border:2px dashed #2b9a4e;animation:popw .45s both}
+/* svg anim */
+@keyframes qpulse{0%,100%{opacity:.5}50%{opacity:1}}
+.qp{animation:qpulse 1.2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bob{animation:bob 2s infinite ease-in-out}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ripple{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+.rip{transform-box:fill-box;transform-origin:center;animation:ripple 1.8s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+/* overlays */
+.ov{position:absolute;inset:0;z-index:30;background:rgba(5,28,22,.84);display:flex;align-items:center;justify-content:center}
+.panel{position:relative;width:1000px;border-radius:30px;background:linear-gradient(170deg,#fffbea,#ffe8a6);color:#2f2105;border:6px solid #8a5a16;box-shadow:0 8px 0 #5a3a08,0 20px 60px rgba(0,0,0,.6);padding:24px 34px;text-align:center}
+.panel h1{font-size:50px;font-weight:900;color:#1f7a55;letter-spacing:.5px}
+.panel h2{font-size:28px;font-weight:900;color:#a0661a;margin-bottom:6px}
+.panel p{font-size:22px;font-weight:700;margin:8px 0}
+.obtn{display:flex;justify-content:center;gap:18px;margin-top:14px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.mcol{border-radius:20px;background:rgba(255,255,255,.7);padding:12px;border:3px solid #e0a050}
+.mcol h3{font-size:20px;color:#1f7a55;margin-bottom:8px}
+.mcol .rb{display:inline-block;width:58px;height:58px;margin:5px;border-radius:16px;border:none;font-size:26px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(180deg,#b197fc,#7048e8);box-shadow:0 4px 0 #4527a0;font-family:inherit}
+.mcol .rb.done{background:linear-gradient(180deg,#69db7c,#2b8a3e);box-shadow:0 4px 0 #1d5f2e}
+.mcol .rb.cur{outline:4px solid #ff922b}
+.close{position:absolute;right:16px;top:12px;width:46px;height:46px;border-radius:50%;border:none;background:#7048e8;color:#fff;font-size:24px;cursor:pointer}
+.stg3{display:flex;gap:16px;justify-content:center;margin:14px 0}
+.stc{width:290px;border-radius:20px;background:#fff;border:3px solid #ffc94d;padding:12px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.stc b{display:block;font-size:22px;color:#1f7a55}
+.stc span{font-size:17px;font-weight:700;color:#5c3b06}
+#toast{position:absolute;left:50%;top:140px;transform:translateX(-50%);z-index:40;background:#ffe066;color:#3a1d00;font-size:28px;font-weight:900;padding:10px 26px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+.conf{position:absolute;top:-20px;width:14px;height:14px;z-index:35;animation:cf 3s linear forwards;pointer-events:none;font-size:22px}
+@keyframes cf{to{transform:translateY(780px) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+ <div id="top">
+  <div class="brand"><div class="ml">MovaLand</div><div class="ttl">Song Trail Explorers</div></div>
+  <div class="ctrls">
+   <div class="pill" id="score">🎵 0 / 12</div>
+   <button class="pill" id="menuBtn">☰ Menu</button>
+   <button class="pill off" id="timerBtn">⏱ Timer: Off</button>
+   <button class="pill" id="muteBtn">🔊 Sound</button>
+  </div>
+ </div>
+ <div id="banner"><span class="stagetag" id="stag">Stage 1</span><span class="instr" id="instr"></span></div>
+ <div id="staff"></div>
+ <div id="area"></div>
+ <div id="bottom"></div>
+ <button class="nav" id="prev" title="Previous">◀</button>
+ <button class="nav" id="next" title="Next">▶</button>
+ <div id="toast"></div>
+ <div class="ov" id="ov"></div>
+</div></div>
+<script>
+// ---------- stages & rounds ----------
+const STAGES={
+ 1:['Stage 1 · Explore the World','Look at the picture. What is it? Say it!'],
+ 2:['Stage 2 · Sing the Missing Words','Sing the song line. Say the missing words!'],
+ 3:['Stage 3 · Song Story Challenge','Look and make a sentence in the past!']};
+const ROUNDS=[
+ {st:1,sc:'river',q:'What place is it?',a:'river',line:'We swam in the <b>river</b>…'},
+ {st:1,sc:'mountain',q:'What place is it?',a:'mountain',line:'We climbed up the <b>mountain</b>…'},
+ {st:1,sc:'forest',q:'What place is it?',a:'forest',line:'We walked through the <b>forest</b>…'},
+ {st:1,sc:'senses',q:'What can we do in the world outside? Say the four words!',lyric:'To <G1>, to <G2>, to <G3>, to <G4>!',gaps:['see','smell','taste','touch'],icons:['eye','nose','mouth','hand'],line:'Take a look at the world outside…'},
+ {st:2,sc:'hot',lyric:'We swam in the river<br>Because it was so <G1>.',gaps:['hot'],icons:['sun'],rh:[['hot','top']]},
+ {st:2,sc:'climb',lyric:'We climbed up the <G1><br>And reached the <G2>.',gaps:['mountain','top'],icons:['peak','flag'],rh:[['top','hot']]},
+ {st:2,sc:'sunset',lyric:'We played in the <G1><br>And watched the sun go <G2>.',gaps:['fields','down'],icons:['grass','sunset'],rh:[['down','town']]},
+ {st:2,sc:'raft',lyric:'So we built a <G1> from wood<br>And sailed around like <G2>.',gaps:['boat','kings'],icons:['raft','crown'],rh:[['kings','thing']]},
+ {st:3,sc:'jump',acts:[['sun','be hot'],['swim','swim in the lake']],conn:'so',start:'It…',model:'It <span class="pv">was</span> hot, <span class="cs">so</span> we <span class="pv">swam</span> in the lake.',pairs:['be → was','swim → swam']},
+ {st:3,sc:'fish',acts:[['rod','fish in the river'],['nofish','not catch a fish',1]],conn:'but',start:'We…',model:'We <span class="pv">fished</span> in the river, <span class="cs">but</span> we <span class="pv">didn\'t catch</span> a fish.',pairs:['fish → fished','catch → didn\'t catch']},
+ {st:3,sc:'birdwalk',acts:[['tree','walk through the forest'],['bird','see a bird']],conn:'and',start:'We…',model:'We <span class="pv">walked</span> through the forest <span class="cs">and</span> <span class="pv">saw</span> a bird.',pairs:['walk → walked','see → saw']},
+ {st:3,sc:'build',acts:[['raft','build a boat'],['sail','want to sail on the lake']],conn:'because',start:'We…',model:'We <span class="pv">built</span> a boat <span class="cs">because</span> we <span class="pv">wanted</span> to sail on the lake.',pairs:['build → built','want → wanted']}
+];
+let cur=0,checked=false,done=Array(12).fill(false),muted=false,timerOn=false,tleft=30,tint=null,started=false;
+const $=id=>document.getElementById(id);
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+// ---------- sound (Web Audio only) ----------
+let AC=null;function ctx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',v=.16,dl=0,f2){const c=ctx();if(!c||muted)return;const t=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+const N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5,G4:392,A4:440,E4:329.63,C4:261.63};
+const sfx={
+ click(){tone(880,.06,'triangle',.1)},
+ chime(){[N.E5,N.G5,N.C6].forEach((f,i)=>tone(f,.5,'sine',.13,i*.07))},
+ ok(){[N.C5,N.E5,N.G5,N.C6].forEach((f,i)=>{tone(f,.28,'triangle',.14,i*.09);tone(f*2,.2,'sine',.04,i*.09)})},
+ soft(){tone(N.E5,.22,'sine',.1);tone(N.C5,.35,'sine',.1,.16)},
+ tick(){tone(1400,.04,'square',.05)},
+ swoosh(){tone(300,.35,'sine',.08,0,1200)},
+ note(i){const sc=[N.C5,N.D5,N.E5,N.F5,N.G5,N.A5,N.B5,N.C6];tone(sc[i%8],.25,'triangle',.12)},
+ fan(){const m=[[N.G4,.18],[N.C5,.18],[N.E5,.18],[N.G5,.36],[N.E5,.18],[N.G5,.6]];let t=0;m.forEach(([f,d])=>{tone(f,d+.1,'triangle',.15,t);tone(f/2,d+.1,'sine',.07,t);t+=d})},
+ song(){const m=[N.C5,N.C5,N.D5,N.E5,N.G5,N.E5,N.D5,N.C5,N.E5,N.G5,N.A5,N.G5,N.E5,N.C6];m.forEach((f,i)=>tone(f,.3,'triangle',.12,i*.2))}
+};
+
+// ---------- svg art helpers (no red anywhere) ----------
+let gid=0;
+const sky=(a,b,c)=>{const id='g'+(++gid);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="640" height="480" fill="url(#${id})"/>`};
+const sun=(x,y,r=34,c='#ffd43b')=>{let s=`<g transform="translate(${x},${y})"><g class="rays">`;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<line x1="${Math.cos(a)*(r+8)}" y1="${Math.sin(a)*(r+8)}" x2="${Math.cos(a)*(r+22)}" y2="${Math.sin(a)*(r+22)}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`}return s+`</g><circle r="${r}" fill="${c}"/><circle r="${r-8}" fill="#ffe066"/></g>`};
+const cloud=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" opacity=".95"><ellipse cx="0" cy="0" rx="46" ry="20" fill="#fff"/><circle cx="-16" cy="-12" r="20" fill="#fff"/><circle cx="14" cy="-16" r="24" fill="#fff"/></g>`;
+const tree=(x,y,s=1,c='#37b24d')=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-7" y="-46" width="14" height="48" rx="4" fill="#8a5a2b"/><circle cx="0" cy="-74" r="34" fill="${c}"/><circle cx="-24" cy="-56" r="22" fill="${c}"/><circle cx="24" cy="-56" r="22" fill="${c}"/><circle cx="-8" cy="-84" r="14" fill="#8ce99a" opacity=".5"/></g>`;
+const pine=(x,y,s=1,c='#2b8a3e')=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-5" y="-16" width="10" height="18" fill="#7a4a1a"/><polygon points="-30,-14 0,-60 30,-14" fill="${c}"/><polygon points="-24,-40 0,-86 24,-40" fill="${c}"/><polygon points="-17,-66 0,-106 17,-66" fill="${c}"/></g>`;
+const flower=(x,y,c='#f783ac',s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><line x1="0" y1="0" x2="0" y2="-20" stroke="#2f9e44" stroke-width="3"/><circle cx="-5" cy="-24" r="5" fill="${c}"/><circle cx="5" cy="-24" r="5" fill="${c}"/><circle cx="0" cy="-30" r="5" fill="${c}"/><circle cx="0" cy="-19" r="5" fill="${c}"/><circle cx="0" cy="-24" r="4" fill="#ffd43b"/></g>`;
+const SK=['#f1c27d','#c68642','#e0ac69','#8d5524'];
+function kid(x,y,s=1,o={}){const sh=o.shirt||'#ff922b',hr=o.hair||'#5c3b1e',sk=o.skin||SK[0],pa=o.pants||'#364fc7',ar=o.arms||'down';
+ let arms='';if(ar==='down')arms=`<path d="M-15,-66 l-10,30 M15,-66 l10,30" stroke="${sk}" stroke-width="8" stroke-linecap="round"/>`;
+ else if(ar==='up')arms=`<path d="M-15,-68 l-16,-30 M15,-68 l16,-30" stroke="${sk}" stroke-width="8" stroke-linecap="round"/>`;
+ else if(ar==='point')arms=`<path d="M-15,-66 l-10,30 M15,-68 l30,-14" stroke="${sk}" stroke-width="8" stroke-linecap="round"/>`;
+ else if(ar==='hold')arms=`<path d="M-15,-66 l18,14 M15,-66 l14,16" stroke="${sk}" stroke-width="8" stroke-linecap="round"/>`;
+ const crown=o.crown?`<path d="M-15,-112 l0,-16 l8,8 l7,-12 l7,12 l8,-8 l0,16z" fill="#fcc419" stroke="#e67700" stroke-width="2"/>`:'';
+ const hair=o.girl?`<path d="M-16,-96 q0,-22 16,-22 q16,0 16,22 l4,22 q-4,4 -8,0 l-2,-18 h-20 l-2,18 q-4,4 -8,0z" fill="${hr}"/>`:`<path d="M-16,-96 q0,-22 16,-22 q16,0 16,22 q-8,-8 -16,-8 q-8,0 -16,8z" fill="${hr}"/>`;
+ return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-8,-40 l-4,40 M8,-40 l4,40" stroke="${pa}" stroke-width="10" stroke-linecap="round"/>${o.girl?`<path d="M-18,-44 h36 l6,16 h-48z" fill="${o.skirt||'#f783ac'}"/>`:''}<rect x="-16" y="-74" width="32" height="36" rx="10" fill="${sh}"/>${arms}<circle cx="0" cy="-94" r="17" fill="${sk}"/>${hair}<circle cx="-6" cy="-94" r="2.3" fill="#222"/><circle cx="6" cy="-94" r="2.3" fill="#222"/><path d="M-6,-86 q6,5 12,0" stroke="#222" stroke-width="2" fill="none"/>${crown}</g>`}
+function swimmer(x,y,o={}){const sk=o.skin||SK[0],hr=o.hair||'#5c3b1e';return `<g transform="translate(${x},${y})"><ellipse class="rip" cx="0" cy="4" rx="40" ry="9" fill="none" stroke="#e7f5ff" stroke-width="3"/><path d="M14,0 q16,-30 34,-22" stroke="${sk}" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-10" r="16" fill="${sk}"/><path d="M-16,-12 q0,-20 16,-20 q16,0 16,20 q-8,-8 -16,-8 q-8,0 -16,8z" fill="${hr}"/><circle cx="-5" cy="-11" r="2.2" fill="#222"/><circle cx="6" cy="-11" r="2.2" fill="#222"/><path d="M-5,-4 q5,4 10,0" stroke="#222" stroke-width="2" fill="none"/></g>`}
+const fish=(x,y,s=1,c='#ff922b')=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="20" ry="11" fill="${c}"/><path d="M18,0 l14,-10 v20z" fill="${c}"/><circle cx="-10" cy="-3" r="2.5" fill="#222"/></g>`;
+const bird=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="18" ry="13" fill="#7048e8"/><circle cx="-14" cy="-10" r="10" fill="#7048e8"/><path d="M-24,-10 l-10,4 10,3z" fill="#fab005"/><circle cx="-16" cy="-12" r="2.5" fill="#fff"/><circle cx="-16" cy="-12" r="1.2" fill="#222"/><path d="M4,-4 q12,-10 22,2 q-10,6 -22,2z" fill="#5f3dc4"/><path d="M16,4 l14,8 -16,0z" fill="#5f3dc4"/></g>`;
+const raft=(x,y,s=1,sail=true)=>{let g=`<g transform="translate(${x},${y}) scale(${s})">`;for(let i=0;i<7;i++)g+=`<rect x="${-105+i*30}" y="-14" width="30" height="24" rx="11" fill="${i%2?'#c08040':'#d9a066'}" stroke="#7a4a1a" stroke-width="2.5"/>`;if(sail)g+=`<rect x="-4" y="-130" width="8" height="118" fill="#7a4a1a"/><path d="M4,-126 h78 v70 h-78z" fill="#ffe8a3" stroke="#a0661a" stroke-width="3"/><circle cx="43" cy="-96" r="12" fill="none" stroke="#f08c00" stroke-width="3"/><path d="M37,-92 q6,5 12,0" stroke="#f08c00" stroke-width="2.5" fill="none"/>`;return g+'</g>'};
+const water=(y,c='#4dabf7',c2='#a5d8ff')=>`<rect x="0" y="${y}" width="640" height="${480-y}" fill="${c}"/><path d="M40,${y+30} q20,-8 40,0 M200,${y+60} q20,-8 40,0 M420,${y+40} q20,-8 40,0 M540,${y+90} q20,-8 40,0 M120,${y+110} q20,-8 40,0" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const arrow=(x,y,rot=0)=>`<g transform="translate(${x},${y}) rotate(${rot})"><g class="bob"><g class="qp"><path d="M0,0 l-22,-30 h12 v-40 h20 v40 h12z" fill="#ffd43b" stroke="#5c3b06" stroke-width="4" stroke-linejoin="round"/></g></g></g>`;
+const ring=(x,y,rx,ry)=>`<ellipse class="qp" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#ffd43b" stroke-width="6" stroke-dasharray="16 10"/>`;
+const qbub=(x,y)=>`<g transform="translate(${x},${y})"><g class="bob"><circle r="30" fill="#fff" stroke="#7048e8" stroke-width="5"/><text y="15" text-anchor="middle" font-size="44" font-weight="900" fill="#7048e8" font-family="Trebuchet MS,Verdana,sans-serif">?</text></g></g>`;
+const mtn=(x,y,s=1,c='#7950f2')=>`<g transform="translate(${x},${y}) scale(${s})"><polygon points="-200,0 0,-300 200,0" fill="${c}"/><polygon points="0,-300 200,0 60,0" fill="#000" opacity=".12"/><polygon points="-52,-222 0,-300 52,-222 26,-234 10,-214 -12,-236 -30,-218" fill="#f8f9fa"/></g>`;
+const flagp=(x,y,c='#ffd43b')=>`<g transform="translate(${x},${y})"><rect x="-2" y="-60" width="5" height="60" fill="#5c3b06"/><path d="M3,-60 q22,6 36,-2 v24 q-14,8 -36,2z" fill="${c}"/></g>`;
+const ball=(x,y,r=14)=>`<g transform="translate(${x},${y})"><circle r="${r}" fill="#fff" stroke="#495057" stroke-width="2.5"/><circle r="${r*.35}" fill="#fcc419"/></g>`;
+const thermo=(x,y)=>`<g transform="translate(${x},${y})"><rect x="-10" y="-80" width="20" height="74" rx="10" fill="#fff" stroke="#495057" stroke-width="3"/><rect x="-4" y="-66" width="8" height="58" rx="4" fill="#f76707"/><circle cx="0" cy="0" r="15" fill="#f76707" stroke="#495057" stroke-width="3"/></g>`;
+const hills=(y,c1='#8ce99a',c2='#69db7c')=>`<path d="M0,${y} q160,-70 320,-10 q160,-60 320,0 V480 H0z" fill="${c1}"/><path d="M0,${y+40} q200,-50 400,0 q120,30 240,-10 V480 H0z" fill="${c2}"/>`;
+// small icons for gaps & chips (viewBox 0 0 60 60)
+const ICON={
+ sun:`<circle cx="30" cy="30" r="13" fill="#fcc419"/><g stroke="#fcc419" stroke-width="4" stroke-linecap="round"><path d="M30,5v8M30,47v8M5,30h8M47,30h8M12,12l6,6M42,42l6,6M12,48l6,-6M42,18l6,-6"/></g>`,
+ peak:`<polygon points="4,52 30,8 56,52" fill="#7950f2"/><polygon points="22,22 30,8 38,22 30,19" fill="#fff" stroke="#adb5bd"/>`,
+ flag:`<polygon points="8,54 30,18 52,54" fill="#adb5bd"/><rect x="28" y="4" width="4" height="18" fill="#5c3b06"/><path d="M32,4 h16 v10 h-16z" fill="#fcc419"/>`,
+ grass:`<rect x="2" y="34" width="56" height="22" rx="4" fill="#69db7c"/><g stroke="#2b8a3e" stroke-width="3"><path d="M10,40v-10M18,40v-14M30,40v-10M42,40v-14M50,40v-10"/></g>`,
+ sunset:`<rect x="0" y="0" width="60" height="60" rx="8" fill="#ffd8a8"/><circle cx="30" cy="40" r="15" fill="#ff922b"/><rect x="0" y="40" width="60" height="20" fill="#69db7c"/><path d="M30,8v12M24,15l6,7 6,-7" stroke="#7048e8" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ raft:`<g stroke="#7a4a1a" stroke-width="2"><rect x="4" y="40" width="13" height="14" rx="6" fill="#d9a066"/><rect x="17" y="40" width="13" height="14" rx="6" fill="#c08040"/><rect x="30" y="40" width="13" height="14" rx="6" fill="#d9a066"/><rect x="43" y="40" width="13" height="14" rx="6" fill="#c08040"/></g><rect x="28" y="6" width="4" height="34" fill="#7a4a1a"/><path d="M32,8 h18 v20 h-18z" fill="#ffe8a3" stroke="#a0661a" stroke-width="2"/>`,
+ crown:`<path d="M6,46 v-30 l12,12 l12,-20 l12,20 l12,-12 v30z" fill="#fcc419" stroke="#e67700" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="36" r="4" fill="#7048e8"/>`,
+ eye:`<path d="M4,30 q26,-26 52,0 q-26,26 -52,0z" fill="#fff" stroke="#495057" stroke-width="3"/><circle cx="30" cy="30" r="10" fill="#37b24d"/><circle cx="30" cy="30" r="4.5" fill="#222"/>`,
+ nose:`<path d="M30,6 q-4,26 -14,34 q4,10 14,8 q10,2 14,-8 q-10,-8 -14,-34z" fill="#f1c27d" stroke="#a0661a" stroke-width="3"/><circle cx="23" cy="44" r="3" fill="#a0661a"/><circle cx="37" cy="44" r="3" fill="#a0661a"/>`,
+ mouth:`<path d="M8,26 q22,26 44,0 q-22,-8 -44,0z" fill="#e599f7" stroke="#862e9c" stroke-width="3"/><path d="M16,30 q14,10 28,0" fill="#f783ac"/>`,
+ hand:`<path d="M18,56 v-22 l-6,-10 q-2,-6 4,-6 l6,8 v-18 q0,-5 4,-5 q4,0 4,5 v14 v-18 q0,-5 4,-5 q4,0 4,5 v18 v-14 q0,-5 4,-5 q4,0 4,5 v26 q0,14 -10,22z" fill="#f1c27d" stroke="#a0661a" stroke-width="3" stroke-linejoin="round"/>`,
+ swim:`<rect x="0" y="34" width="60" height="26" rx="6" fill="#4dabf7"/><circle cx="24" cy="30" r="9" fill="#f1c27d"/><path d="M33,30 q8,-14 18,-10" stroke="#f1c27d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6,44 q8,-5 16,0 t16,0 t16,0" stroke="#fff" stroke-width="3" fill="none"/>`,
+ rod:`<path d="M6,54 L46,8" stroke="#7a4a1a" stroke-width="4" stroke-linecap="round"/><path d="M46,8 q6,20 4,34" stroke="#495057" stroke-width="1.5" fill="none"/><circle cx="50" cy="44" r="4" fill="#fcc419"/>`,
+ nofish:`<g transform="translate(30,30)"><ellipse rx="16" ry="9" fill="#ff922b"/><path d="M14,0 l10,-8 v16z" fill="#ff922b"/></g><circle cx="30" cy="30" r="25" fill="none" stroke="#7048e8" stroke-width="5"/><line x1="12" y1="12" x2="48" y2="48" stroke="#7048e8" stroke-width="5"/>`,
+ tree:`<rect x="26" y="34" width="8" height="22" fill="#8a5a2b"/><circle cx="30" cy="26" r="18" fill="#37b24d"/><path d="M10,58 q20,-10 40,0" stroke="#e8c48a" stroke-width="5" fill="none"/>`,
+ bird:`<g transform="translate(34,32) scale(1.1)"><ellipse rx="16" ry="11" fill="#7048e8"/><circle cx="-12" cy="-9" r="9" fill="#7048e8"/><path d="M-20,-9 l-8,3 8,3z" fill="#fab005"/><circle cx="-13" cy="-11" r="2" fill="#fff"/></g>`,
+ sail:`<rect x="0" y="40" width="60" height="20" fill="#4dabf7"/><path d="M10,40 h40 l-6,8 h-28z" fill="#c08040"/><rect x="28" y="8" width="4" height="32" fill="#7a4a1a"/><path d="M32,10 l16,26 h-16z" fill="#ffd43b"/>`
+};
+const ic=(k,w=34)=>`<svg viewBox="0 0 60 60" width="${w}" height="${w}">${ICON[k]}</svg>`;
+
+// ---------- scenes (640x480) ----------
+function scene(k){let s=`<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice">`;
+ switch(k){
+ case 'river':s+=sky('#74c0fc','#d0ebff')+sun(560,70)+cloud(130,70)+cloud(380,50,.8)+hills(250)+tree(70,300,1.1)+tree(580,290,.9,'#2f9e44')+
+  `<path d="M0,330 q160,-40 320,0 t320,-10 V430 q-160,30 -320,-6 t-320,10z" fill="#4dabf7"/><path d="M60,360 q20,-6 40,0 M260,380 q20,-6 40,0 M470,360 q20,-6 40,0" stroke="#d0ebff" stroke-width="4" fill="none" stroke-linecap="round"/>`+
+  swimmer(240,372,{skin:SK[1],hair:'#222'})+swimmer(380,384,{hair:'#e0a040'})+flower(40,460)+flower(600,462,'#b197fc')+ring(320,378,300,52)+arrow(470,330,20);break;
+ case 'mountain':s+=sky('#91a7ff','#e5dbff')+cloud(120,80)+cloud(520,110,.7)+mtn(320,420,1.15)+mtn(90,430,.6,'#9775fa')+mtn(580,430,.55,'#845ef7')+hills(400,'#8ce99a','#69db7c')+
+  `<path d="M250,410 l40,-40 -20,-30 40,-40 -20,-40 30,-40" stroke="#e8c48a" stroke-width="7" fill="none" stroke-dasharray="12 8" stroke-linecap="round"/>`+kid(318,92,.55,{shirt:'#40c057',arms:'up'})+flagp(345,70)+ring(320,240,170,170)+arrow(560,250,60);break;
+ case 'forest':s+=sky('#96f2d7','#e6fcf5');for(let i=0;i<9;i++)s+=pine(30+i*75,230+(i%2)*14,1.1,i%2?'#2b8a3e':'#2f9e44');
+  s+=`<rect x="0" y="240" width="640" height="240" fill="#69db7c"/>`;for(let i=0;i<7;i++)s+=tree(50+i*92,330+(i%2)*30,1,i%3?'#37b24d':'#2b8a3e');
+  s+=`<path d="M260,480 q40,-80 60,-120 q20,-40 70,-60" stroke="#e8c48a" stroke-width="34" fill="none" stroke-linecap="round"/>`+kid(300,430,.9,{shirt:'#ff922b',arms:'point',skin:SK[1],hair:'#222'})+kid(360,440,.9,{girl:1,shirt:'#9775fa',hair:'#e0a040'})+bird(520,160,1)+ring(320,290,300,150)+arrow(110,120,-30);break;
+ case 'senses':{s+=sky('#fff3bf','#ffe8cc');const t=[['eye',20,20],['nose',330,20],['mouth',20,250],['hand',330,250]];
+  t.forEach(([k2,x,y],i)=>{s+=`<g transform="translate(${x},${y})"><rect width="290" height="210" rx="22" fill="#fff" stroke="#ffc94d" stroke-width="5"/>`;
+   if(k2==='eye')s+=`<g transform="translate(70,105) scale(2)"><path d="M-30,0 q30,-30 60,0 q-30,30 -60,0z" fill="#fff" stroke="#495057" stroke-width="3"/><circle r="11" fill="#37b24d"/><circle r="5" fill="#222"/></g><g transform="translate(220,105)"><g class="bob"><path d="M0,0 q-30,-40 -40,-10 q10,20 40,10 q30,-40 40,-10 q-10,20 -40,10" fill="#b197fc"/><path d="M0,0 q-24,30 -30,10 q6,-10 30,-10 q24,30 30,10 q-6,-10 -30,-10" fill="#e599f7"/></g></g>`;
+   if(k2==='nose')s+=`<g transform="translate(90,110) scale(1.7)">${'<g transform="translate(-30,-30)">'+ICON.nose+'</g>'}</g>${flower(210,170,'#f783ac',2.4)}<path d="M150,90 q10,-10 20,0 t20,0 M150,110 q10,-10 20,0 t20,0" stroke="#adb5bd" stroke-width="3" fill="none"/>`;
+   if(k2==='mouth')s+=`<g transform="translate(90,110) scale(1.8)">${'<g transform="translate(-30,-30)">'+ICON.mouth+'</g>'}</g><g transform="translate(215,170)"><polygon points="-22,-50 22,-50 0,20" fill="#e8c48a" stroke="#a0661a" stroke-width="3"/><circle cx="0" cy="-66" r="24" fill="#fcc419"/><circle cx="-10" cy="-86" r="16" fill="#ffd8a8"/><circle cx="12" cy="-84" r="16" fill="#b2f2bb"/></g>`;
+   if(k2==='hand')s+=`<g transform="translate(205,30)"><rect x="-30" y="0" width="60" height="180" fill="#8a5a2b"/><path d="M-20,30 q8,10 0,20 M10,80 q8,10 0,20 M-12,130 q8,10 0,20" stroke="#5c3b1e" stroke-width="4" fill="none"/></g><g transform="translate(90,110) scale(1.8)"><g transform="translate(-30,-30)">${ICON.hand}</g></g>`;
+   s+=`<circle cx="30" cy="30" r="18" fill="#7048e8"/><text x="30" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="Trebuchet MS,Verdana">${i+1}</text></g>`});break;}
+ case 'hot':s+=sky('#ffd8a8','#fff3bf')+sun(320,80,46,'#fcc419')+thermo(560,200)+hills(230,'#b2f2bb','#8ce99a')+tree(80,280,1.1)+
+  `<path d="M0,300 q160,-30 320,0 t320,0 V480 H0z" fill="#4dabf7"/><path d="M60,350 q20,-6 40,0 M260,420 q20,-6 40,0 M470,360 q20,-6 40,0" stroke="#d0ebff" stroke-width="4" fill="none" stroke-linecap="round"/>`+
+  swimmer(220,360,{skin:SK[1],hair:'#222'})+swimmer(360,390,{hair:'#e0a040'})+swimmer(480,350,{skin:SK[2]})+`<g fill="#74c0fc"><circle cx="530" cy="160" r="6"/><circle cx="545" cy="140" r="5"/></g>`;break;
+ case 'climb':s+=sky('#a5d8ff','#e7f5ff')+cloud(110,90)+mtn(320,450,1.2)+hills(430)+`<path d="M200,440 l40,-50 -20,-40 50,-50 -20,-50 50,-60 20,-60" stroke="#e8c48a" stroke-width="7" fill="none" stroke-dasharray="12 8" stroke-linecap="round"/>`+
+  kid(250,330,.5,{shirt:'#ff922b',arms:'up',skin:SK[1],hair:'#222'})+kid(290,240,.5,{girl:1,shirt:'#9775fa',arms:'up'})+kid(318,108,.55,{shirt:'#40c057',arms:'up',skin:SK[2]})+flagp(345,86);break;
+ case 'sunset':s+=sky('#9775fa','#ffc078')+`<circle cx="430" cy="300" r="70" fill="#ff922b"/><circle cx="430" cy="300" r="56" fill="#ffa94d"/>`+`<path d="M0,290 q200,-40 400,0 t240,-10 V480 H0z" fill="#69db7c"/><path d="M0,340 q300,-40 640,0 V480 H0z" fill="#51cf66"/>`;
+  for(let i=0;i<14;i++)s+=`<path d="M${20+i*46},${470-(i%3)*8} v-16" stroke="#2b8a3e" stroke-width="3"/>`;
+  s+=kid(160,420,.85,{shirt:'#40c057',arms:'up'})+kid(300,430,.85,{shirt:'#20c997',arms:'up',skin:SK[1],hair:'#222'})+kid(440,425,.85,{girl:1,shirt:'#fcc419',arms:'up',hair:'#e0a040'})+ball(230,300,16)+`<path d="M420,150 v40 M405,175 l15,18 15,-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" class="qp"/>`;break;
+ case 'raft':s+=sky('#74c0fc','#e7f5ff')+cloud(500,80)+mtn(150,300,.6,'#b197fc')+hills(270,'#8ce99a','#69db7c')+tree(560,290,1)+water(300)+
+  raft(320,390,1.3)+kid(240,370,.75,{shirt:'#40c057',crown:1,arms:'hold'})+kid(320,368,.75,{shirt:'#ff922b',crown:1,skin:SK[1],hair:'#222',arms:'up'})+kid(410,370,.75,{girl:1,shirt:'#9775fa',crown:1,hair:'#e0a040',arms:'up'});break;
+ case 'jump':s+=sky('#ffd8a8','#fff3bf')+sun(540,80,40,'#fcc419')+thermo(80,190)+hills(230,'#b2f2bb','#8ce99a')+water(300,'#3bc9db','#c5f6fa')+
+  `<path d="M380,300 h150 v-60 h-20" stroke="#8a5a2b" stroke-width="10" fill="none"/>`+kid(420,250,.7,{shirt:'#fcc419',arms:'up',skin:SK[2]})+swimmer(250,370,{hair:'#e0a040'})+swimmer(160,410,{skin:SK[3],hair:'#222'});break;
+ case 'fish':s+=sky('#a5d8ff','#e7f5ff')+cloud(140,70)+tree(560,230,1.1)+hills(210)+water(270)+`<rect x="0" y="240" width="320" height="24" fill="#a0661a"/><rect x="40" y="260" width="12" height="80" fill="#7a4a1a"/><rect x="260" y="260" width="12" height="80" fill="#7a4a1a"/>`+
+  kid(120,244,.75,{shirt:'#40c057'})+kid(220,244,.75,{girl:1,shirt:'#9775fa',hair:'#e0a040'})+`<path d="M135,180 L330,110 M235,180 L400,130" stroke="#7a4a1a" stroke-width="5"/><path d="M330,110 q10,120 6,230 M400,130 q8,110 4,200" stroke="#495057" stroke-width="2" fill="none"/>`+
+  `<g transform="translate(70,226)"><path d="M-14,-24 h28 l-4,24 h-20z" fill="#adb5bd" stroke="#495057" stroke-width="2"/></g>`+fish(500,420,1.2)+fish(560,380,1,'#fcc419')+`<g class="qp"><text x="480" y="370" font-size="40" font-weight="900" fill="#fff" font-family="Trebuchet MS">?</text></g>`;break;
+ case 'birdwalk':s+=sky('#96f2d7','#e6fcf5');for(let i=0;i<9;i++)s+=pine(30+i*75,220+(i%2)*14,1.1,i%2?'#2b8a3e':'#2f9e44');
+  s+=`<rect x="0" y="230" width="640" height="250" fill="#69db7c"/><path d="M0,430 q200,-60 320,-40 t320,-60" stroke="#e8c48a" stroke-width="40" fill="none"/>`+tree(520,330,1.6,'#2b8a3e')+`<path d="M520,220 h-70" stroke="#8a5a2b" stroke-width="10"/>`+bird(470,198,1.2)+
+  kid(170,420,.85,{shirt:'#ff922b',skin:SK[1],hair:'#222'})+kid(260,405,.85,{girl:1,shirt:'#20c997',arms:'point'})+kid(340,395,.85,{shirt:'#fcc419',skin:SK[2]});break;
+ case 'build':s+=sky('#a5d8ff','#e7f5ff')+cloud(520,70)+hills(220)+water(300)+`<rect x="0" y="330" width="640" height="150" fill="#ffe8a3"/>`+raft(330,420,1.1,false)+
+  `<rect x="150" y="380" width="90" height="16" rx="8" fill="#d9a066" stroke="#7a4a1a" stroke-width="2"/><rect x="160" y="362" width="90" height="16" rx="8" fill="#c08040" stroke="#7a4a1a" stroke-width="2"/>`+
+  kid(230,420,.75,{shirt:'#40c057',arms:'hold'})+kid(450,420,.75,{girl:1,shirt:'#9775fa',hair:'#e0a040',arms:'hold'})+`<g transform="translate(470,350) rotate(-30)"><rect x="-4" y="-10" width="8" height="40" fill="#8a5a2b"/><rect x="-14" y="-18" width="28" height="12" rx="3" fill="#868e96"/></g>`+
+  `<g opacity=".6"><path d="M560,300 l20,-60 h20 l-20,60z" fill="#ffd43b"/></g>`+qbub(560,180);break;
+ }
+ return s+'</svg>'}
+
+// ---------- render ----------
+function staff(){let s=`<svg width="250" height="52" viewBox="0 0 250 52">`;for(let i=0;i<5;i++)s+=`<line x1="4" x2="246" y1="${8+i*9}" y2="${8+i*9}" stroke="rgba(255,236,170,.45)" stroke-width="1.5"/>`;
+ for(let i=0;i<12;i++){const x=16+i*19.5,y=40-((i*3)%9)*3.2,c=done[i]?'#ffd43b':'rgba(255,255,255,.18)';s+=`<g style="cursor:pointer" onclick="go(${i})"><ellipse cx="${x}" cy="${y}" rx="6.5" ry="5" fill="${c}" transform="rotate(-20 ${x} ${y})" ${i===cur?'stroke="#8ce99a" stroke-width="2.5"':''}/><line x1="${x+6}" y1="${y}" x2="${x+6}" y2="${y-20}" stroke="${c}" stroke-width="2"/></g>`}
+ $('staff').innerHTML=s+'</svg>'}
+function lyricHTML(rd,show){let h=rd.lyric;rd.gaps.forEach((g,i)=>{h=h.replace('<G'+(i+1)+'>',show?`<span class="gap on">${g}</span>`:`<span class="gap">${ic(rd.icons[i])} ?</span>`)});return h}
+const TW=a=>Math.min(70,Math.floor((462-9*(a.length-1))/a.length));
+let tok=0;
+function render(){tok++;checked=false;const rd=ROUNDS[cur];$('stag').textContent=STAGES[rd.st][0];$('instr').innerHTML=STAGES[rd.st][1]+` <span class="rndp">${cur+1}/12</span>`;
+ let right='';
+ if(rd.st===1&&!rd.lyric){right=`<div class="lbl">🧭 Explorer's question</div><div class="q">${rd.q}</div><div class="hint">Look at the yellow arrow. Say the word aloud!</div><div class="tiles" id="tiles">${[...rd.a].map(()=>`<div class="tile" style="width:${TW(rd.a)}px;height:${Math.round(TW(rd.a)*1.22)}px;font-size:${Math.round(TW(rd.a)*.75)}px"></div>`).join('')}</div><div class="hint">${rd.a.length} letters</div><div id="rev"></div>`}
+ else if(rd.lyric&&rd.st===1){right=`<div class="lbl">🎵 From the song</div><div class="q" style="font-size:26px">${rd.q}</div><div class="lyric" id="ly"><span class="nt">♫</span>${lyricHTML(rd,false)}</div><div class="hint">Look at pictures 1–4. One word for each picture!</div><div id="rev"></div>`}
+ else if(rd.st===2){right=`<div class="lbl">🎤 Sing the line</div><div class="lyric" id="ly"><span class="nt">♫</span>${lyricHTML(rd,false)}</div><div class="hint">Look at the picture clues in the gaps 👆</div><div class="rhymes">${rd.rh.map(([a,b])=>`<div class="rh">🎶 Rhyme tip: one word rhymes with <b>${b}</b></div>`).join('')}</div><div id="rev"></div>`}
+ else {right=`<div class="lbl">📖 Tell the song story · past simple</div><div class="chips"><div class="act ${rd.acts[0][2]?'neg':''}">${ic(rd.acts[0][0],58)}${rd.acts[0][1]}</div><div class="conn c-${rd.conn}">${rd.conn}</div><div class="act ${rd.acts[1][2]?'neg':''}">${ic(rd.acts[1][0],58)}${rd.acts[1][1]}</div></div><div class="starter">Start with: <b>${rd.start}</b> &nbsp;·&nbsp; Use <b>${rd.conn}</b>!</div><div id="rev" style="display:flex;flex-direction:column;gap:12px"></div>`}
+ const tag=rd.st===1?'🗺️ Look closely':rd.st===2?'🎵 Song scene':'📸 Our trip';
+ $('area').innerHTML=`<div class="row"><div class="pic">${scene(rd.sc)}${rd.sc==='senses'?'':`<div class="tagc">${tag}</div>`}</div><div class="card">${right}</div></div>`;
+ $('bottom').innerHTML=`<button class="btn check pulse" id="chk">🔍 Check</button>`;$('chk').onclick=doCheck;
+ staff();if(timerOn)startTimer();else{stopTimer();updTimer()}}
+function doCheck(){if(checked)return;checked=true;stopTimer();updTimer();const rd=ROUNDS[cur];sfx.chime();
+ const tk=++tok;if(rd.st===1&&!rd.lyric){[...$('tiles').children].forEach((t,i)=>setTimeout(()=>{if(tk!==tok)return;t.textContent=rd.a[i];t.classList.add('on');sfx.note(i)},120*i));
+  setTimeout(()=>{if(tk!==tok)return;$('rev').innerHTML=`<div class="sing">🎵 In the song: ${rd.line}</div>`},120*rd.a.length+100)}
+ else if(rd.lyric){$('ly').innerHTML=`<span class="nt">♫</span>`+lyricHTML(rd,true);rd.gaps.forEach((g,i)=>setTimeout(()=>sfx.note(i*2),150*i));
+  $('rev').innerHTML=rd.st===1?`<div class="sing">🎵 ${rd.line} Sing it together!</div>`:`<div class="sing">🎶 Now sing the two lines together!</div>`}
+ else {$('rev').innerHTML=`<div class="model"><small>Model sentence</small>${rd.model.replace('class="cs"',`class="cs" style="color:${({and:'#2b9a4e',but:'#8a4fe0',so:'#f08c00',because:'#0b9a9a'})[rd.conn]}"`)}</div><div class="pairs">${rd.pairs.map(p=>`<span class="pair">${p}</span>`).join('')}</div><div class="yours">Did you say a different good sentence? Great — that counts too! ⭐</div>`}
+ $('bottom').innerHTML=`<button class="btn ok" id="ok">✓ Got it!</button><button class="btn no" id="again">✗ Try again</button><button class="btn next" id="nx">${cur<11?'Next ➜':'Finish 🏆'}</button>`;
+ $('ok').onclick=()=>{if(!done[cur]){done[cur]=true;updScore();staff()}sfx.ok();toast('⭐ Super explorer!');confetti(18)};
+ $('again').onclick=()=>{sfx.soft();render()};
+ $('nx').onclick=()=>go(cur+1,true)}
+function updScore(){$('score').textContent='🎵 '+done.filter(Boolean).length+' / 12'}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1400)}
+function go(i,seq){sfx.click();if(i>11){finish();return}if(i<0)i=0;const ns=ROUNDS[i].st!==ROUNDS[cur].st;cur=i;hideOv();render();if(seq&&ns)stageIntro(ROUNDS[i].st)}
+function hideOv(){$('ov').classList.add('hide');$('ov').innerHTML=''}
+function showOv(h){$('ov').innerHTML=h;$('ov').classList.remove('hide')}
+function startScreen(){stopTimer();showOv(`<div class="panel"><svg viewBox="0 0 700 170" width="700" height="170">${(()=>{let g=`<path d="M0,150 q175,-60 350,-10 t350,-10 V170 H0z" fill="#69db7c"/>`+pine(60,150,.9)+tree(640,150,.9)+mtn(350,150,.45)+sun(560,50,24);
+  g+=`<path d="M70,135 q140,-50 280,-20 t280,-20" stroke="#e8c48a" stroke-width="7" fill="none" stroke-dasharray="12 9"/>`;['♪','♫','♪','♬','♫'].forEach((n,i)=>g+=`<text class="bob" style="animation-delay:${i*.3}s" x="${120+i*110}" y="${70+(i%2)*20}" font-size="38" fill="${['#7048e8','#f08c00','#2b8a3e','#0b9a9a','#ae3ec9'][i]}" font-weight="900">${n}</text>`);
+  return g+kid(250,150,.55,{shirt:'#ff922b'})+kid(300,150,.55,{girl:1,shirt:'#9775fa',hair:'#e0a040'})+kid(450,150,.55,{shirt:'#40c057',skin:SK[1],hair:'#222'})})()}</svg>
+ <h1>Song Trail Explorers</h1><h2>🎵 “Take a look at the world outside!”</h2>
+ <div class="stg3"><div class="stc"><b>🗺️ Stage 1</b><span>Explore the world: places & senses</span></div><div class="stc"><b>🎤 Stage 2</b><span>Sing the missing words & rhymes</span></div><div class="stc"><b>📖 Stage 3</b><span>Tell the song story in the past</span></div></div>
+ <p>Look at the clue 👀 → say the answer aloud 🗣️ → press <b>🔍 Check</b>. Collect all 12 golden notes!</p>
+ <div class="obtn"><button class="btn next" id="go1">▶ Start</button><button class="btn no" id="mn1">☰ Choose a round</button></div></div>`);
+ $('go1').onclick=()=>{started=true;cur=0;render();stageIntro(1)};$('mn1').onclick=openMenu}
+function stageIntro(st){const d={1:['🗺️','Look at each picture. Say the place or the word from the song. Then press Check!'],2:['🎤','Sing the song line. The pictures in the gaps and the rhyme tips will help you!'],3:['📖','Tell the story of the trip. Use the past: swam, climbed, saw… and join ideas with and, but, so, because!']}[st];
+ sfx.swoosh();showOv(`<div class="panel" style="width:820px"><div style="font-size:80px">${d[0]}</div><h1 style="font-size:44px">${STAGES[st][0]}</h1><p style="font-size:25px">${d[1]}</p><div class="obtn"><button class="btn next" id="sgo">Let's go! ➜</button></div></div>`);$('sgo').onclick=()=>{sfx.click();hideOv()}}
+function openMenu(){sfx.click();let h=`<div class="panel"><button class="close" id="cl">✕</button><h1 style="font-size:40px">☰ Choose a round</h1><div class="mgrid">`;
+ for(let st=1;st<=3;st++){h+=`<div class="mcol"><h3>${STAGES[st][0]}</h3>`;ROUNDS.forEach((r,i)=>{if(r.st===st)h+=`<button class="rb ${done[i]?'done':''} ${i===cur&&started?'cur':''}" data-i="${i}">${i+1}</button>`});h+='</div>'}
+ h+=`</div><div class="obtn"><button class="btn no" id="hm">🏠 Start screen</button><button class="btn next" id="fin">🏆 Final screen</button></div></div>`;showOv(h);
+ $('cl').onclick=()=>{if(started)hideOv();else startScreen()};$('hm').onclick=startScreen;$('fin').onclick=finish;
+ document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{started=true;go(+b.dataset.i)})}
+function finish(){stopTimer();started=true;$('toast').classList.remove('on');sfx.fan();setTimeout(()=>sfx.song(),1500);confetti(70);const n=done.filter(Boolean).length;
+ let notes='';for(let i=0;i<12;i++)notes+=`<text x="${30+i*50}" y="${60-(i%3)*14}" font-size="40" font-weight="900" fill="${done[i]?'#f59f00':'#ced4da'}" class="bob" style="animation-delay:${i*.12}s">♪</text>`;
+ showOv(`<div class="panel"><div style="font-size:70px">🏆</div><h1>Amazing Song Explorer!</h1><svg viewBox="0 0 640 80" width="640" height="80">${notes}</svg><p style="font-size:28px">You collected <b>${n}</b> of 12 golden notes!</p>
+ <p style="font-size:24px;color:#1f7a55">🎵 Take a look at the world outside — let's go out there, me and you! 🎵</p><div class="obtn"><button class="btn next" id="pa">🔁 Play again</button><button class="btn no" id="mn2">☰ Menu</button></div></div>`);
+ $('pa').onclick=()=>{done=Array(12).fill(false);updScore();cur=0;render();stageIntro(1)};$('mn2').onclick=openMenu}
+function confetti(n){const cs=['#ffd43b','#ff922b','#69db7c','#b197fc','#f783ac','#63e6be'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.textContent=i%3?'':'♪';c.style.left=Math.random()*1280+'px';c.style.color=cs[i%cs.length];if(i%3)c.style.background=cs[i%cs.length],c.style.borderRadius='50%';c.style.animationDelay=Math.random()*1.2+'s';$('stage').appendChild(c);setTimeout(()=>c.remove(),4500)}}
+function updTimer(){const b=$('timerBtn');b.textContent=timerOn?(tint?`⏱ ${tleft}s`:'⏱ Timer: On'):'⏱ Timer: Off';b.classList.toggle('off',!timerOn);b.classList.toggle('warn',timerOn&&!!tint&&tleft<=5)}
+function startTimer(){stopTimer();tleft=30;tint=setInterval(()=>{tleft--;if(tleft<=5&&tleft>0)sfx.tick();if(tleft<=0){stopTimer();tleft=0;updTimer();sfx.soft();toast("⏰ Time's up! Press Check");return}updTimer()},1000);updTimer()}
+function stopTimer(){clearInterval(tint);tint=null}
+$('timerBtn').onclick=()=>{sfx.click();timerOn=!timerOn;if(timerOn&&!checked&&started&&$('ov').classList.contains('hide'))startTimer();else stopTimer();updTimer()};
+$('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇 Muted':'🔊 Sound';$('muteBtn').classList.toggle('off',muted);if(!muted)sfx.click()};
+$('menuBtn').onclick=openMenu;
+$('prev').onclick=()=>{started=true;go(cur-1)};$('next').onclick=()=>{started=true;go(cur+1,true)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+// floating background notes
+['♪','♫','♬','♩','♪','♫','♬','♪'].forEach((n,i)=>{const d=document.createElement('div');d.className='bgnote';d.textContent=n;d.style.left=(40+i*160)+'px';d.style.bottom='0';d.style.animationDelay=(i*1.1)+'s';$('stage').appendChild(d)});
+updScore();render();startScreen();
+</script>
+</body>
+</html>
