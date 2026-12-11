@@ -154,7 +154,7 @@ const ROUNDS=[
 let cur=0,checked=false,done=Array(12).fill(false),muted=false,timerOn=false,tleft=30,tint=null,started=false;
 const $=id=>document.getElementById(id);
 function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform='scale('+s+')'}
-addEventListener('resize',fit);fit();
+addEventListener('resize',fit);addEventListener('load',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(document.documentElement);setInterval(fit,500);fit();
 
 // ---------- sound (Web Audio only) ----------
 let AC=null;function ctx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
