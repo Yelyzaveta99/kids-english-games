@@ -353,8 +353,8 @@ function quiz(s,key,Q,opt){opt=opt||{};var card=el("div","qcard glass",null,s);i
   im.onerror=fin;im.src=I("b_"+(S.b?S.b.id:"snowy"));
   function fin(){var F='ui-rounded,"Segoe UI Rounded","Arial Rounded MT Bold","Trebuchet MS",sans-serif';g.textAlign="left";g.fillStyle="#7b2fa8";g.font="900 76px "+F;g.fillText("Happy New Year,",740,330);
    g.fillStyle="#0b8a5a";var fs=104;g.font="900 "+fs+"px "+F;while(g.measureText(name+"!").width>660&&fs>50){fs-=6;g.font="900 "+fs+"px "+F;}g.fillText(name+"!",740,460);
-   g.fillStyle="#c8611a";g.font="900 48px "+F;g.fillText("⭐ Official MovaLand Winter Hero! ⭐",740,560);
-   g.fillStyle="#7b5a2a";g.font="800 32px "+F;g.fillText("with "+bname()+" · "+document.getElementById("cdate").textContent+" · MovaLand English",740,640);
+   function fitF(t,w,sz,wt){g.font=wt+" "+sz+"px "+F;while(g.measureText(t).width>w&&sz>16){sz-=2;g.font=wt+" "+sz+"px "+F;}}g.fillStyle="#c8611a";fitF("⭐ Official MovaLand Winter Hero! ⭐",660,48,"900");g.fillText("⭐ Official MovaLand Winter Hero! ⭐",740,560);
+   g.fillStyle="#7b5a2a";fitF("with "+bname()+" · "+document.getElementById("cdate").textContent+" · MovaLand English",660,32,"800");g.fillText("with "+bname()+" · "+document.getElementById("cdate").textContent+" · MovaLand English",740,640);
    g.font="70px "+F;g.fillText("🎄",150,190);g.fillText("⭐",1380,190);g.fillText("🎁",150,790);g.fillText("❄️",1380,790);
    try{var a=document.createElement("a");a.download="MovaLand-Winter-Hero-"+name.replace(/[^A-Za-z0-9\u0400-\u04FF]+/g,"-")+".png";a.href=C.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();SFX.chime(1.2);}catch(e){window.open(C.toDataURL("image/png"));}}}
  ENTER.finale=function(){n=10;lit=false;setC();cd.innerHTML="";cbtn.style.display="inline-flex";bar.style.display="flex";lw.classList.remove("on");sg.classList.remove("on");cert.classList.remove("show");bgA.style.filter=bgB.style.filter="brightness(.6) saturate(.85)";};
