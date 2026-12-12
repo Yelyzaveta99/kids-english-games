@@ -232,3 +232,6 @@ canvas.layer{position:absolute;inset:0;width:1280px;height:720px;pointer-events:
 .dpick{display:inline-flex;align-items:center;gap:6px;background:rgba(40,12,60,.9);border:2px solid #ffd86b;border-radius:999px;padding:6px 12px;color:#ffe9a8;font-weight:900;font-size:20px}
 .dpick input{font-family:inherit;font-size:17px;font-weight:800;border:none;border-radius:10px;padding:5px 8px;background:#fff8e7;color:#4a1468}
 #dock{top:66px;padding-top:8px;border-top:3px solid rgba(255,216,107,.6);border-radius:18px 0 0 0}
+.gift .rays,.gift .item{pointer-events:none}
+.gift .ctl{z-index:30}
+.gift .ctl .mini{pointer-events:auto}
