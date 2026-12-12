@@ -213,7 +213,7 @@ canvas.layer{position:absolute;inset:0;width:1280px;height:720px;pointer-events:
 #dock .tip.ex{margin-left:62px}
 #sleigh{width:180px;height:200px}
 #sleigh img.s{width:180px;z-index:2}
-#sleigh img.cut{position:absolute;left:36px;bottom:72px;height:122px;z-index:1}
+#sleigh img.cut{position:absolute;left:84px;transform:translateX(-50%);bottom:66px;height:150px;max-width:130px;object-fit:contain;object-position:bottom;z-index:1}
 .bigbtn.emo{font-size:76px;padding:4px 46px;top:510px}
 .dcard{position:absolute;width:440px;height:440px;border-radius:50%}
 .dimg{position:absolute;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));transition:transform .3s}

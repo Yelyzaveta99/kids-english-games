@@ -68,7 +68,7 @@ var sn=document.getElementById("snow"),sc=sn.getContext("2d");sn.width=1280;sn.h
 (function sl(){sc.clearRect(0,0,1280,720);sc.fillStyle="rgba(255,250,240,.85)";for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.d+=0.01;f.x+=Math.sin(f.d)*0.4;if(f.y>724){f.y=-4;f.x=rnd(0,1280);}sc.globalAlpha=0.35+f.r/6;sc.beginPath();sc.arc(f.x,f.y,f.r,0,7);sc.fill();}sc.globalAlpha=1;requestAnimationFrame(sl);})();
 
 /* ---------- STATE / NAV ---------- */
-var BUD=[{id:"goldie",n:"Goldie"},{id:"zippy",n:"Zippy"},{id:"snowy",n:"Snowy"},{id:"bubo",n:"Bubo"},{id:"ricky",n:"Ricky"}];
+var BUD=[{id:"rapunzel",n:"Rapunzel"},{id:"stitch",n:"Stitch"},{id:"olaf",n:"Olaf"},{id:"sulley",n:"Sulley"},{id:"woody",n:"Woody"}];
 var S={b:null,words:false,score:{}};
 var MODS=[
  {id:"gifts",t:"Magical Gifts",ic:"🎁",g:"Start",bg:"bg_village",dim:.55,tip:"Дитина називає предмет англійською → клік по подарунку: він відкривається і звучить слово (🔊 — повторити). «Ці слова схожі на українські — ти вже знаєш англійську!»"},
@@ -148,7 +148,7 @@ function playWord(w){if(muted)return;var src=(window.AUD||{})[w];if(!src){speak(
   var im=el("img","item",null,g);im.src=I(it[0]);im.alt="";
   var ctl=el("div","ctl",null,g);var sp=el("button","mini","🔊",ctl);sp.title="Listen";
   sp.onclick=function(e){e.stopPropagation();ac();playWord(it[1]);};
-  g.onclick=function(){ac();if(g.classList.contains("open")){playWord(it[1]);retrig(im,"cheer");var q=center(g);sparkle(q.x,q.y,10);return;}g.classList.add("open");SFX.unwrap();setTimeout(function(){playWord(it[1]);},650);var p=center(g);confetti(p.x,p.y,70);sparkle(p.x,p.y,20);opened++;stars[opened-1].classList.add("on");gt.innerHTML=" "+opened+" / 6";
+  g.onclick=function(){ac();if(g.classList.contains("open")){retrig(im,"cheer");var q=center(g);sparkle(q.x,q.y,10);return;}g.classList.add("open");SFX.unwrap();var p=center(g);confetti(p.x,p.y,70);sparkle(p.x,p.y,20);opened++;stars[opened-1].classList.add("on");gt.innerHTML=" "+opened+" / 6";
    if(opened===6){setTimeout(function(){gt.innerHTML=" 6 / 6 — You already know 6 English words! 🎉";SFX.hooray();firework(320,200);setTimeout(function(){firework(960,180);},300);setTimeout(function(){firework(640,140);},600);},1500);}};
   G.push(g);});
  resetBtn(s,function(){G.forEach(function(g){g.classList.remove("open");});opened=0;stars.forEach(function(x){x.classList.remove("on");});gt.innerHTML=" 0 / 6";});
@@ -157,16 +157,16 @@ function playWord(w){if(muted)return;var src=(window.AUD||{})[w];if(!src){speak(
 /* ========== 2. BUDDY ========== */
 var BC=[];
 (function(){var s=SCR.buddy;title(s,"Choose Your Buddy","Who do you want to help light up the New Year Tree?");
- var bub=el("div","bubble",null,s);pos(bub,150,555);bub.style.width="600px";
- var go1=el("button","btn",null,s);go1.innerHTML="Let's go! ➜";pos(go1,370,640);go1.style.position="absolute";go1.style.display="none";go1.onclick=function(){SFX.chime(1.1);go("numbers");};
- var tr=el("img",null,null,s);tr.src=I("tree_dark");tr.style.cssText="position:absolute;left:930px;top:120px;width:330px;filter:drop-shadow(0 0 20px rgba(0,0,0,.6))";var trl=el("div",null,"🌟 ?",s);trl.style.cssText="position:absolute;left:1065px;top:118px;font-size:30px;opacity:.55";
- BUD.forEach(function(b,i){var c=pos(el("div","bcard float",null,s),115+i*182,0);c.style.top="200px";c.style.width="180px";c.style.marginLeft="-90px";c.style.animationDelay=(i*0.4)+"s";var p=el("div","pic",null,c);p.style.width=p.style.height="168px";p.style.backgroundImage='url("'+I("b_"+b.id)+'")';el("div","nm",b.n,c);
+ var bub=el("div","bubble",null,s);pos(bub,230,598);bub.style.width="560px";
+ var go1=el("button","btn",null,s);go1.innerHTML="Let's go! ➜";pos(go1,450,655);go1.style.position="absolute";go1.style.display="none";go1.onclick=function(){SFX.chime(1.1);go("numbers");};
+ var tr=el("img",null,null,s);tr.id="darktree";tr.src=I("tree_dark");tr.style.cssText="position:absolute;left:905px;top:92px;height:570px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))";var trl=el("div","tcap","Who will light me up? 🌟",s);trl.style.cssText="position:absolute;left:855px;top:664px;width:420px;text-align:center;font-size:22px;font-weight:900;color:#ffe9a8;text-shadow:0 2px 6px rgba(0,0,0,.7)";
+ BUD.forEach(function(b,i){var PX=[260,480,700,370,590],PY=[128,128,128,356,356];var c=pos(el("div","bcard float",null,s),PX[i],0);c.style.top=PY[i]+"px";c.style.width="180px";c.style.marginLeft="-90px";c.style.animationDelay=(i*0.4)+"s";var p=el("div","pic",null,c);p.style.width=p.style.height="152px";p.style.backgroundImage='url("'+I("b_"+b.id)+'")';el("div","nm",b.n,c);
   c.onclick=function(){ac();pick(b.id);BC.forEach(function(x){x.classList.toggle("dimmed",x!==c);x.classList.toggle("chosen",x===c);});SFX.chime(1);SFX.hooray();var q=center(c);confetti(q.x,q.y-60,90);sparkle(q.x,q.y-60,24);
    bub.innerHTML="Hooray! I'm "+b.n+"! Let's light up the New Year Tree together! 🎄";bub.classList.remove("show");void bub.offsetWidth;bub.classList.add("show");go1.style.display="inline-flex";};BC.push(c);});
  ENTER.buddy=function(){if(!S.b){bub.classList.remove("show");go1.style.display="none";}};
 })();
 function pick(id){S.b=BUD.filter(function(x){return x.id===id;})[0];var url='url("'+I("b_"+id)+'")';var comp=document.getElementById("comp");comp.style.display="flex";comp.querySelector(".av").style.backgroundImage=url;comp.querySelector(".nm").innerHTML=S.b.n;document.querySelectorAll(".budimg").forEach(function(e){e.style.backgroundImage=url;});document.querySelectorAll(".budcut").forEach(function(e){e.src=I("c_"+id);});document.querySelectorAll(".budname").forEach(function(e){e.innerHTML=S.b.n;});}
-function bname(){return S.b?S.b.n:"Snowy";}
+function bname(){return S.b?S.b.n:"Olaf";}
 
 /* ========== 3. NUMBERS ========== */
 (function(){var s=SCR.numbers;title(s,"Sleigh Ride 🛷");
@@ -179,7 +179,7 @@ function bname(){return S.b?S.b.n:"Snowy";}
  var OC=["#b05ce0","#13a06a","#f5b82e","#ff8a2b","#2ecc8f","#d63384","#8e3fc0","#e0a020","#5fd8b4","#ff9f43"];var O=[];
  PTS.forEach(function(p,i){var o=pos(el("div","orn",String(i+1),s),p[0],p[1]);o.style.background="radial-gradient(circle at 35% 30%,#fff6,"+OC[i]+" 55%)";o.onclick=function(){light(i);};O.push(o);});
  var fin=pos(el("div",null,"🎆<span>Finish!</span>",s),130,560);fin.id="finish";fin.style.fontSize="22px";
- var sl=el("div",null,null,s);sl.id="sleigh";var cutI=el("img","cut budcut",null,sl);cutI.src=I("c_snowy");var si=el("img","s",null,sl);si.src=I("p_sleigh");
+ var sl=el("div",null,null,s);sl.id="sleigh";var cutI=el("img","cut budcut",null,sl);cutI.src=I("c_olaf");var si=el("img","s",null,sl);si.src=I("p_sleigh");
  function home(){pos(sl,25,95);}home();
  function light(i){var o=O[i];if(o.classList.contains("lit"))return;o.classList.add("lit");SFX.chime(1+i*0.06);var c=center(o);sparkle(c.x,c.y,16);if(i===9)cheer();}
  function finish(){SFX.hooray();for(var k=0;k<5;k++)setTimeout(rocket,k*260);cheer();banner(s,"You did it! 🎉 Super counting!",2600);}
@@ -194,7 +194,7 @@ function bname(){return S.b?S.b.n:"Snowy";}
 (function(){var s=SCR.animals;title(s,"Snowy Meadow: Who lives here? 🐾");
  var wrap=el("div",null,null,s);wrap.style.cssText="position:absolute;inset:0";
  var A=[["a_fishhole","fish",110,350,135],["frog","frog",330,420,145],["dog","dog",520,470,190],["cat","cat",760,470,175],["mouse","mouse",960,500,150],["lizard","lizard",700,290,140],["spider","spider",960,280,135]];var E=[];
- var bud=el("img","budcut",null,s);bud.src=I("c_snowy");bud.style.cssText="position:absolute;left:1110px;top:330px;height:210px;z-index:6;transition:left .9s cubic-bezier(.4,1.3,.5,1),top .9s cubic-bezier(.4,1.3,.5,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))";
+ var bud=el("img","budcut",null,s);bud.src=I("c_olaf");bud.style.cssText="position:absolute;left:1110px;top:330px;height:210px;z-index:6;transition:left .9s cubic-bezier(.4,1.3,.5,1),top .9s cubic-bezier(.4,1.3,.5,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))";
  function walk(e){var x=parseFloat(e.style.left),y=parseFloat(e.style.top),h=parseFloat(e.style.height),w=e.offsetWidth||h;var nx=x+w+5;if(nx>1120)nx=x-150;pos(bud,nx,y+h-200);setTimeout(function(){retrig(bud,"cheer");},850);}
  A.forEach(function(a){var e=pos(el("div","ani",null,wrap),a[2],a[3]);e.style.height=a[4]+"px";var im=el("img",null,null,e);im.src=I(a[0]);el("div","word",a[1],e);
   e.onclick=function(){ac();if(e.classList.contains("focus")){e.classList.toggle("peek");SFX.pop();return;}E.forEach(function(x){x.classList.remove("focus");x.classList.remove("peek");});e.classList.add("focus");SFX.chime(1.1);var c=center(e);sparkle(c.x,c.y,18);walk(e);};E.push(e);});
@@ -310,12 +310,12 @@ function quiz(s,key,Q,opt){opt=opt||{};var card=el("div","qcard glass",null,s);i
 (function(){var s=SCR.presimple;title(s,"Present Simple: every day 🔁");
  var Q=[{q:'She ___ to school <span class="sig">every day</span>.',a:"goes",o:["goes","go","going"]},{q:'I <span class="sig">usually</span> ___ breakfast at eight.',a:"have",o:["have","has","having"]},{q:"Tom ___ like spiders.",a:"doesn't",o:["doesn't","don't","isn't"]},{q:"___ you play football?",a:"Do",o:["Do","Does","Are"]},{q:'Cats <span class="sig">always</span> ___ milk.',a:"drink",o:["drink","drinks","drinking"]}];
  Q.forEach(function(q){q.cls="pl";});var qz=quiz(s,"presimple",Q,{top:170});
- var bud=el("img","budcut",null,s);bud.src=I("c_snowy");bud.style.cssText="position:absolute;left:40px;bottom:30px;height:200px";
+ var bud=el("img","budcut",null,s);bud.src=I("c_olaf");bud.style.cssText="position:absolute;left:40px;bottom:30px;height:200px";
  resetBtn(s,function(){qz.reset();});})();
 (function(){var s=SCR.precont;title(s,"Present Continuous: right now 👀");
  var Q=[{q:'<span class="sig">Look!</span> The children ___ a snowman.',a:"are making",o:["are making","is making","make"]},{q:'I ___ a book <span class="sig">now</span>.',a:"am reading",o:["am reading","is reading","read"]},{q:function(){return '<span class="sig">Listen!</span> '+bname()+' ___ a song.';},a:"is singing",o:["is singing","are singing","sings"]},{q:'We ___ TV <span class="sig">right now</span>.',a:"are watching",o:["are watching","is watching","watch"]},{q:'___ it snowing <span class="sig">now</span>?',a:"Is",o:["Is","Are","Does"]}];
  Q.forEach(function(q){q.cls="em";});var qz=quiz(s,"precont",Q,{top:170});ENTER.precont=function(){qz.render();};
- var bud=el("img","budcut",null,s);bud.src=I("c_snowy");bud.style.cssText="position:absolute;left:40px;bottom:30px;height:200px";
+ var bud=el("img","budcut",null,s);bud.src=I("c_olaf");bud.style.cssText="position:absolute;left:40px;bottom:30px;height:200px";
  resetBtn(s,function(){qz.reset();});})();
 
 /* ========== 11. PAST (irregular verbs) ========== */
@@ -347,7 +347,7 @@ function quiz(s,key,Q,opt){opt=opt||{};var card=el("div","qcard glass",null,s);i
  var lw=el("div",null,null,s);lw.id="lights";var LC=["#ffd86b","#2ecc8f","#ff9f43","#e84393","#7fe0c4","#c77be8","#fff3c4"];
  for(var i=0;i<95;i++){var t=Math.sqrt(Math.random());var y=100+t*510;var half=t*250;var x=640+rnd(-half,half);var d=el("div","lt",null,lw);pos(d,x,y);var c=LC[i%LC.length];d.style.background=c;d.style.boxShadow="0 0 12px 4px "+c;d.style.animationDelay=rnd(0,1.6)+"s";}
  var sg=el("div",null,null,s);sg.id="starglow";
- var fbud=el("img","budcut",null,s);fbud.id="fbuddy";fbud.src=I("c_snowy");
+ var fbud=el("img","budcut",null,s);fbud.id="fbuddy";fbud.src=I("c_olaf");
  var cd=el("div",null,"",s);cd.id="cdn";
  var bar=el("div","ctrlbar",null,s);var cbtn=el("button","btn",null,bar);cbtn.style.fontSize="30px";var lbtn=el("button","btn sm em","✨ Light now!",bar);var certb=el("button","btn sm pl","🏅 Certificate",bar);
  var n=10,lit=false;
@@ -358,7 +358,7 @@ function quiz(s,key,Q,opt){opt=opt||{};var card=el("div","qcard glass",null,s);i
   for(var r=0;r<18;r++)setTimeout(rocket,300+r*380);retrig(fbud,"cheer");cheer();setTimeout(function(){showCert();},4200);}
  var cert=el("div",null,null,s);cert.id="cert";var ci=el("div","in",null,cert);
  var cav=el("div","cav budimg",null,ci);var ct=el("div",null,null,ci);ct.style.flex="1";
- ct.innerHTML='<h1>Happy New Year,</h1><input id="cname" placeholder="Type name…" maxlength="22" autocomplete="off"><div class="hero">⭐ Official MovaLand Winter Hero! ⭐</div><div class="meta">with <span class="budname">Snowy</span> · <span id="cdate"></span> · MovaLand English</div>';
+ ct.innerHTML='<h1>Happy New Year,</h1><input id="cname" placeholder="Type name…" maxlength="22" autocomplete="off"><div class="hero">⭐ Official MovaLand Winter Hero! ⭐</div><div class="meta">with <span class="budname">Olaf</span> · <span id="cdate"></span> · MovaLand English</div>';
  [["🎄",-26,-30],["⭐",820,-34],["🎁",-30,410],["❄️",828,412]].forEach(function(r){var e=el("div","rib",r[0],ci);pos(e,r[1],r[2]);});
  var cb=el("div",null,null,cert);cb.id="certbar";var dpk=el("label","dpick",'📅 <input type="date" id="cdatein">',cb);var dl=el("button","btn em","⬇ Download Certificate (PNG)",cb);var mf=el("button","btn or","🎆 More fireworks",cb);var cl=el("button","btn pl sm","✕",cb);
  var M=["January","February","March","April","May","June","July","August","September","October","November","December"];function fmtD(d){return M[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();}function p2(n){return (n<10?"0":"")+n;}var dIn=document.getElementById("cdatein");var dt=new Date();dIn.value=dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate());document.getElementById("cdate").innerHTML=fmtD(dt);dIn.addEventListener("change",function(){var v=dIn.value.split("-");if(v.length===3){var d=new Date(+v[0],+v[1]-1,+v[2]);document.getElementById("cdate").innerHTML=fmtD(d);SFX.pop();}});
@@ -374,7 +374,7 @@ function quiz(s,key,Q,opt){opt=opt||{};var card=el("div","qcard glass",null,s);i
   var gg=g.createLinearGradient(0,0,1600,900);gg.addColorStop(0,"#ffe58f");gg.addColorStop(.5,"#c8891a");gg.addColorStop(1,"#ffe58f");g.fillStyle=gg;rr(110,90,1380,720,44);g.fill();
   var pg=g.createRadialGradient(800,300,50,800,450,900);pg.addColorStop(0,"#fffaf0");pg.addColorStop(1,"#f7dfa6");g.fillStyle=pg;rr(135,115,1330,670,32);g.fill();g.strokeStyle="#13a06a";g.lineWidth=7;rr(150,130,1300,640,26);g.stroke();
   var im=new Image();im.onload=function(){g.save();g.beginPath();g.arc(470,450,200,0,7);g.closePath();g.clip();g.drawImage(im,270,250,400,400);g.restore();g.lineWidth=14;g.strokeStyle="#13a06a";g.beginPath();g.arc(470,450,205,0,7);g.stroke();g.lineWidth=8;g.strokeStyle="#ffd86b";g.beginPath();g.arc(470,450,217,0,7);g.stroke();fin();};
-  im.onerror=fin;im.src=I("b_"+(S.b?S.b.id:"snowy"));
+  im.onerror=fin;im.src=I("b_"+(S.b?S.b.id:"olaf"));
   function fin(){var F='ui-rounded,"Segoe UI Rounded","Arial Rounded MT Bold","Trebuchet MS",sans-serif';g.textAlign="left";g.fillStyle="#7b2fa8";g.font="900 76px "+F;g.fillText("Happy New Year,",740,330);
    g.fillStyle="#0b8a5a";var fs=104;g.font="900 "+fs+"px "+F;while(g.measureText(name+"!").width>660&&fs>50){fs-=6;g.font="900 "+fs+"px "+F;}g.fillText(name+"!",740,460);
    function fitF(t,w,sz,wt){g.font=wt+" "+sz+"px "+F;while(g.measureText(t).width>w&&sz>16){sz-=2;g.font=wt+" "+sz+"px "+F;}}g.fillStyle="#c8611a";fitF("⭐ Official MovaLand Winter Hero! ⭐",660,48,"900");g.fillText("⭐ Official MovaLand Winter Hero! ⭐",740,560);
@@ -409,7 +409,7 @@ function ttt(s,pool,hintTxt){var hint=el("div","sub",hintTxt,s);var turn=el("div
 (function(){var s=SCR.bag;title(s,"What's in the bag? 🎒");backBtn(s,"food");
  el("div","sub","✔ I have got…    ✖ I haven't got…",s);
  var sk=el("img",null,null,s);sk.src=I("p_sack");sk.style.cssText="position:absolute;left:60px;top:200px;height:330px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))";
- var bud=el("img","budcut",null,s);bud.src=I("c_snowy");bud.style.cssText="position:absolute;left:300px;top:330px;height:230px";
+ var bud=el("img","budcut",null,s);bud.src=I("c_olaf");bud.style.cssText="position:absolute;left:300px;top:330px;height:230px";
  var area=el("div",null,null,s);area.style.cssText="position:absolute;left:520px;top:150px;width:720px;height:460px";
  function round(){area.innerHTML="";var f=shuffle(FOODS.slice()).slice(0,6);var have=shuffle([1,1,1,0,0,0]);f.forEach(function(it,i){var t=el("div","btile glass",null,area);pos(t,(i%3)*240,Math.floor(i/3)*230);var im=el("img",null,null,t);im.src=I(it[0]);var bd=el("div","bbad "+(have[i]?"yes":"no"),have[i]?"✔":"✖",t);
   t.onclick=function(){ac();t.classList.toggle("said");if(t.classList.contains("said")){SFX.chime(have[i]?1.1:0.9);var q=center(t);sparkle(q.x,q.y,14);cheer();}else SFX.pop();};});}
