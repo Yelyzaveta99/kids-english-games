@@ -10,7 +10,7 @@ window.MOVA_PROGRAMS = {
     { name: "Little Stars", courses: [ { id: "ls1", label: "1", ready: true }, { id: "ls2", label: "2", ready: true } ] },
     { name: "Super Minds", courses: [ { id: "sm1", label: "1", ready: true }, { id: "sm2", label: "2", ready: true }, { id: "sm3", label: "3", ready: true }, { id: "sm4", label: "4", ready: true } ] },
     { name: "My Disney Stars and Heroes", courses: [ { id: "mdsh1", label: "1", ready: true }, { id: "mdsh2", label: "2", ready: false }, { id: "mdsh3", label: "3", ready: false }, { id: "mdsh4", label: "4", ready: false }, { id: "mdsh5", label: "5", ready: false } ] },
-    { name: "Wider World", courses: [ { id: "wws", label: "Starter", ready: false }, { id: "ww1", label: "1", ready: false }, { id: "ww2", label: "2", ready: false } ] }
+    { name: "Wider World", courses: [ { id: "wws", label: "Starter", ready: true }, { id: "ww1", label: "1", ready: false }, { id: "ww2", label: "2", ready: false } ] }
   ],
 
   /* Заповнені програми курсів */
@@ -146,7 +146,26 @@ window.MOVA_PROGRAMS = {
         { n: "7", title: "Food", topic: "Їжа та напої", grammar: "I like cake. · I don't like lemons." },
         { n: "8", title: "Animals", topic: "Тварини та їхні дії", grammar: "I can walk. · Birds can hop." }
       ]
-    }
+    },
+    wws: {
+      name: "Wider World Starter",
+      publisher: "Pearson",
+      edition: "2nd edition",
+      level: "Рівень < A1–A1",
+      badge: "Pearson",
+      about: "Курс від Pearson для підлітків-початківців: дитина вчиться знайомитися, розповідати про родину, речі, дім, себе, свій день, тварин і вподобання та опановує базову граматику через відео, історії й спілкування.",
+      units: [
+        { n: "Starter", title: "Get started!", topic: "Алфавіт і написання слів, числа й кольори, предмети в класі", grammar: "I'm … · This is … · I like … / He/She likes …" },
+        { n: "1", title: "Family and friends", topic: "Родина та друзі, країни й національності", grammar: "to be (ствердження, заперечення) · my, your · Присвійний 's" },
+        { n: "2", title: "My things", topic: "Одяг та особисті речі", grammar: "this, that, these, those · Прикметники · to be: запитання й короткі відповіді" },
+        { n: "3", title: "In the house", topic: "Кімнати та речі в домі", grammar: "there is / there are (ствердження, заперечення, запитання) · Прийменники місця" },
+        { n: "4", title: "About me", topic: "Обличчя, очі, волосся та частини тіла", grammar: "have got (ствердження, заперечення, запитання й короткі відповіді)" },
+        { n: "5", title: "Things I can do", topic: "Дії та вміння", grammar: "can / can't (ствердження, заперечення, запитання й короткі відповіді)" },
+        { n: "6", title: "My day", topic: "Щоденні справи, дні тижня", grammar: "Present Simple (ствердження) · Прислівники частотності · Котра година" },
+        { n: "7", title: "Animals", topic: "Дикі тварини та домашні улюбленці", grammar: "Present Simple: заперечення, запитання й короткі відповіді" },
+        { n: "8", title: "I like that!", topic: "Спорт і вподобання, погода", grammar: "love / like / don't like / hate + -ing · Питальні слова · Об'єктні займенники" }
+      ]
+    },
   },
 
   /* Курс читання (Reading Course).
