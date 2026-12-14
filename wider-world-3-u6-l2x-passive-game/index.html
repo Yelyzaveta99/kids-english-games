@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Police Report: The Moonlight Painting · MovaLand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2433;--paper:#f3e6c4;--paper2:#e9d6a6;--red:#c0392b;--navy:#141b2b;--navy2:#1f2a40;--gold:#e8b64c;--green:#2e8b57;--cork:#b98a57}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Poppins,system-ui,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 30% 20%,#2c3a58 0%,var(--navy) 60%,#0b0f19 100%);overflow:hidden}
+.tw{font-family:'Special Elite','Courier New',monospace}
+#app{height:100vh;display:flex;flex-direction:column}
+header{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:14px;padding:0 16px;background:rgba(0,0,0,.35);border-bottom:2px solid rgba(232,182,76,.35)}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px;color:#fff}
+.logo span{color:var(--gold)}
+.htitle{flex:1;text-align:center;color:#f3e6c4;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{color:#fff;font-weight:700;font-size:16px;background:rgba(255,255,255,.1);padding:5px 12px;border-radius:20px;white-space:nowrap}
+.btn{font-family:Poppins,sans-serif;font-weight:700;border:0;border-radius:12px;cursor:pointer;font-size:17px;padding:10px 20px;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#2a1d05}
+.btn.red{background:var(--red);color:#fff}
+.btn.dark{background:var(--navy2);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px;gap:14px;padding:12px 14px}
+/* case file */
+.file{position:relative;background:linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%);border-radius:6px 16px 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:18px 26px;display:flex;flex-direction:column;min-height:0;overflow:auto}
+.file:before{content:"";position:absolute;top:-14px;left:0;width:190px;height:16px;background:var(--paper);border-radius:10px 10px 0 0}
+.file:after{content:'🔍';position:absolute;right:18px;bottom:6px;font-size:120px;opacity:.07;pointer-events:none}
+.tabtxt{position:absolute;top:-12px;left:16px;font-size:12px;color:#6b5428;letter-spacing:1px}
+.chap{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.chap h2{font-size:24px;color:#3b2a10}
+.chap .num{background:var(--ink);color:var(--paper);font-size:14px;padding:3px 10px;border-radius:6px}
+.dots{display:flex;gap:6px;margin:4px 0 10px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #6b5428;background:transparent}
+.dot.ok{background:var(--green);border-color:var(--green)}
+.dot.half{background:var(--gold);border-color:#b8862a}
+.dot.miss{background:#9a8a6a;border-color:#9a8a6a}
+.dot.now{box-shadow:0 0 0 3px rgba(192,57,43,.35)}
+.task{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.kind{font-size:14px;font-weight:700;letter-spacing:1.5px;color:var(--red);text-transform:uppercase}
+.q{font-size:25px;font-weight:600;line-height:1.35}
+.cue{background:#fffbe8;border-left:6px solid var(--red);padding:8px 14px;font-size:22px;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.cue small,.rep{font-size:12px;letter-spacing:1.5px;color:var(--red)}
+.q .gap{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink);text-align:center}
+.pic{display:flex;justify-content:center}
+.pic img{height:min(210px,30vh);width:auto;border-radius:12px;border:6px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.25);transform:rotate(-2deg);background:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#fffaf0;border:3px solid #3b2a10;border-radius:12px;padding:12px 10px;font-size:20px;font-weight:600;cursor:pointer;font-family:Poppins,sans-serif;color:var(--ink)}
+.opt:hover:not(:disabled){background:#fff;transform:translateY(-2px)}
+.opt.right{background:#d8f2df;border-color:var(--green)}
+.opt.wrong{background:#f6d3cf;border-color:var(--red);opacity:.7;text-decoration:line-through}
+.typerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hint{font-size:20px;letter-spacing:4px;font-weight:700;color:#5a4520}
+input.ans{flex:1;min-width:200px;font-size:24px;font-family:'Special Elite',monospace;padding:10px 14px;border:3px solid #3b2a10;border-radius:10px;background:#fffdf6;color:var(--ink);outline:none}
+input.ans:focus{box-shadow:0 0 0 4px rgba(232,182,76,.55)}
+.fb{min-height:30px;font-size:19px;font-weight:700}
+.fb.good{color:var(--green)}.fb.bad{color:var(--red)}
+.foot{display:flex;justify-content:flex-end;gap:10px}
+/* board */
+.board{background:var(--cork);background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:9px 9px,13px 13px;border:8px solid #6d4a26;border-radius:10px;box-shadow:inset 0 0 25px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.45);padding:10px;display:flex;flex-direction:column;min-height:0}
+.bhead{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:17px;margin-bottom:6px;text-shadow:0 1px 2px #000}
+.sus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{position:relative;background:#fff;padding:5px 5px 6px;border-radius:4px;box-shadow:0 3px 6px rgba(0,0,0,.35);text-align:center;cursor:default;transition:transform .15s}
+.card:nth-child(odd){transform:rotate(-1.5deg)}.card:nth-child(even){transform:rotate(1.2deg)}
+.card:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.card svg{width:100%;height:auto;display:block;border-radius:3px}
+.card .nm{font-size:12.5px;font-weight:700;line-height:1.15;margin-top:3px}
+.card .tr{font-size:10.5px;color:#555;line-height:1.2}
+.card.pick{cursor:pointer;animation:wob 1.2s infinite}
+.card.pick:hover{transform:scale(1.06)!important;box-shadow:0 0 0 4px var(--gold)}
+@keyframes wob{0%,100%{box-shadow:0 3px 6px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 4px rgba(232,182,76,.9)}}
+.card.cleared svg,.card.cleared .nm,.card.cleared .tr{opacity:.35;filter:grayscale(1)}
+.stamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-18deg);border:3px solid var(--green);color:var(--green);font-family:'Special Elite',monospace;font-size:15px;padding:1px 6px;background:rgba(255,255,255,.85);border-radius:4px;letter-spacing:1px}
+.stamp.guilty{border-color:var(--red);color:var(--red);font-size:17px}
+.shake{animation:sh .4s}
+@keyframes sh{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+.ev{flex:1;min-height:0;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.evc{background:#fffbe8;border-left:6px solid var(--red);padding:6px 9px;font-size:13.5px;line-height:1.3;box-shadow:0 2px 4px rgba(0,0,0,.3);border-radius:3px}
+.evc b{color:var(--red);font-family:'Special Elite',monospace;font-weight:400;letter-spacing:.5px}
+.evc.locked{background:rgba(255,255,255,.25);border-left-color:#6d4a26;color:#3b2a10;font-style:italic}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(5,8,15,.78);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal{background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:16px;max-width:640px;width:100%;padding:24px 28px;box-shadow:0 20px 50px rgba(0,0,0,.6);position:relative;max-height:96vh;overflow:auto}
+.modal h1{font-size:34px;color:#3b2a10;margin-bottom:6px}
+.modal h3{font-size:22px;color:var(--red);margin-bottom:8px}
+.modal p{font-size:18px;line-height:1.45;margin-bottom:12px}
+.conf{position:absolute;top:18px;right:20px;border:3px solid var(--red);color:var(--red);padding:2px 10px;transform:rotate(8deg);font-size:16px;letter-spacing:2px}
+.menu{position:fixed;top:56px;right:12px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:10px;z-index:30;width:270px}
+.menu h4{font-size:14px;color:#777;margin:4px 8px 6px}
+.menu button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;font-family:Poppins,sans-serif;font-size:16px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.menu button:hover{background:#f1ead8}
+#sfxMute{min-width:44px;padding:6px 10px;font-size:20px;line-height:1}
+#sfxMute.off{opacity:.7}
+.hidden{display:none!important}
+.big{font-size:44px}
+@media (max-width:860px){body{overflow:auto}#app{height:auto;min-height:100vh}main{grid-template-columns:1fr}.board{min-height:420px}.q{font-size:21px}.opt{font-size:17px}}
+@media (max-height:640px){.q{font-size:21px}.pic img{height:min(170px,28vh)}.opt{padding:8px;font-size:18px}.chap h2{font-size:20px}.file{padding:14px 20px}.card svg{height:60px;width:auto;margin:0 auto}.card .tr{font-size:9.5px}.card .nm{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="logo">Mova<span>Land</span></div>
+  <div class="htitle tw">POLICE REPORT #7 · The Moonlight Painting</div>
+  <div class="score" id="score">⭐ 0</div>
+  <button class="btn ghost" id="sfxMute" type="button" title="Sound on/off" aria-label="Sound on" aria-pressed="false">🔊</button>
+  <button class="btn ghost" id="menuBtn" title="Levels">☰ Levels</button>
+</header>
+<main>
+  <section class="file" id="file">
+    <div class="tabtxt tw">CONFIDENTIAL</div>
+    <div class="chap"><span class="num tw" id="chapNum">CHAPTER 1</span><h2 class="tw" id="chapTitle">The crime scene</h2></div>
+    <div class="dots" id="dots"></div>
+    <div class="task" id="task"></div>
+  </section>
+  <aside class="board">
+    <div class="bhead"><span class="tw">EVIDENCE BOARD</span><span id="left">6 suspects</span></div>
+    <div class="sus" id="sus"></div>
+    <div class="ev" id="ev"></div>
+  </aside>
+</main>
+</div>
+<div class="menu hidden" id="menu"></div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<script>
+const IMG={};
+
+// ---------- light sound effects (Web Audio API, generated in code, no files) ----------
+const SND=(function(){
+ let AC=null,master=null,unlocked=false,muted=false;
+ const KEY='ww3u6l2xPassiveMuted', MASTER=0.32;
+ try{muted=localStorage.getItem(KEY)==='1'}catch(e){}
+ function gesture(){ // AudioContext is created only after a user gesture
+  unlocked=true;
+  try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    AC=new C();master=AC.createGain();master.gain.value=muted?0:MASTER;
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=0.5; // soft, no harsh highs
+    master.connect(lp).connect(AC.destination);}
+   if(AC.state==='suspended')AC.resume();}catch(e){}
+ }
+ ['pointerdown','mousedown','touchstart','keydown','click'].forEach(ev=>window.addEventListener(ev,gesture,{capture:true,passive:true}));
+ function ready(){return AC&&unlocked&&!muted}
+ // soft tone: slow attack and gentle exponential decay
+ function tone(f,dur,vol,when,type,attack){
+  if(!ready())return;
+  const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(attack||0.015));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(master);o.start(t);o.stop(t+dur+0.05);
+ }
+ const S={
+  click(){ tone(1250,.07,.10,0,'sine',.004); },
+  correct(){ tone(880,.45,.22,0,'sine',.012); tone(1318.5,.7,.20,.11,'sine',.012); tone(2637,.35,.035,.11,'sine',.012); },
+  wrong(){ tone(330,.22,.20,0,'sine',.03); tone(262,.42,.18,.18,'sine',.03); },
+  fanfare(){ [[523.25,0],[659.25,.15],[783.99,.30],[1046.5,.45]].forEach(([f,w],k)=>tone(f,k===3?.9:.32,.18,w,'triangle',.02));
+   tone(1318.5,.9,.05,.45,'sine',.02); tone(523.25,.9,.06,.45,'sine',.03); tone(659.25,.9,.05,.45,'sine',.03); }
+ };
+ function paint(){const b=$('sfxMute');if(!b)return;b.textContent=muted?'🔇':'🔊';b.classList.toggle('off',muted);
+  b.setAttribute('aria-pressed',muted?'true':'false');b.setAttribute('aria-label',muted?'Sound off':'Sound on');b.title=muted?'Sound off (click to turn on)':'Sound on (click to turn off)'}
+ function setMuted(m){muted=!!m;if(master){try{master.gain.setTargetAtTime(muted?0:MASTER,AC.currentTime,0.02)}catch(e){master.gain.value=muted?0:MASTER}}
+  try{localStorage.setItem(KEY,muted?'1':'0')}catch(e){}paint()}
+ function play(k){try{if(S[k])S[k]()}catch(e){}}
+ function init(){const b=$('sfxMute');if(b)b.addEventListener('click',e=>{e.stopPropagation();gesture();const was=muted;setMuted(!muted);if(was)play('click')});
+  // light click for ordinary buttons (answer options and Check get their own correct/wrong sound)
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.id==='sfxMute'||b.classList.contains('opt')||b.id==='chk'||b.disabled)return;play('click')},true);
+  paint();}
+ setTimeout(init,0); // after $ is defined
+ return {play,setMuted,isMuted:()=>muted,state:()=>({created:!!AC,state:AC?AC.state:null,unlocked,muted,master:master?master.gain.value:null})};
+})();
+function sfx(k){SND.play(k)}
+// ---------- suspects ----------
+const SUS=[
+ {id:0,name:'Sir Leo Marsh',hat:1,glasses:1,scarf:'red',hair:'grey',bag:1,skin:'#f1c7a5',coat:'#4b3b6b'},
+ {id:1,name:'Grace Holt',hat:0,glasses:1,scarf:'blue',hair:'black',bag:1,skin:'#c98e66',coat:'#2f5d50',fem:1},
+ {id:2,name:'Dan Flint',hat:0,glasses:0,scarf:'red',hair:'black',bag:1,skin:'#e8b996',coat:'#5a4632'},
+ {id:3,name:'Ruby Stone',hat:0,glasses:1,scarf:'red',hair:'black',bag:0,skin:'#8d5a3b',coat:'#3a4a6b',fem:1},
+ {id:4,name:'Tom Wells',hat:0,glasses:1,scarf:'red',hair:'blonde',bag:1,skin:'#f3cfb3',coat:'#6b3a3a'},
+ {id:5,name:'Alex Reid',hat:0,glasses:1,scarf:'red',hair:'black',bag:1,skin:'#dba57f',coat:'#33363d'}];
+const CULPRIT=5;
+const HAIR={grey:'#a7a7a7',black:'#1e1e24',blonde:'#f1cf5b'};
+function traits(s){return [s.hat?'hat':'no hat',s.glasses?'glasses':'no glasses',s.scarf+' scarf',s.hair+' hair',s.bag?'backpack':'no backpack'].join(' · ')}
+function face(s){
+ const sc=s.scarf==='red'?'#d6312b':'#2f6fd6', h=HAIR[s.hair];
+ let g='<svg viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="92" fill="#dfe6ee"/>';
+ g+='<path d="M14 92 Q16 62 50 60 Q84 62 86 92Z" fill="'+s.coat+'"/>';
+ if(s.bag) g+='<rect x="6" y="66" width="16" height="26" rx="5" fill="#a0692f"/><rect x="78" y="66" width="16" height="26" rx="5" fill="#a0692f"/><path d="M25 92 L32 63 L40 63 L34 92Z" fill="#7a4a1d"/><path d="M75 92 L68 63 L60 63 L66 92Z" fill="#7a4a1d"/>';
+ g+='<path d="M33 60 Q50 72 67 60 L64 70 Q50 78 36 70Z" fill="'+sc+'"/><rect x="58" y="66" width="8" height="18" rx="3" fill="'+sc+'"/>';
+ g+='<rect x="44" y="50" width="12" height="11" fill="'+s.skin+'"/>';
+ if(s.fem) g+='<rect x="27" y="24" width="12" height="40" rx="6" fill="'+h+'"/><rect x="61" y="24" width="12" height="40" rx="6" fill="'+h+'"/>';
+ g+='<ellipse cx="50" cy="36" rx="18" ry="21" fill="'+s.skin+'"/>';
+ g+= s.fem ? '<path d="M31 34 Q32 13 50 13 Q68 13 69 34 Q60 22 46 24 Q38 26 31 34Z" fill="'+h+'"/>' : '<path d="M32 32 Q31 14 50 14 Q69 14 68 32 Q64 22 50 22 Q37 22 32 32Z" fill="'+h+'"/>';
+ g+='<circle cx="43" cy="37" r="2.2" fill="#222"/><circle cx="57" cy="37" r="2.2" fill="#222"/><path d="M45 47 Q50 50 55 47" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ if(s.glasses) g+='<g stroke="#111" stroke-width="2.6" fill="rgba(255,255,255,.25)"><circle cx="43" cy="37" r="6.5"/><circle cx="57" cy="37" r="6.5"/><path d="M49.5 37 L50.5 37" /></g>';
+ if(s.hat) g+='<rect x="26" y="15" width="48" height="6" rx="3" fill="#222"/><rect x="34" y="-2" width="32" height="19" rx="3" fill="#222"/><rect x="34" y="11" width="32" height="4" fill="#b8862a"/>';
+ return g+'</svg>';
+}
+// ---------- chapters ----------
+const CH=[
+ {
+  "title": "The crime scene",
+  "kind": "Past Simple passive",
+  "ev": [
+   "WITNESS REPORT",
+   "No hat was worn by the thief."
+  ],
+  "clear": 0,
+  "why": "Sir Leo Marsh wears a hat.",
+  "tasks": [
+   {
+    "t": "choose",
+    "cue": "Someone stole the painting last night.",
+    "q": "The painting ___ last night.",
+    "a": "was stolen",
+    "o": [
+     "was stolen",
+     "stole",
+     "were stolen",
+     "is stolen"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "The burglar broke the window.",
+    "q": "The window ___ by the burglar. (break)",
+    "a": "was broken"
+   },
+   {
+    "t": "choose",
+    "cue": "Vandals damaged the gallery doors.",
+    "q": "The gallery doors ___ by vandals.",
+    "a": "were damaged",
+    "o": [
+     "were damaged",
+     "was damaged",
+     "damaged",
+     "are damaged"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "The police found a clue near the door.",
+    "q": "A clue ___ near the door. (find)",
+    "a": "was found"
+   },
+   {
+    "t": "type",
+    "cue": "The detective took fingerprints from the glass.",
+    "q": "Fingerprints ___ from the glass. (take)",
+    "a": "were taken"
+   }
+  ]
+ },
+ {
+  "title": "Witness statements",
+  "kind": "Negatives and questions",
+  "ev": [
+   "SECURITY CAMERA",
+   "A red scarf was seen on the camera."
+  ],
+  "clear": 1,
+  "why": "Grace Holt has a blue scarf.",
+  "tasks": [
+   {
+    "t": "choose",
+    "cue": "Nobody saw the thief.",
+    "q": "The thief ___ by anybody.",
+    "a": "wasn't seen",
+    "o": [
+     "wasn't seen",
+     "didn't see",
+     "weren't seen",
+     "isn't seen"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "The police didn't catch him that night.",
+    "q": "He ___ that night. (catch)",
+    "a": "wasn't caught/was not caught/wasnt caught"
+   },
+   {
+    "t": "choose",
+    "cue": "Did the police interview the witness?",
+    "q": "___ the witness interviewed by the police?",
+    "a": "Was",
+    "o": [
+     "Was",
+     "Were",
+     "Did",
+     "Is"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "Did they send the witness home?",
+    "q": "Passive question: ___",
+    "a": "Was the witness sent home?"
+   },
+   {
+    "t": "choose",
+    "cue": "Who broke the glass case?",
+    "q": "Who ___ the glass case broken by?",
+    "a": "was",
+    "o": [
+     "was",
+     "were",
+     "did",
+     "is"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "Did they find the stolen painting?",
+    "q": "Passive question: ___",
+    "a": "Was the stolen painting found?/Was the painting found?"
+   }
+  ]
+ },
+ {
+  "title": "Security cameras",
+  "kind": "Present Simple passive",
+  "ev": [
+   "CLUE",
+   "Broken glasses were found next to the empty frame. The thief wears glasses."
+  ],
+  "clear": 2,
+  "why": "Dan Flint doesn’t wear glasses.",
+  "tasks": [
+   {
+    "t": "choose",
+    "cue": "The police use security cameras.",
+    "q": "Security cameras ___ by the police.",
+    "a": "are used",
+    "o": [
+     "are used",
+     "is used",
+     "use",
+     "were used"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "Detectives solve most cases with clues.",
+    "q": "Most cases ___ with clues. (solve)",
+    "a": "are solved"
+   },
+   {
+    "t": "choose",
+    "cue": "Guards watch the gallery at night.",
+    "q": "The gallery ___ by guards at night.",
+    "a": "is watched",
+    "o": [
+     "is watched",
+     "are watched",
+     "watches",
+     "was watched"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "Visitors don't touch the paintings.",
+    "q": "The paintings ___ by visitors. (not touch)",
+    "a": "aren't touched/are not touched/arent touched"
+   },
+   {
+    "t": "type",
+    "cue": "Do the police use fingerprints?",
+    "q": "Passive question: ___",
+    "a": "Are fingerprints used by the police?/Are fingerprints used?"
+   },
+   {
+    "t": "choose",
+    "cue": "People sell fake paintings online.",
+    "q": "Fake paintings ___ online.",
+    "a": "are sold",
+    "o": [
+     "are sold",
+     "is sold",
+     "sell",
+     "were sold"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Present or Past?",
+  "kind": "Present and Past passive",
+  "ev": [
+   "SECOND WITNESS",
+   "A backpack was seen by the second witness."
+  ],
+  "clear": 3,
+  "why": "Ruby Stone hasn’t got a backpack.",
+  "tasks": [
+   {
+    "t": "choose",
+    "cue": "Every day, detectives write reports.",
+    "q": "Every day, reports ___ by detectives.",
+    "a": "are written",
+    "o": [
+     "are written",
+     "were written",
+     "write",
+     "is written"
+    ]
+   },
+   {
+    "t": "choose",
+    "cue": "Yesterday, a detective interviewed the suspect.",
+    "q": "Yesterday, the suspect ___ by a detective.",
+    "a": "was interviewed",
+    "o": [
+     "was interviewed",
+     "is interviewed",
+     "were interviewed",
+     "interviewed"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "A lawyer helps the suspect.",
+    "q": "The suspect ___ by a lawyer. (help)",
+    "a": "is helped"
+   },
+   {
+    "t": "type",
+    "cue": "A guard hid the key behind the picture.",
+    "q": "The key ___ behind the picture. (hide)",
+    "a": "was hidden"
+   },
+   {
+    "t": "type",
+    "cue": "The police chased the burglar.",
+    "q": "The burglar ___ by the police. (chase)",
+    "a": "was chased"
+   },
+   {
+    "t": "type",
+    "cue": "Millions of people watch detective films.",
+    "q": "Detective films ___ by millions of people. (watch)",
+    "a": "are watched"
+   }
+  ]
+ },
+ {
+  "title": "In court",
+  "kind": "Present and Past passive",
+  "ev": [
+   "LAB REPORT",
+   "A short black hair was found on the frame."
+  ],
+  "clear": 4,
+  "why": "Tom Wells has blonde hair.",
+  "tasks": [
+   {
+    "t": "choose",
+    "cue": "The judge gave the burglar a sentence.",
+    "q": "The burglar ___ a sentence by the judge.",
+    "a": "was given",
+    "o": [
+     "was given",
+     "gave",
+     "were given",
+     "is given"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "The court sent the vandal to prison.",
+    "q": "The vandal ___ to prison. (send)",
+    "a": "was sent"
+   },
+   {
+    "t": "choose",
+    "cue": "The police arrested the shoplifter.",
+    "q": "The shoplifter ___ yesterday.",
+    "a": "was arrested",
+    "o": [
+     "was arrested",
+     "is arrested",
+     "were arrested",
+     "arrested"
+    ]
+   },
+   {
+    "t": "type",
+    "cue": "Judges give fines to many criminals.",
+    "q": "Fines ___ to many criminals. (give)",
+    "a": "are given"
+   },
+   {
+    "t": "type",
+    "cue": "Did the police arrest the thief?",
+    "q": "Passive question: ___",
+    "a": "Was the thief arrested?"
+   },
+   {
+    "t": "type",
+    "cue": "The detective made a poster of the thief.",
+    "q": "A poster of the thief ___ by the detective. (make)",
+    "a": "was made"
+   }
+  ]
+ }
+];
+// ---------- state ----------
+let st={ch:0,i:0,score:0,res:[],cleared:[],ev:0,tries:0,phase:'intro'};
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function maxScore(){return CH.reduce((n,c)=>n+c.tasks.length*10,0)+30}
+function renderBoard(){
+ const pickable=st.phase==='clear';
+ $('sus').innerHTML=SUS.map(s=>{const c=st.cleared.includes(s.id),g=st.phase==='done'&&s.id===CULPRIT;
+  return '<div class="card'+(c?' cleared':'')+(pickable&&!c?' pick':'')+'" data-id="'+s.id+'">'+face(s)+'<div class="nm">'+s.name+'</div><div class="tr">'+traits(s)+'</div>'+(c?'<div class="stamp">CLEARED</div>':'')+(g?'<div class="stamp guilty">GUILTY</div>':'')+'</div>'}).join('');
+ document.querySelectorAll('.card').forEach(el=>el.onclick=()=>pickSuspect(+el.dataset.id,el));
+ $('left').textContent=(6-st.cleared.length)+' suspect'+(6-st.cleared.length===1?'':'s');
+ let h='';CH.forEach((c,k)=>{h+=k<st.ev?'<div class="evc"><b>EVIDENCE #'+(k+1)+' · '+c.ev[0]+'</b><br>'+c.ev[1]+'</div>':'<div class="evc locked">Evidence #'+(k+1)+': finish Chapter '+(k+1)+' to unlock</div>'});
+ $('ev').innerHTML=h;
+ $('score').textContent='⭐ '+st.score;
+}
+function renderDots(){const c=CH[st.ch];$('dots').innerHTML=c.tasks.map((t,k)=>{const r=st.res[k];return '<div class="dot '+(r===2?'ok':r===1?'half':r===0?'miss':'')+(k===st.i&&st.phase==='task'?' now':'')+'"></div>'}).join('')}
+function renderTask(){
+ st.phase='task';st.tries=0;const c=CH[st.ch],t=c.tasks[st.i];
+ $('chapNum').textContent='CHAPTER '+(st.ch+1);$('chapTitle').textContent=c.title;renderDots();
+ let q=t.q.includes('___')?t.q.replace('___','<span class="gap" id="gapw">&nbsp;</span>'):t.q;
+ let h='<div class="kind">'+c.kind+' · Question '+(st.i+1)+' of '+c.tasks.length+'</div>';
+ h+='<div class="cue tw"><small>WITNESS SAYS</small><br>“'+t.cue+'”</div>';
+ h+='<div class="q"><small class="rep tw">POLICE REPORT</small><br>'+q+'</div>';
+ if(t.t==='choose'){h+='<div class="opts">'+shuffle(t.o).map(o=>'<button class="opt" data-o="'+o+'">'+o+'</button>').join('')+'</div>'}
+ else{const first=t.a.split('/')[0];const hint=first.split(' ').map(w=>w.split('').map((ch,k)=>k===0?ch:(ch==="'"||ch==='?'?ch:'_')).join(' ')).join('   ');
+  h+='<div class="typerow"><span class="hint">'+hint+'</span></div><div class="typerow"><input class="ans" id="ans" autocomplete="off" spellcheck="false" placeholder="Type the passive…"><button class="btn red" id="chk">🔍 Check</button></div>'}
+ h+='<div class="fb" id="fb"></div><div class="foot"><button class="btn dark hidden" id="next">Next ➜</button></div>';
+ $('task').innerHTML=h;
+ if(t.t==='choose')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b,t));
+ else{const inp=$('ans');inp.focus();$('chk').onclick=()=>check(t);inp.onkeydown=e=>{if(e.key==='Enter'){if(!$('next').classList.contains('hidden'))next();else check(t)}}}
+ $('next').onclick=next;renderBoard();
+}
+function full(t){return t.q.replace(/\s*\([^)]*\)\s*$/,'').replace(/^Passive question:\s*/,'').replace('___',t.a.split('/')[0])}
+function done(pts,t){st.res[st.i]=pts===10?2:pts===5?1:0;st.score+=pts;renderDots();renderBoard();
+ const g=$('gapw');if(g)g.textContent=t.a.split('/')[0];
+ const n=$('next');n.classList.remove('hidden');n.focus();}
+function choose(b,t){if(st.res[st.i]!==undefined)return;
+ if(b.dataset.o===t.a){sfx('correct');b.classList.add('right');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);const p=st.tries===0?10:st.tries===1?5:0;$('fb').className='fb good';$('fb').textContent=(p===10?'✔ Correct! +10 ':p===5?'✔ Correct! +5 ':'✔ That’s it. ')+full(t);done(p,t)}
+ else{st.tries++;sfx('wrong');b.classList.add('wrong');b.disabled=true;$('fb').className='fb bad';$('fb').textContent='✘ Not this one. Try again.'}}
+function check(t){if(st.res[st.i]!==undefined)return;const inp=$('ans'),v=norm(inp.value);if(!v)return;
+ const ok=t.a.split('/').some(a=>norm(a)===v);
+ if(ok){sfx('correct');const p=st.tries===0?10:5;$('fb').className='fb good';$('fb').textContent='✔ Correct! +'+p+' '+full(t);inp.style.borderColor='#2e8b57';inp.disabled=true;$('chk').disabled=true;done(p,t)}
+ else{st.tries++;sfx('wrong');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
+  if(st.tries>=2){$('fb').className='fb bad';$('fb').innerHTML='The answer is <u>'+t.a.split('/')[0]+'</u>. Remember it, detective!';inp.disabled=true;$('chk').disabled=true;done(0,t)}
+  else{$('fb').className='fb bad';$('fb').textContent='✘ Check your spelling and try once more.';inp.select()}}}
+function next(){const c=CH[st.ch];if(st.i<c.tasks.length-1){st.i++;renderTask()}else evidence()}
+function evidence(){sfx('fanfare');st.ev=Math.max(st.ev,st.ch+1);const c=CH[st.ch];renderBoard();
+ modal('<div class="conf tw">EVIDENCE</div><h3 class="tw">Chapter '+(st.ch+1)+' complete!</h3><h1 class="tw">'+c.ev[0]+'</h1><p style="font-size:21px"><b>'+c.ev[1]+'</b></p><p>Look at the suspects on the evidence board. Who can’t be the thief now? <b>Click that suspect to clear them.</b></p><button class="btn gold" id="go">To the evidence board ➜</button>');
+ $('go').onclick=()=>{hide();st.phase='clear';$('task').innerHTML='<div class="kind">Evidence #'+(st.ch+1)+'</div><div class="q">'+c.ev[1]+'</div><div class="q" style="font-size:20px;color:#5a4520">👉 Click the suspect you can clear on the evidence board.</div><div class="fb" id="fb"></div>';renderBoard()}}
+function pickSuspect(id,el){if(st.phase!=='clear'||st.cleared.includes(id))return;const c=CH[st.ch];
+ if(id===c.clear){sfx('correct');st.cleared.push(id);st.score+=0;renderBoard();$('fb').className='fb good';$('fb').textContent='✔ Good thinking! '+c.why;
+  setTimeout(()=>{if(st.ch<CH.length-1){st.ch++;st.i=0;st.res=[];renderTask()}else final()},1600)}
+ else{sfx('wrong');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');$('fb').className='fb bad';$('fb').textContent='✘ Look at the evidence again: '+SUS[id].name+' fits it.'}}
+function final(){st.phase='final';$('chapNum').textContent='FINAL';$('chapTitle').textContent='Name the thief';$('dots').innerHTML='';renderBoard();
+ $('task').innerHTML='<div class="kind">The accusation</div><div class="q">One suspect is left on the board. Who stole the Moonlight painting? <b>Type the thief’s name.</b></div><div class="typerow"><input class="ans" id="ans" autocomplete="off" spellcheck="false" placeholder="First name and surname…"><button class="btn red" id="chk">⚖️ Accuse</button></div><div class="fb" id="fb"></div>';
+ const inp=$('ans');inp.focus();const go=()=>{const v=norm(inp.value);if(!v)return;
+  if(['alex reid','reid','mr reid','alex'].includes(v)){sfx('correct');st.score+=30;st.phase='done';renderBoard();setTimeout(win,900)}
+  else{sfx('wrong');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');$('fb').className='fb bad';$('fb').textContent='✘ Check the spelling of the name on the board.'}};
+ $('chk').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+function win(){setTimeout(()=>sfx('fanfare'),250);const m=maxScore(),p=st.score/m;const rank=p>=.85?'🕵️ Super Sleuth':p>=.6?'🔍 Inspector':'📁 Rookie Detective';
+ modal('<div class="conf tw">CASE CLOSED</div><h1 class="tw big">Case solved!</h1><p style="font-size:21px">Alex Reid broke into the City Gallery and stole the Moonlight painting. The painting was found in his backpack and he was arrested. Your police report is finished!</p><p style="font-size:22px"><b>Score: '+st.score+' / '+m+'</b><br>Your rank: <b>'+rank+'</b></p><p>Tell the story with the passive: What was stolen? What was found? Who was arrested? Who was sent to court?</p><button class="btn gold" id="again">🔁 Play again</button>');
+ $('again').onclick=()=>{hide();start(0,true)}}
+function modal(h){$('modal').innerHTML=h;$('ov').classList.remove('hidden')}
+function hide(){$('ov').classList.add('hidden')}
+function start(ch,reset){if(reset)st.score=0;st.ch=ch;st.i=0;st.res=[];st.cleared=CH.slice(0,ch).map(c=>c.clear);st.ev=ch;renderTask()}
+function intro(){st.phase='intro';renderBoard();$('task').innerHTML='';
+ modal('<div class="conf tw">TOP SECRET</div><h1 class="tw">POLICE REPORT #7</h1><h3 class="tw">The Moonlight Painting 🖼️</h3><p>Last night someone <b>broke into</b> the City Gallery. The famous Moonlight painting <b>was stolen</b>! The police have <b>six suspects</b>.</p><p>You write the police report. A witness tells you what happened, and you write it in the <b>passive</b>. Every chapter gives you <b>evidence</b>. Use it to clear the suspects, one by one. Then name the thief!</p><button class="btn gold" id="open">📂 Open the report</button>');
+ $('open').onclick=()=>{hide();start(0,true)}}
+// ---------- teacher menu ----------
+function buildMenu(){let h='<h4>Choose a chapter</h4>';CH.forEach((c,k)=>h+='<button data-k="'+k+'"><span>'+(k+1)+'. '+c.title+'</span><span>'+c.tasks.length+' Qs</span></button>');
+ h+='<button data-k="final"><span>⚖️ Final: name the thief</span><span></span></button><button data-k="intro"><span>📂 Start again</span><span></span></button>';$('menu').innerHTML=h;
+ $('menu').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('menu').classList.add('hidden');hide();const k=b.dataset.k;
+  if(k==='intro'){st.score=0;st.cleared=[];st.ev=0;intro()}else if(k==='final'){st.cleared=CH.map(c=>c.clear);st.ev=CH.length;final()}else start(+k,false)})}
+$('menuBtn').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('hidden')};
+document.addEventListener('click',e=>{if(!$('menu').contains(e.target)&&e.target!==$('menuBtn'))$('menu').classList.add('hidden')});
+buildMenu();intro();
+</script>
+</body>
+</html>
