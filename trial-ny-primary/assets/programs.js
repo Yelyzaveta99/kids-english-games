@@ -9,7 +9,7 @@ window.MOVA_PROGRAMS = {
   groups: [
     { name: "Little Stars", courses: [ { id: "ls1", label: "1", ready: true }, { id: "ls2", label: "2", ready: true } ] },
     { name: "Super Minds", courses: [ { id: "sm1", label: "1", ready: true }, { id: "sm2", label: "2", ready: true }, { id: "sm3", label: "3", ready: true }, { id: "sm4", label: "4", ready: true } ] },
-    { name: "My Disney Stars and Heroes", courses: [ { id: "mdsh1", label: "1", ready: false }, { id: "mdsh2", label: "2", ready: false }, { id: "mdsh3", label: "3", ready: false }, { id: "mdsh4", label: "4", ready: false }, { id: "mdsh5", label: "5", ready: false } ] },
+    { name: "My Disney Stars and Heroes", courses: [ { id: "mdsh1", label: "1", ready: true }, { id: "mdsh2", label: "2", ready: false }, { id: "mdsh3", label: "3", ready: false }, { id: "mdsh4", label: "4", ready: false }, { id: "mdsh5", label: "5", ready: false } ] },
     { name: "Wider World", courses: [ { id: "wws", label: "Starter", ready: false }, { id: "ww1", label: "1", ready: false }, { id: "ww2", label: "2", ready: false } ] }
   ],
 
@@ -127,6 +127,24 @@ window.MOVA_PROGRAMS = {
         { n: "7", title: "Orchestra practice", topic: "Музичні інструменти", grammar: "Присвійні займенники · who / which / where" },
         { n: "8", title: "In the planetarium", topic: "Космос", grammar: "will · Прислівники" },
         { n: "9", title: "At the campsite", topic: "Відпочинок у поході", grammar: "a bottle / can / loaf / packet / piece of та some · How much …? / How many …?" }
+      ]
+    },
+    mdsh1: {
+      name: "My Disney Stars and Heroes 1",
+      publisher: "Pearson",
+      level: "Рівень < A1",
+      badge: "Pearson",
+      about: "Курс від Pearson з улюбленими персонажами Disney: дитина знайомиться, говорить про родину, іграшки, школу, тіло, одяг, природу, їжу та тварин і вчиться першим фразам англійською через історії, пісні та ігри.",
+      units: [
+        { n: "Welcome", title: "", topic: "Знайомство, імена персонажів, кольори", grammar: "Hello. Hi. Goodbye. · I'm (name)." },
+        { n: "1", title: "My family", topic: "Родина, числа 1–6", grammar: "I'm six. · Are you five? Yes. / No. · Who's this? This is my brother." },
+        { n: "2", title: "My room", topic: "Кімната та іграшки", grammar: "It's brown. It's a teddy bear. · Is it a puppet? Yes. / No." },
+        { n: "3", title: "My school", topic: "Шкільне приладдя, числа 7–10", grammar: "I've got a pen. · I've got two rulers. · How many books? I've got…" },
+        { n: "4", title: "My body", topic: "Тіло, обличчя, дії та команди", grammar: "What's this? It's my nose. · Stamp your feet. · Don't touch your head!" },
+        { n: "5", title: "My clothes", topic: "Одяг", grammar: "My coat is red. · I'm wearing my T-shirt." },
+        { n: "6", title: "Nature", topic: "Комахи та природа", grammar: "I can see a beetle. · What colour is it? It's yellow." },
+        { n: "7", title: "Food", topic: "Їжа та напої", grammar: "I like cake. · I don't like lemons." },
+        { n: "8", title: "Animals", topic: "Тварини та їхні дії", grammar: "I can walk. · Birds can hop." }
       ]
     }
   },
