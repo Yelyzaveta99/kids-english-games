@@ -7,8 +7,7 @@ window.MOVA_PROGRAMS = {
   school: "MovaLand",
   /* Групи курсів (порядок = порядок на екрані) */
   groups: [
-    { name: "Pre-School", courses: [ { id: "pre", label: "Pre-School", ready: false } ] },
-    { name: "Little Stars", courses: [ { id: "ls1", label: "1", ready: false }, { id: "ls2", label: "2", ready: false } ] },
+    { name: "Little Stars", courses: [ { id: "ls1", label: "1", ready: true }, { id: "ls2", label: "2", ready: true } ] },
     { name: "Super Minds", courses: [ { id: "sm1", label: "1", ready: true }, { id: "sm2", label: "2", ready: true }, { id: "sm3", label: "3", ready: true }, { id: "sm4", label: "4", ready: true } ] },
     { name: "My Disney Stars and Heroes", courses: [ { id: "mdsh1", label: "1", ready: false }, { id: "mdsh2", label: "2", ready: false }, { id: "mdsh3", label: "3", ready: false }, { id: "mdsh4", label: "4", ready: false }, { id: "mdsh5", label: "5", ready: false } ] },
     { name: "Wider World", courses: [ { id: "wws", label: "Starter", ready: false }, { id: "ww1", label: "1", ready: false }, { id: "ww2", label: "2", ready: false } ] }
@@ -16,6 +15,40 @@ window.MOVA_PROGRAMS = {
 
   /* Заповнені програми курсів */
   courses: {
+    ls1: {
+      name: "Little Stars 1",
+      publisher: "",
+      about: "Курс для дошкільнят: навчання через слух, мовлення та гру, без читання й письма. Дитина знайомиться, називає числа, кольори, іграшки, тварин, родину та їжу і говорить перші фрази англійською.",
+      units: [
+        { n: "1", title: "", topic: "Числа 1–5, кольори, іграшки", grammar: "What's your name? — My name is … · I've got a …" },
+        { n: "2", title: "", topic: "Шкільне приладдя та гаджети, розмір: big / small", grammar: "I've got … · Have you got …? · Is it big or small? · Is there a …?" },
+        { n: "3", title: "", topic: "Фрукти та ягоди, кольори, числа 5–10", grammar: "I like … / I don't like … · What have you got? — I've got …" },
+        { n: "4", title: "", topic: "Домашні улюбленці, дії тварин, кольори", grammar: "What's this? — It's a … · I'm a dog — I run · Do you like …?" },
+        { n: "5", title: "", topic: "Іграшки, магазин іграшок", grammar: "What is this? · What toys have you got? · Can I have …? — Here you are. · How much is it?" },
+        { n: "6", title: "", topic: "Погода, тварини", grammar: "How's the weather? — It's rainy. · Can it run / jump / fly?" },
+        { n: "7", title: "", topic: "Родина", grammar: "This is my family. · This is my … · … likes / doesn't like …" },
+        { n: "8", title: "", topic: "Ранкові справи та розпорядок дня", grammar: "What do you do every morning? · What does she do?" },
+        { n: "9", title: "", topic: "Їжа та страви", grammar: "I like … / I don't like … · Do you like …? — Yes, I do. / No, I don't. · Can I have …, please? — Here you are." },
+        { n: "10", title: "", topic: "Тварини зоопарку", grammar: "What colour is …? · Is it big or small? · I like … / I don't like …" }
+      ]
+    },
+    ls2: {
+      name: "Little Stars 2",
+      publisher: "",
+      about: "Продовження курсу для дошкільнят: уроки пов'язані сюжетом, у якому дитина допомагає знайомим персонажам. Лексика регулярно повторюється, діти багато говорять і грають.",
+      units: [
+        { n: "1", title: "", topic: "Знайомство, школа та шкільне приладдя, накази в класі", grammar: "What's your name? — I'm … · How old are you? — I'm … · Have you got …? · Open / Close your …" },
+        { n: "2", title: "", topic: "Обличчя та частини тіла", grammar: "I've got … · It's got … (It's got three eyes.)" },
+        { n: "3", title: "", topic: "Фрукти та овочі", grammar: "Can I have …? — Here you are. · Do you like …? — Yes, I do. / No, I don't. · I want … / I don't want …" },
+        { n: "4", title: "", topic: "Пори року, погода, одяг (літній, зимовий, для дощу)", grammar: "What's the weather like? · What season is it? · I'm wearing … · Can I have …?" },
+        { n: "5", title: "", topic: "Місця в місті", grammar: "It's a … · There is / There are …" },
+        { n: "6", title: "", topic: "Професії (I want to be…, When I grow up)", grammar: "I want to be …" },
+        { n: "7", title: "", topic: "Хобі та вміння", grammar: "What do you like to do? · I can … / I can't … · Can you …? — Yes, I can. / No, I can't." },
+        { n: "8", title: "", topic: "Емоції та настрій, тварини зоопарку", grammar: "How are you?" },
+        { n: "9", title: "", topic: "Тварини на фермі", grammar: "What do farm animals eat?" },
+        { n: "10", title: "", topic: "Моя кімната", grammar: "What do I see in my room?" }
+      ]
+    },
     sm1: {
       name: "Super Minds 1",
       publisher: "Cambridge University Press",

@@ -25,7 +25,7 @@ gen.onclick=function(){if(!st.course&&!st.reading)return;SFX.chime&&SFX.chime(1.
 var view=el("div","pg-view",null,R);
 
 function courseHTML(c){var h='<div class="pg-ch"><div><div class="pg-cn">'+esc(c.name)+'</div><div class="pg-cp">'+(c.badge||c.publisher?'<span class="pg-camb">🏛 '+esc(c.publisher)+'</span>':'')+[c.edition,c.level].filter(Boolean).map(esc).join(' · ')+'</div></div></div><p class="pg-ab">'+esc(c.about)+'</p><div class="pg-units">';
- c.units.forEach(function(u){h+='<div class="pg-u"><div class="pg-un">'+(u.n==="Starter"?"★":esc(u.n))+'</div><div class="pg-ub"><div class="pg-ut">'+(u.n==="Starter"?"Starter · ":"Unit "+esc(u.n)+" · ")+esc(u.title)+'</div>'+
+ c.units.forEach(function(u){h+='<div class="pg-u"><div class="pg-un">'+(u.n==="Starter"?"★":esc(u.n))+'</div><div class="pg-ub"><div class="pg-ut">'+(u.n==="Starter"?"Starter":"Unit "+esc(u.n))+(u.title?" · "+esc(u.title):"")+'</div>'+
   '<div class="pg-ul"><b>Тема:</b> '+esc(u.topic)+'</div><div class="pg-ul"><b>Граматика:</b> '+esc(u.grammar)+'</div>'+'</div></div>';});
  return h+'</div>';}
 function readingHTML(){var r=D.reading;var h='<div class="pg-sec rd"><div class="pg-cn">📖 '+esc(r.name)+' · '+esc(r.title)+'</div><p class="pg-ab">'+esc(r.about)+'</p><div class="pg-stages">';
@@ -82,8 +82,8 @@ function build(){
  function para(t,sz,col,w){font(g,"600",sz);var ls=wrap(g,t,w||W-2*M);ls.forEach(function(l){need(sz*1.45);g.fillStyle=col||C.soft;g.fillText(l,M,y+sz);y+=sz*1.45;});y+=10;}
  newPage(true);
  if(st.course){var c=D.courses[st.course];
-  heading(c.name,C.gold);font(g,"900",21);var pub=c.publisher||"",pw=g.measureText(pub).width+56;g.fillStyle=C.plum;rr(g,M,y-22,pw,40,20);g.fill();g.strokeStyle=C.gold;g.lineWidth=3;g.stroke();star(g,M+22,y-2,11,C.gold2);g.fillStyle="#fff3c4";g.fillText(pub,M+40,y+6);
-   var rest=[c.edition,c.level].filter(Boolean).join(" · ");font(g,"800",21);g.fillStyle=C.plum2;g.fillText(rest,M+pw+18,y+6);y+=40;para(c.about,23,C.soft);
+  heading(c.name,C.gold);var pub=c.publisher||"",pw=0;if(pub){font(g,"900",21);pw=g.measureText(pub).width+56;g.fillStyle=C.plum;rr(g,M,y-22,pw,40,20);g.fill();g.strokeStyle=C.gold;g.lineWidth=3;g.stroke();star(g,M+22,y-2,11,C.gold2);g.fillStyle="#fff3c4";g.fillText(pub,M+40,y+6);}
+   var rest=[c.edition,c.level].filter(Boolean).join(" · ");font(g,"800",21);g.fillStyle=C.plum2;g.fillText(rest,M+(pw?pw+18:0),y+6);if(pub||rest)y+=40;para(c.about,23,C.soft);
   c.units.forEach(function(u){var tx=M+112,tw=W-M-tx-28;font(g,"600",22);
    var rows=[["Тема: ",u.topic],["Граматика: ",u.grammar]];
    var lines=[];rows.forEach(function(r){font(g,"800",22);var lw=g.measureText(r[0]).width;font(g,"600",22);var ls=wrap(g,r[1],tw-lw);ls.forEach(function(l,i){lines.push([i?"":r[0],l,lw]);});});
@@ -91,7 +91,7 @@ function build(){
    g.fillStyle="#ffffff";rr(g,M,y,W-2*M,bh,22);g.fill();g.strokeStyle=C.line;g.lineWidth=2;g.stroke();
    g.fillStyle=u.n==="Starter"?C.or:C.em2;g.beginPath();g.arc(M+56,y+bh/2,34,0,7);g.fill();g.strokeStyle=C.gold2;g.lineWidth=5;g.stroke();
    g.fillStyle="#fff";g.textAlign="center";if(u.n==="Starter"){star(g,M+56,y+bh/2,20,"#fff");}else{font(g,"900",34);g.fillText(u.n,M+56,y+bh/2+12);}g.textAlign="left";
-   font(g,"900",28);g.fillStyle=C.plum;g.fillText((u.n==="Starter"?"Starter":"Unit "+u.n)+" · "+u.title,tx,y+44);
+   font(g,"900",28);g.fillStyle=C.plum;g.fillText((u.n==="Starter"?"Starter":"Unit "+u.n)+(u.title?" · "+u.title:""),tx,y+44);
    var ly=y+82;lines.forEach(function(l){if(l[0]){font(g,"800",22);g.fillStyle=C.em;g.fillText(l[0],tx,ly);}font(g,"600",22);g.fillStyle=C.ink;g.fillText(l[1],tx+l[2],ly);ly+=31;});
    y+=bh+16;});y+=20;}
  if(st.reading){var r=D.reading;heading(r.name+" · "+r.title,C.em2);para(r.about,23,C.soft);
