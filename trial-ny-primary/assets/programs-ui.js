@@ -99,24 +99,25 @@ function build(){
    font(g,"900",24);g.fillStyle=C.plum;g.fillText(x.title,M+66,y+38);var tw2=g.measureText(x.title).width;font(g,"600",22);g.fillStyle=C.ink;g.fillText("— "+x.topic,M+66+tw2+14,y+37);y+=70;});
   y+=8;need(60);font(g,"900",24);g.fillStyle=C.em;g.fillText("Як вивчаємо:",M,y+24);y+=40;
   r.how.forEach(function(h){font(g,"600",22);var ls=wrap(g,h,W-2*M-40);ls.forEach(function(l,i){need(32);if(!i)star(g,M+12,y+14,11,C.gold);g.fillStyle=C.ink;g.fillText(l,M+36,y+22);y+=32;});});y+=30;}
- /* benefits for parents (extended, PDF only) — grouped cards in 2 columns, own page */
+ /* benefits for parents (extended, PDF only) — grouped cards in 2 columns, reading order row by row, own page */
  (function(){var BD=D.benefitsDoc;if(!BD)return;newPage(false);
   heading(BD.title,C.or);para(BD.intro,23,C.soft);y+=6;
-  var gap=22,cw=(W-2*M-gap)/2,pad=18,cols=[y,y];
-  var acc=["#7b2fa8","#13a06a","#ff8a2b","#0b8a5a","#a35ad0","#e07b1a","#13a06a"];
-  function cardH(cd,w){var h=pad+44;font(g,"600",20);cd.items.forEach(function(it){h+=wrap(g,it,w-pad*2-26).length*27+6;});return h+pad-6;}
-  BD.cards.forEach(function(cd,i){var h=cardH(cd,cw);var col=(i===0||i===BD.cards.length-1&&cols[1]>cols[0])?0:(cols[0]<=cols[1]?0:1);
-   if(i===BD.cards.length-1){col=-1;}
-   var x,yy,w=cw;
-   if(col===-1){ /* last card full width */
-    w=W-2*M;h=cardH(cd,w);yy=Math.max(cols[0],cols[1]);x=M;}
-   else{x=M+col*(cw+gap);yy=cols[col];}
-   var gr2=g.createLinearGradient(x,0,x+w,0);gr2.addColorStop(0,"#fff4dc");gr2.addColorStop(1,"#ffffff");g.fillStyle=gr2;rr(g,x,yy,w,h,22);g.fill();g.strokeStyle=C.gold;g.lineWidth=2;g.stroke();
-   g.fillStyle=acc[i%acc.length];rr(g,x+pad,yy+pad-4,40,40,12);g.fill();g.font="24px "+FF;g.textAlign="center";g.fillStyle="#fff";g.fillText(cd.icon,x+pad+20,yy+pad+25);g.textAlign="left";
-   font(g,"900",25);g.fillStyle=C.plum;g.fillText(cd.title,x+pad+52,yy+pad+24);
-   var ly=yy+pad+44;cd.items.forEach(function(it){font(g,"600",20);var ls=wrap(g,it,w-pad*2-26);g.fillStyle=C.gold;g.beginPath();g.arc(x+pad+8,ly+13,5,0,7);g.fill();g.fillStyle=C.ink;ls.forEach(function(l,k){g.fillText(l,x+pad+26,ly+20+k*27);});ly+=ls.length*27+6;});
-   if(col===-1){cols[0]=cols[1]=yy+h+gap;}else cols[col]=yy+h+gap;});
-  y=Math.max(cols[0],cols[1])+4;})();
+  var gap=22,cw=(W-2*M-gap)/2,pad=18;
+  var acc={"💻":"#7b2fa8","📊":"#0b8a5a","👤":"#ff8a2b","🔔":"#13a06a","💬":"#a35ad0","🎁":"#e07b1a"};
+  function cardH(cd,w){var P=cd.highlight?pad+6:pad,h=P+(cd.highlight?54:44);font(g,cd.highlight?"700":"600",cd.highlight?23:20);var lh=cd.highlight?31:27;cd.items.forEach(function(it){h+=wrap(g,it,w-P*2-(cd.highlight?32:26)).length*lh+6;});return h+P-6;}
+  function draw(cd,x,yy,w,h){var hl=!!cd.highlight,P=hl?pad+6:pad;
+   if(hl){var hg=g.createLinearGradient(x,yy,x+w,yy+h);hg.addColorStop(0,"#d9f7ea");hg.addColorStop(1,"#fff1bf");g.fillStyle=hg;rr(g,x,yy,w,h,24);g.fill();g.strokeStyle=C.em2;g.lineWidth=6;g.stroke();g.strokeStyle=C.gold;g.lineWidth=2;rr(g,x+8,yy+8,w-16,h-16,18);g.stroke();star(g,x+w-30,yy+30,16,C.gold);}
+   else{var gr2=g.createLinearGradient(x,0,x+w,0);gr2.addColorStop(0,"#fff4dc");gr2.addColorStop(1,"#ffffff");g.fillStyle=gr2;rr(g,x,yy,w,h,22);g.fill();g.strokeStyle=C.gold;g.lineWidth=2;g.stroke();}
+   var isz=hl?50:40;g.fillStyle=acc[cd.icon]||C.plum2;rr(g,x+P,yy+P-4,isz,isz,14);g.fill();g.font=(hl?30:24)+"px "+FF;g.textAlign="center";g.fillStyle="#fff";g.fillText(cd.icon,x+P+isz/2,yy+P+isz/2+8);g.textAlign="left";
+   font(g,"900",hl?31:25);g.fillStyle=hl?C.em:C.plum;g.fillText(cd.title,x+P+isz+14,yy+P+isz/2+9);
+   var ly=yy+P+(hl?54:44),fs=hl?23:20,lh=hl?31:27,ind=hl?32:26;
+   cd.items.forEach(function(it){font(g,hl?"700":"600",fs);var ls=wrap(g,it,w-P*2-ind);g.fillStyle=hl?C.em2:C.gold;g.beginPath();g.arc(x+P+8,ly+lh/2-1,hl?6:5,0,7);g.fill();g.fillStyle=C.ink;ls.forEach(function(l,k){g.fillText(l,x+P+ind,ly+lh-7+k*lh);});ly+=ls.length*lh+6;});}
+  var cards=BD.cards;
+  for(var i=0;i<cards.length;i+=2){var L=cards[i],R=cards[i+1];
+   if(!R){var hf=cardH(L,W-2*M);draw(L,M,y,W-2*M,hf);y+=hf+gap;break;}
+   var h1=cardH(L,cw),h2=cardH(R,cw),hm=Math.max(h1,h2);
+   draw(L,M,y,cw,hm);draw(R,M+cw+gap,y,cw,hm);y+=hm+gap;}
+  y+=4;})();
  /* closing note */
  if(y+60>H-110)newPage(false);y+=10;font(g,"800",24);g.fillStyle=C.em;g.textAlign="center";g.fillText("Чекаємо на заняттях! ✶ Команда MovaLand",W/2,y+30);g.textAlign="left";
  return pages;}
