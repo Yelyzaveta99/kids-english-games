@@ -87,7 +87,8 @@ var MODS=[
  {id:"presimple",t:"Present Simple",ic:"⭐",g:"Level up · Grammar",bg:"bg_village",dim:.7,tip:"5 речень: звички, -s у 3-й особі, do/does, every day / usually / always."},
  {id:"precont",t:"Present Continuous",ic:"👀",g:"Level up · Grammar",bg:"bg_village",dim:.7,tip:"5 речень: am/is/are + -ing, now / Look! / Listen!"},
  {id:"past",t:"Past Simple: irregular verbs",ic:"🚀",g:"Level up · Grammar",bg:"bg_village",dim:.7,tip:"Покажіть дієслово (go → ?). Дитина каже минулу форму усно: ✔ Knew it / ✖ Practise. Або Show options — дитина обирає."},
- {id:"finale",t:"Light the Tree!",ic:"🎆",g:"Finale",bg:"bg_tree",dim:0,tip:"Разом відлік 10→1, ялинка спалахує. Впишіть ім'я, оберіть дату 📅, завантажте сертифікат PNG."}
+ {id:"finale",t:"Light the Tree!",ic:"🎆",g:"Finale",bg:"bg_tree",dim:0,tip:"Разом відлік 10→1, ялинка спалахує. Впишіть ім'я, оберіть дату 📅, завантажте сертифікат PNG."},
+ {id:"programs",t:"Програма навчання",ic:"📚",g:"Programme",bg:"bg_tree",dim:.7,tip:"Оберіть курс, що підходить дитині (+ Reading за потреби), покажіть батькам теми, граматику і блок «Що отримує учень». «Сформувати програму» — файл PDF / PNG для батьків."}
 ];
 var cur=null,bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB"),bgFront=bgA,dim=document.getElementById("dim");
 var SCR={},ENTER={};
@@ -416,6 +417,6 @@ function ttt(s,pool,hintTxt){var hint=el("div","sub",hintTxt,s);var turn=el("div
  round();var nb=el("button","btn sm or","New round 🎲",s);nb.style.cssText+=";position:absolute;left:640px;top:640px";nb.onclick=function(){SFX.pop();round();};
 })();
 
-window.__app={go:go,pick:pick,setWords:setWords};
+window.__app={go:go,pick:pick,setWords:setWords,SCR:SCR,ENTER:ENTER,SFX:SFX,confetti:confetti,sparkle:sparkle};
 go("gifts");
 })();
