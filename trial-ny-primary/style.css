@@ -290,3 +290,7 @@ canvas.layer{position:absolute;inset:0;width:1280px;height:720px;pointer-events:
 .pg-dbar{display:flex;gap:12px;margin-bottom:12px}
 .pg-dscroll{flex:1;overflow-y:auto;width:620px;display:flex;flex-direction:column;gap:14px;align-items:center;padding:0 10px}
 .pg-page{width:580px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+
+.pg-tile i.camb{background:linear-gradient(180deg,#c77be8,#7b2fa8);color:#fff3c4;border:1.5px solid #ffd86b;font-size:10px;letter-spacing:.3px}
+.pg-tile.hasb{padding-bottom:4px}
+.pg-camb{display:inline-block;margin-right:10px;padding:3px 12px;border-radius:999px;background:linear-gradient(180deg,#c77be8,#7b2fa8);color:#fff3c4;border:2px solid #ffd86b;font-weight:900;font-size:14.5px;box-shadow:0 0 12px rgba(255,216,107,.45)}
