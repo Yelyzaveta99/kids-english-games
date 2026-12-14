@@ -60,6 +60,7 @@ window.MOVA_PROGRAMS = {
       name: "Super Minds 3",
       publisher: "Cambridge University Press",
       edition: "2nd edition",
+      level: "Рівень A1",
       badge: "Cambridge",
       about: "Курс від Cambridge University Press: школа, пікнік, місто, море, гаджети й подорожі, а граматика охоплює Past Simple та плани з be going to.",
       units: [
@@ -79,6 +80,7 @@ window.MOVA_PROGRAMS = {
       name: "Super Minds 4",
       publisher: "Cambridge University Press",
       edition: "2nd edition",
+      level: "Рівень A1+",
       badge: "Cambridge",
       about: "Курс від Cambridge University Press: історія, подорожі, небезпеки, музика й космос, а граматика охоплює Past Continuous, used to, will та кількість (how much / how many).",
       units: [
