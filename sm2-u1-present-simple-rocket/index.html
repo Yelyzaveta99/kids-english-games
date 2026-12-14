@@ -76,25 +76,25 @@ const LV=[
   {say:1,pic:'have_dinner',who:'She',a:'She has dinner at six o\'clock.'},
   {say:1,pic:'brush_your_teeth',who:'He',a:'He brushes his teeth in the evening.'},
   {say:1,pic:'go_to_bed',who:'She',a:'She goes to bed at nine o\'clock.'}]},
- {name:"Level 3 · Do or Does?",ic:"⭐",hint:"Choose Do or Does. Answer the question!",fuel:3,timer:0,qs:[
-  {pic:'get_up',who:'❓',pre:'',opts:['Does','Do'],post:'she get up at six o\'clock?',ans:'Yes, she does.'},
-  {pic:'play_in_the_park',who:'❓',pre:'',opts:['Do','Does'],post:'they play in the park?',ans:'Yes, they do.'},
-  {pic:'go_to_school',who:'❓',pre:'',opts:['Does','Do'],post:'he go to school at eight o\'clock?',ans:'Yes, he does.'},
-  {pic:'have_breakfast',who:'❓',pre:'',opts:['Do','Does'],post:'you have breakfast in the morning?',ans:'Yes, I do.'},
-  {pic:'brush_your_teeth',who:'❓',pre:'',opts:['Does','Do'],post:'Tom brush his teeth every day?',ans:'Yes, he does.'},
-  {pic:'go_to_bed',who:'❓',pre:'',opts:['Do','Does'],post:'we go to bed at nine o\'clock?',ans:'Yes, we do.'},
-  {pic:'have_lunch',who:'❓',pre:'',opts:['Does','Do'],post:'Lucy have lunch at school?',ans:'Yes, she does.'},
-  {pic:'have_dinner',who:'❓',pre:'',opts:['Do','Does'],post:'your friends have dinner at six o\'clock?',ans:'Yes, they do.'}]},
- {name:"Level 4 · Rocket challenge",ic:"🚀",hint:"Mixed! Choose, then say the full sentence. Beat the timer!",fuel:3,timer:15,qs:[
+ {name:"Level 3 · Do you …? & I / he / she",ic:"⭐",hint:"Answer: Yes, I do. / No, I don't. Choose the verb!",fuel:3,timer:0,qs:[
+  {pic:'get_up',who:'🙋',pre:'Do you get up in the morning?',opts:['Yes, I do.','No, I don\'t.'],post:'',ans:1,full:'Do you get up in the morning? — Yes, I do.'},
+  {pic:'have_breakfast',who:'I',pre:'',opts:['have','has'],post:'breakfast at seven o\'clock.'},
+  {pic:'go_to_bed',who:'🙋',pre:'Do you go to bed in the morning?',opts:['No, I don\'t.','Yes, I do.'],post:'',ans:1,full:'Do you go to bed in the morning? — No, I don\'t.'},
+  {pic:'go_to_school',who:'She',pre:'',opts:['goes','go'],post:'to school at eight o\'clock.'},
+  {pic:'brush_your_teeth',who:'🙋',pre:'Do you brush your teeth every day?',opts:['Yes, I do.','No, I don\'t.'],post:'',ans:1,full:'Do you brush your teeth every day? — Yes, I do.'},
+  {pic:'play_in_the_park',who:'He',pre:'',opts:['plays','play'],post:'in the park in the afternoon.'},
+  {pic:'have_lunch',who:'🙋',pre:'Do you have lunch at night?',opts:['No, I don\'t.','Yes, I do.'],post:'',ans:1,full:'Do you have lunch at night? — No, I don\'t.'},
+  {pic:'have_dinner',who:'I',pre:'',opts:['have','has'],post:'dinner with my family in the evening.'}]},
+ {name:"Level 4 · Rocket challenge",ic:"🚀",hint:"Mixed! Choose or say. Beat the timer!",fuel:3,timer:15,qs:[
   {pic:'get_dressed',who:'He',pre:'',opts:['gets dressed','get dressed'],post:'at seven o\'clock.'},
-  {pic:'go_to_school',who:'❓',pre:'',opts:['Does','Do'],post:'she go to school at eight o\'clock?',ans:'Yes, she does.'},
+  {pic:'go_to_school',who:'🙋',pre:'Do you go to school in the morning?',opts:['Yes, I do.','No, I don\'t.'],post:'',ans:1,full:'Do you go to school in the morning? — Yes, I do.'},
   {pic:'have_breakfast',who:'She',pre:'',opts:['has','have'],post:'breakfast at seven o\'clock.'},
   {pic:'play_in_the_park',who:'We',pre:'',opts:['play','plays'],post:'in the park every day.'},
-  {pic:'go_to_bed',who:'❓',pre:'',opts:['Do','Does'],post:'they go to bed at nine o\'clock?',ans:'Yes, they do.'},
   {pic:'brush_your_teeth',who:'Lucy',pre:'',opts:['brushes','brush'],post:'her teeth in the morning.'},
   {say:1,pic:'have_dinner',who:'He',a:'He has dinner at six o\'clock.'},
-  {pic:'get_up',who:'❓',pre:'',opts:['Does','Do'],post:'Tom get up at six o\'clock?',ans:'Yes, he does.'},
+  {pic:'go_to_bed',who:'🙋',pre:'Do you go to bed in the afternoon?',opts:['No, I don\'t.','Yes, I do.'],post:'',ans:1,full:'Do you go to bed in the afternoon? — No, I don\'t.'},
   {pic:'have_lunch',who:'They',pre:'',opts:['have','has'],post:'lunch at school.'},
+  {pic:'get_up',who:'I',pre:'',opts:['get up','gets up'],post:'at six o\'clock every day.'},
   {say:1,pic:'go_to_school',who:'She',a:'She goes to school at eight o\'clock.'}]}
 ];
 
@@ -124,17 +124,17 @@ function start(li){
   const q=qs[i];missed=false;tries=0;solved=false;
   let body;
   if(q.say){
-   body='<div class="who">'+q.who+'</div><div class="sent">What does '+q.who.toLowerCase()+' do?</div><div class="base">Say the sentence!</div><div class="full" id="full"></div><div class="fb" id="fb"></div><div id="bb"><button class="btn n" id="ck">🔍 Check</button></div>';
+   body='<div class="who">'+q.who+'</div><div class="sent">Look and say!</div><div class="base">Say the sentence!</div><div class="full" id="full"></div><div class="fb" id="fb"></div><div id="bb"><button class="btn n" id="ck">🔍 Check</button></div>';
   }else{
    const opts=shuffle(q.opts);
-   body='<div class="who">'+q.who+'</div><div class="sent">'+q.pre+'<span class="gap" id="gap">&nbsp;?&nbsp;</span> '+q.post+'</div><div class="base">'+(q.ans?'Choose. Then answer: Yes, …!':'Choose. Then say the sentence!')+'</div><div class="opts" id="op">'+opts.map(o=>'<button class="opt">'+o+'</button>').join('')+'</div><div class="fb" id="fb"></div><div class="full" id="full"></div><div id="bb"></div>';
+   body='<div class="who">'+q.who+'</div><div class="sent">'+(q.ans?q.pre+'<br><span class="gap" id="gap">&nbsp;…&nbsp;</span>':q.pre+'<span class="gap" id="gap">&nbsp;?&nbsp;</span> '+q.post)+'</div><div class="base">'+(q.ans?'Choose the answer!':'Choose. Then say the sentence!')+'</div><div class="opts" id="op">'+opts.map(o=>'<button class="opt">'+o+'</button>').join('')+'</div><div class="fb" id="fb"></div><div class="full" id="full"></div><div id="bb"></div>';
   }
   const useT=L.timer&&tmrOn;
   st.innerHTML='<div style="width:min(1100px,98vw)">'+hud()+track()+'<div class="play"><div class="picbox"><img src="'+A[q.pic]+'"></div><div class="card qcard">'+body+(useT?'<div class="timer"><i id="tb"></i></div>':'')+'</div></div></div>';
   if(useT){let left=L.timer;const tb=document.getElementById('tb');
    T=setInterval(()=>{left-=.1;tb.style.width=Math.max(0,left/L.timer*100)+'%';
     if(left<=0){stop();if(!solved&&!missed){missed=true;loseFuel();S.bad();const fb=document.getElementById('fb');if(fb&&!fb.textContent){fb.innerHTML='⏰ Time! ⛽ −1';fb.className='fb no'}
-     if(fuel<=0){solved=true;st.querySelectorAll('.opt').forEach(x=>x.onclick=null);const g=document.getElementById('gap');if(g)g.innerHTML=q.opts[0];const fu=document.getElementById('full');if(fu)fu.textContent=q.say?q.a:(q.ans?'Answer: '+q.ans:q.who+' '+q.opts[0]+' '+q.post);document.getElementById('bb').innerHTML='<button class="btn m" id="nx">See result ➡</button>';document.getElementById('nx').onclick=()=>over(false);}}}},100)}
+     if(fuel<=0){solved=true;st.querySelectorAll('.opt').forEach(x=>x.onclick=null);const g=document.getElementById('gap');if(g)g.innerHTML=q.opts[0];const fu=document.getElementById('full');if(fu)fu.textContent=q.say?q.a:(q.ans?(q.full||('Answer: '+q.ans)):q.who+' '+q.opts[0]+' '+q.post);document.getElementById('bb').innerHTML='<button class="btn m" id="nx">See result ➡</button>';document.getElementById('nx').onclick=()=>over(false);}}}},100)}
   if(q.say){
    document.getElementById('ck').onclick=()=>{stop();S.click();solved=true;document.getElementById('full').textContent=q.a;
     document.getElementById('bb').innerHTML='<button class="btn g" id="y">✔ Got it</button><button class="btn m" id="n">✘ Not this time</button>';
@@ -148,7 +148,7 @@ function start(li){
     if(b.textContent===corr){
      solved=true;S.ok();b.classList.add('right');document.getElementById('gap').innerHTML=corr;
      const fb=document.getElementById('fb');fb.innerHTML='✔ Great!';fb.className='fb ok';
-     document.getElementById('full').textContent=q.ans?('Answer: '+q.ans):(q.who+' '+corr+' '+q.post);
+     document.getElementById('full').textContent=q.ans?(q.full||('Answer: '+q.ans)):(q.who+' '+corr+' '+q.post);
      if(tries===0&&!missed)good++;
      st.querySelectorAll('.opt').forEach(x=>x.onclick=null);
      document.getElementById('bb').innerHTML='<button class="btn g" id="nx">Next ➡</button>';
@@ -156,7 +156,7 @@ function start(li){
     }else{
      tries++;S.bad();b.classList.add('wrong');
      if(tries===1){loseFuel();const fb=document.getElementById('fb');fb.innerHTML='✘ Try again! ⛽ −1';fb.className='fb no';
-      if(fuel<=0){solved=true;st.querySelectorAll('.opt').forEach(x=>x.onclick=null);document.getElementById('gap').innerHTML=corr;document.getElementById('full').textContent=q.ans?('Answer: '+q.ans):(q.who+' '+corr+' '+q.post);document.getElementById('bb').innerHTML='<button class="btn m" id="nx">See result ➡</button>';document.getElementById('nx').onclick=()=>over(false)}}
+      if(fuel<=0){solved=true;st.querySelectorAll('.opt').forEach(x=>x.onclick=null);document.getElementById('gap').innerHTML=corr;document.getElementById('full').textContent=q.ans?(q.full||('Answer: '+q.ans)):(q.who+' '+corr+' '+q.post);document.getElementById('bb').innerHTML='<button class="btn m" id="nx">See result ➡</button>';document.getElementById('nx').onclick=()=>over(false)}}
     }
    });
   }
