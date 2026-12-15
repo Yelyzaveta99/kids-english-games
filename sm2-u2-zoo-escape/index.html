@@ -100,7 +100,7 @@ function stop(){if(T){clearInterval(T);T=null}}
 function shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
 const KEYS=Object.keys(AN);
 
-function menu(){stop();st.innerHTML='<div class="menu"><div class="title">🗝️ Zoo Escape</div><div class="sub">Help the zoo animals find the keys and escape!</div><div class="mrow">'+LV.map((l,i)=>'<div class="card lv" data-i="'+i+'"><div class="ic">'+l.ic+'</div><h2>'+l.name+'</h2><div class="hint">'+l.hint+'</div></div>').join('')+'</div><div class="sub">Every mistake costs one 🗝️ key.</div></div>';
+function menu(){stop();st.innerHTML='<div class="menu"><div class="title">🗝️ Zoo Escape</div><div class="sub">Help Marty and Gloria find their zoo friends!</div><div class="mrow">'+LV.map((l,i)=>'<div class="card lv" data-i="'+i+'"><div class="ic">'+l.ic+'</div><h2>'+l.name+'</h2><div class="hint">'+l.hint+'</div></div>').join('')+'</div><div class="sub">Every mistake costs one 🗝️ key.</div></div>';
  st.querySelectorAll('.lv').forEach(e=>e.onclick=()=>{S.click();if(AC&&AC.state==='suspended')AC.resume();start(+e.dataset.i)})}
 
 function start(li){
