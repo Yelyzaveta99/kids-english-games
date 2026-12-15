@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Rhymes</title>
+<style>
+html,body{margin:0;height:100%;background:#3a2410;overflow:hidden;font-family:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;width:1280px;height:720px;left:50%;top:50%;overflow:hidden;background:radial-gradient(circle at 40% 40%,#7a4b9e,#3b2a77 60%,#241a54);transform-origin:center center}
+.star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.scr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#fff;z-index:5;background:rgba(30,20,70,.55)}
+.scr.on{display:flex}
+.btn{cursor:pointer;border:0;border-radius:999px;font-family:inherit;font-weight:700;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 24px rgba(0,0,0,.3);transition:transform .12s;padding:12px 44px;font-size:42px}
+.btn:hover{transform:scale(1.05)}.btn:active{transform:scale(.97) translateY(4px)}
+.orange{background:linear-gradient(180deg,#ffb347,#ff7a1a)}.teal{background:linear-gradient(180deg,#4fe0d0,#14a396)}
+#title{font-size:100px;font-weight:700;line-height:1;background:linear-gradient(180deg,#fff7b0,#ffcf26 55%,#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 7px 0 #5a2a00)}
+#sub{font-size:34px;margin:16px 0 26px;max-width:940px;line-height:1.3;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+#game{position:absolute;inset:0;display:none}#game.on{display:block}
+#scroll{position:absolute;left:40px;top:30px;width:720px;height:230px;border-radius:40px;background:linear-gradient(180deg,#fff4cf,#f3d99a);box-shadow:0 10px 0 rgba(0,0,0,.3);border:6px solid #b98a3e;display:flex;align-items:center;justify-content:center;gap:34px;color:#4a2d10}
+#em{font-size:120px;line-height:1}
+#word{font-size:100px;font-weight:700;line-height:1}
+#word b{color:#d6457f}
+#ask{position:absolute;left:40px;top:278px;width:720px;text-align:center;font-size:34px;color:#fff;font-weight:600;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+#gems{position:absolute;left:40px;top:340px;width:720px;height:300px}
+.gem{position:absolute;width:210px;height:250px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:700;color:#fff;text-shadow:0 3px 0 rgba(30,10,80,.55);animation:fl 2.8s ease-in-out infinite alternate;transition:transform .2s,opacity .3s}
+.gem:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);background:var(--c);filter:drop-shadow(0 12px 10px rgba(0,0,0,.4))}
+.gem:after{content:"";position:absolute;left:30%;top:6%;width:22%;height:20%;background:rgba(255,255,255,.65);clip-path:polygon(0 100%,60% 0,100% 40%);}
+.gem span{position:relative;z-index:2;margin-top:-18px}
+.gem:hover{transform:scale(1.08)}
+@keyframes fl{from{margin-top:-10px}to{margin-top:14px}}
+.gem.bad{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-14px)}40%{transform:translateX(14px)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+.gem.pop{transform:scale(1.6);opacity:0;pointer-events:none;animation:none}
+.gem.dim{opacity:.25;pointer-events:none}
+#hint{position:absolute;left:40px;top:626px;width:720px;height:62px;border-radius:30px;background:rgba(255,255,255,.93);display:none;align-items:center;justify-content:center;font-size:30px;color:#2b2a33;font-weight:600}
+#hint.on{display:flex}
+#hint b{color:#d6457f}
+#map{position:absolute;left:800px;top:40px;width:440px;height:600px;border-radius:26px;background:linear-gradient(135deg,#f3d99a,#e6bf74);border:8px solid #b98a3e;box-shadow:0 12px 0 rgba(0,0,0,.3);overflow:hidden}
+.tile{position:absolute;width:220px;height:150px;display:flex;align-items:center;justify-content:center;font-size:80px}
+.fog{position:absolute;width:220px;height:150px;background:radial-gradient(circle at 50% 40%,#6b4fb0,#3e2a82);display:flex;align-items:center;justify-content:center;font-size:70px;color:rgba(255,255,255,.55);font-weight:700;transition:opacity .9s,transform .9s;border:3px solid rgba(255,255,255,.18);box-sizing:border-box}
+.fog.off{opacity:0;transform:scale(1.25);pointer-events:none}
+#x{position:absolute;left:800px;top:40px;width:440px;height:600px;display:none;align-items:center;justify-content:center;font-size:200px;color:#d6457f;text-shadow:0 8px 0 rgba(0,0,0,.35);z-index:3;animation:pp 1s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pp{to{transform:scale(1.12)}}
+#hud{position:absolute;left:800px;top:652px;width:440px;text-align:center;font-size:32px;color:#fff;font-weight:700;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+#ml{position:absolute;left:14px;bottom:6px;font-size:18px;color:rgba(255,255,255,.7);z-index:6}
+#snd{position:absolute;right:14px;bottom:10px;z-index:8;font-size:28px;background:rgba(255,255,255,.3);border:0;border-radius:50%;width:54px;height:54px;cursor:pointer}
+.conf{position:absolute;width:24px;height:24px;border-radius:4px;z-index:9;pointer-events:none}
+</style></head><body>
+<div id="stage">
+<div id="stars"></div>
+<div id="ml">MovaLand</div><button id="snd">🔊</button>
+<div id="s0" class="scr on"><div id="title">Diamond Rhymes</div><div id="sub">Find the diamond that rhymes! 💎<br>Every rhyme clears the fog on the king’s treasure map.</div><button class="btn orange" id="play">Play ▶</button></div>
+<div id="game">
+ <div id="scroll"><div id="em"></div><div id="word"></div></div>
+ <div id="ask">Which diamond rhymes with it?</div>
+ <div id="gems"></div><div id="hint"></div>
+ <div id="map"></div><div id="x">✖</div><div id="hud"></div>
+</div>
+<div id="s9" class="scr"><div id="title" style="font-size:84px">Treasure found! 👑</div><div id="sub">You cleared the king’s map!<br>You are a rhyme master!</div><button class="btn teal" id="again">Play again</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform='translate(-50%,-50%) scale('+s+')'}addEventListener('resize',fit);fit();
+for(let i=0;i<40;i++){const d=document.createElement('div');d.className='star';d.style.cssText='left:'+Math.random()*1280+'px;top:'+Math.random()*720+'px;animation-delay:-'+Math.random()*3+'s';$('stars').appendChild(d)}
+let mute=false,ac,st={};
+function note(f,d,v,t,delay){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),T=ac.currentTime+(delay||0);o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,T);g.gain.exponentialRampToValueAtTime(v||.1,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(ac.destination);o.start(T);o.stop(T+d+.05)}catch(e){}}
+function chime(){note(880,.5,.1);note(1319,.6,.07,'sine',.09);note(1760,.7,.05,'sine',.18)}
+function soft(){note(262,.35,.07,'triangle');note(220,.4,.05,'triangle',.12)}
+function fan(){[523,659,784,1047,1319].forEach((f,i)=>note(f,.8,.09,'sine',i*.14))}
+$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'🔇':'🔊'};
+// word, emoji, rhyme(correct), distractors, ending
+const R=[['king','👑','ring',['kit','kind'],'ing'],['map','🗺️','cap',['mop','man'],'ap'],['toe','🦶','snow',['tie','top'],'oe/ow'],['shoe','👟','glue',['show','shop'],'oo'],['noise','🔊','boys',['nose','mice'],'oi'],['rhyme','🎶','time',['rim','ring'],'ime'],['cheese','🧀','trees',['chess','cheek'],'ee'],['day','☀️','play',['dog','date'],'ay'],['train','🚂','plane',['tray','tin'],'ain/ane'],['find','🔍','mind',['fin','fond'],'ind'],['go','🚶','know',['goat','got'],'o/ow']];
+const ICONS=['🌳','🏰','⛰️','🌊','🌴','🏛️','🐊','🗝️'];
+const COL=['#8a5cf0','#ff5fa2','#2fc4a0','#ff9f2e','#35a3ff','#7ad03a'];
+const GOAL=8;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){const m=$('map');m.innerHTML='';for(let k=0;k<GOAL;k++){const x=(k%2)*212,y=Math.floor(k/2)*150;const t=document.createElement('div');t.className='tile';t.style.cssText='left:'+x+'px;top:'+y+'px;background:'+(k%2? 'rgba(185,138,62,.18)':'rgba(255,255,255,.12)');t.textContent=ICONS[k];m.appendChild(t);const f=document.createElement('div');f.className='fog';f.id='fog'+k;f.style.cssText='left:'+x+'px;top:'+y+'px';f.textContent='?';m.appendChild(f)}}
+function start(){st.n=0;st.list=shuffle(R.slice()).slice(0,GOAL);build();$('x').style.display='none';$('s0').classList.remove('on');$('s9').classList.remove('on');$('game').classList.add('on');next()}
+function next(){const q=st.list[st.n];st.q=q;st.wrong=0;st.lock=false;$('hint').classList.remove('on');
+ $('em').textContent=q[1];$('word').innerHTML=q[0];$('hud').textContent='Map pieces: '+st.n+' / '+GOAL;
+ const g=$('gems');g.innerHTML='';const words=shuffle([q[2],q[3][0],q[3][1]]);
+ words.forEach((w,i)=>{const d=document.createElement('div');d.className='gem';d.style.cssText='left:'+(i*255)+'px;top:'+(10+(i%2)*10)+'px;--c:linear-gradient(160deg,'+COL[(st.n+i*2)%6]+',#ffffff55);animation-delay:-'+Math.random()*2+'s';d.innerHTML='<span>'+w+'</span>';d.dataset.w=w;d.onclick=()=>pick(d);g.appendChild(d)})}
+function pick(d){if(st.lock)return;const q=st.q;
+ if(d.dataset.w===q[2]){st.lock=true;chime();d.classList.add('pop');[...$('gems').children].forEach(x=>{if(x!==d)x.classList.add('dim')});
+  $('fog'+st.n).classList.add('off');st.n++;$('hud').textContent='Map pieces: '+st.n+' / '+GOAL;
+  setTimeout(()=>{if(st.n>=GOAL)win();else next()},1300)}
+ else{soft();d.classList.remove('bad');void d.offsetWidth;d.classList.add('bad');st.wrong++;d.classList.add('dim');
+  $('hint').innerHTML='Look at the end: <b>'+q[0]+'</b> → <b>-'+q[4]+'</b>. Which word ends the same?';$('hint').classList.add('on')}}
+function win(){fan();$('x').style.display='flex';setTimeout(()=>{$('game').classList.remove('on');$('s9').classList.add('on');
+ for(let i=0;i<40;i++){const c=document.createElement('div');c.className='conf';c.style.left=(Math.random()*1240)+'px';c.style.top='700px';c.style.background=['#ffd23a','#ff8a3d','#2fc4a0','#ff5fa2','#8a5cf0'][i%5];c.style.transition='transform '+(2+Math.random()*2)+'s ease-out,opacity 3s';$('stage').appendChild(c);setTimeout(()=>{c.style.transform='translateY(-'+(500+Math.random()*180)+'px) rotate(300deg)';c.style.opacity='0'},50);setTimeout(()=>c.remove(),4500)}},2200)}
+$('play').onclick=start;$('again').onclick=start;
+window.__dbg={st,start,next,pick,R,get q(){return st.q}};
+</script></body></html>
