@@ -45,6 +45,8 @@ body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(#
 .fb{min-height:1.4em;font-size:clamp(20px,2.8vw,34px);font-weight:bold}
 .fb.ok{color:#357d14}.fb.no{color:#c0392b}
 .full{font-size:clamp(20px,2.8vw,34px);font-weight:bold;color:#6b2fb0;min-height:1.3em}
+.cue{display:inline-block;align-self:center;background:#fff;border:4px solid #ffcf3f;border-radius:18px;padding:3px 18px;font-size:clamp(18px,2.4vw,30px);font-weight:bold;color:#6b2fb0}
+.full.hintsent{background:#fff;border:4px dashed #9b5fd6;border-radius:18px;padding:4px 14px}
 .timer{height:12px;background:#fff;border-radius:7px;border:3px solid #9b5fd6;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:#55b52b}
 .stars{font-size:clamp(30px,5vw,58px)}
 .prompt{font-size:clamp(24px,4vw,46px);font-weight:bold;color:#3a2458;margin:8px 0}
@@ -107,6 +109,8 @@ bt.onclick=()=>{tmrOn=!tmrOn;bt.classList.toggle('off',!tmrOn)};
 bm.onclick=()=>{S.click();menu()};
 function stop(){if(T){clearInterval(T);T=null}}
 function shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
+function cue(a){const t=(a.match(/(in the (?:morning|afternoon|evening)|at night|at \w+ o'clock)/)||[''])[0];
+ const ic=/morning/.test(t)?'🌅':/afternoon/.test(t)?'☀️':/evening|night/.test(t)?'🌙':'🕒';return t?ic+' '+t:''}
 function menu(){stop();st.innerHTML='<div class="menu"><div class="title">🚀 Present Simple Rocket</div><div class="mrow">'+LV.map((l,i)=>'<div class="card lv" data-i="'+i+'"><div class="ic">'+l.ic+'</div><h2>'+l.name+'</h2><div class="hint">'+l.hint+'</div></div>').join('')+'</div><div class="hint" style="color:#ffe27a">Fly to the planet! Every mistake costs one ⛽ fuel.</div></div>';
  st.querySelectorAll('.lv').forEach(e=>e.onclick=()=>{S.click();if(AC&&AC.state==='suspended')AC.resume();start(+e.dataset.i)})}
 function start(li){
@@ -124,7 +128,7 @@ function start(li){
   const q=qs[i];missed=false;tries=0;solved=false;
   let body;
   if(q.say){
-   body='<div class="who">'+q.who+'</div><div class="sent">Look and say!</div><div class="base">Say the sentence!</div><div class="full" id="full"></div><div class="fb" id="fb"></div><div id="bb"><button class="btn n" id="ck">🔍 Check</button></div>';
+   body='<div class="who">'+q.who+'</div><div class="sent">Look and say!</div><div class="cue">'+cue(q.a)+'</div><div class="base">Say the sentence!</div><div class="full hintsent" id="full">'+q.a+'</div><div class="fb" id="fb"></div><div id="bb"><button class="btn g" id="y">✔ Got it</button><button class="btn m" id="n">✘ Not this time</button></div>';
   }else{
    const opts=shuffle(q.opts);
    body='<div class="who">'+q.who+'</div><div class="sent">'+(q.ans?q.pre+'<br><span class="gap" id="gap">&nbsp;…&nbsp;</span>':q.pre+'<span class="gap" id="gap">&nbsp;?&nbsp;</span> '+q.post)+'</div><div class="base">'+(q.ans?'Choose the answer!':'Choose. Then say the sentence!')+'</div><div class="opts" id="op">'+opts.map(o=>'<button class="opt">'+o+'</button>').join('')+'</div><div class="fb" id="fb"></div><div class="full" id="full"></div><div id="bb"></div>';
@@ -136,10 +140,9 @@ function start(li){
     if(left<=0){stop();if(!solved&&!missed){missed=true;loseFuel();S.bad();const fb=document.getElementById('fb');if(fb&&!fb.textContent){fb.innerHTML='⏰ Time! ⛽ −1';fb.className='fb no'}
      if(fuel<=0){solved=true;st.querySelectorAll('.opt').forEach(x=>x.onclick=null);const g=document.getElementById('gap');if(g)g.innerHTML=q.opts[0];const fu=document.getElementById('full');if(fu)fu.textContent=q.say?q.a:(q.ans?(q.full||('Answer: '+q.ans)):q.who+' '+q.opts[0]+' '+q.post);document.getElementById('bb').innerHTML='<button class="btn m" id="nx">See result ➡</button>';document.getElementById('nx').onclick=()=>over(false);}}}},100)}
   if(q.say){
-   document.getElementById('ck').onclick=()=>{stop();S.click();solved=true;document.getElementById('full').textContent=q.a;
-    document.getElementById('bb').innerHTML='<button class="btn g" id="y">✔ Got it</button><button class="btn m" id="n">✘ Not this time</button>';
-    document.getElementById('y').onclick=()=>{S.ok();if(!missed)good++;i++;draw()};
-    document.getElementById('n').onclick=()=>{S.bad();loseFuel();i++;draw()}};
+   solved=true;
+   document.getElementById('y').onclick=()=>{S.ok();if(!missed)good++;i++;draw()};
+    document.getElementById('n').onclick=()=>{S.bad();loseFuel();i++;draw()};
   }else{
    const corr=q.opts[0];
    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
