@@ -33,12 +33,12 @@ html,body{margin:0;height:100%;background:#120a35;overflow:hidden;font-family:'F
 .dot.done{background:#ffd23f;box-shadow:0 0 14px #ffd23f}
 #hud{position:absolute;left:30px;top:20px;font-size:34px;color:#ffe27a;font-weight:700}
 #fb{position:absolute;left:400px;top:600px;width:560px;text-align:center;font-size:40px;font-weight:700;height:60px;color:#fff}
-.conf{position:absolute;width:16px;height:24px;z-index:9;pointer-events:none}
+#ml{position:absolute;left:14px;bottom:8px;font-size:18px;color:rgba(255,255,255,.45);z-index:6}#snd{position:absolute;right:14px;bottom:10px;z-index:8;font-size:30px;background:rgba(255,255,255,.18);border:0;border-radius:50%;width:56px;height:56px;cursor:pointer}#menu{position:absolute;left:14px;bottom:50px;z-index:8;font-size:22px;padding:6px 18px;display:none}.conf{position:absolute;width:16px;height:24px;z-index:9;pointer-events:none}
 </style></head><body>
 <div id="stage">
 <div id="sky"></div>
-<div id="s0" class="scr on"><div id="title">Moon Rocket!</div><div id="sub">Help Stitch fly to the Moon! 🚀<br>Pick the right word: <b style="color:#ffe27a">Do · Does · Am · Is · Are</b></div><button class="btn green" id="go">Let's go!</button></div>
-<div id="game">
+<div id="s0" class="scr on"><div id="title">Moon Rocket!</div><div id="sub">Help Stitch fly to the Moon! 🚀<br>Pick the right word: <b style="color:#ffe27a">Do · Does · Am · Is · Are</b></div><div style="display:flex;gap:20px"><button class="btn green go" data-m="mix">Mix 🚀</button><button class="btn pink go" data-m="act">Do / Does</button><button class="btn teal go" data-m="be">Am / Is / Are</button></div></div>
+<div id="ml">MovaLand</div><button id="snd" title="sound">🔊</button><button class="btn purple" id="menu">☰ Menu</button><div id="game">
  <div id="hud"></div>
  <img id="char" alt="">
  <div id="bub"></div>
@@ -78,7 +78,7 @@ const $=id=>document.getElementById(id);
 function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform='translate(-50%,-50%) scale('+s+')'}
 addEventListener('resize',fit);fit();
 for(let i=0;i<70;i++){const d=document.createElement('div');d.className='star';const z=2+Math.random()*4;d.style.cssText='left:'+Math.random()*1280+'px;top:'+Math.random()*720+'px;width:'+z+'px;height:'+z+'px;animation-delay:'+Math.random()*2+'s';$('sky').appendChild(d)}
-let ac;function beep(f,d,t){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'triangle';o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+let mute=false;let ac;function beep(f,d,t){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'triangle';o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
 function good(){beep(660,.15);setTimeout(()=>beep(880,.2),110)}function bad(){beep(180,.3,'sawtooth')}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // track
@@ -97,8 +97,9 @@ function pick(w,b){if(st.lock)return;const q=st.q[st.i%st.q.length];
  if(w.toLowerCase()===q[4]){st.lock=true;st.lev++;st.streak++;good();const g=$('gap');g.textContent=w;g.classList.add('ok');$('fb').textContent=['Great!','Super!','Yes! 🎉','Awesome!'][st.lev%4];rocketTo(st.lev);confetti(24);st.i++;
   if(st.lev>=GOAL){setTimeout(win,900)}else setTimeout(show,950)}
  else{bad();st.streak=0;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');if(st.lev>0){st.lev--;rocketTo(st.lev)}$('fb').textContent='Oops! Look at the key word 🔍';$('hud').textContent='⭐ '+st.lev+' / '+GOAL;st.q.push(q)}}
-function win(){$('game').classList.remove('on');$('s9').classList.add('on');confetti(120);beep(523,.2);setTimeout(()=>beep(659,.2),180);setTimeout(()=>beep(784,.4),360)}
-function start(){st={q:shuffle(Q),i:0,lev:0,lock:false,streak:0};$('s0').classList.remove('on');$('s9').classList.remove('on');$('game').classList.add('on');rocketTo(0);show()}
-$('go').onclick=start;$('again').onclick=start;
+function win(){$('menu').style.display='none';$('game').classList.remove('on');$('s9').classList.add('on');confetti(120);beep(523,.2);setTimeout(()=>beep(659,.2),180);setTimeout(()=>beep(784,.4),360)}
+let mode='mix';function start(){const pool=Q.filter(q=>mode==='mix'||(mode==='act'?['do','does'].includes(q[4]):['am','is','are'].includes(q[4])));st={q:shuffle(pool),i:0,lev:0,lock:false,streak:0};$('s0').classList.remove('on');$('s9').classList.remove('on');$('game').classList.add('on');$('menu').style.display='block';rocketTo(0);show()}
+$('menu').onclick=()=>{$('game').classList.remove('on');$('s9').classList.remove('on');$('s0').classList.add('on');$('menu').style.display='none'};
+document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{mode=b.dataset.m;start()});$('again').onclick=start;$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'🔇':'🔊'};
 __dbg={get st(){return st},start,pick:(w)=>pick(w,document.querySelector('.opt[data-w="'+w+'"]')),cur:()=>st.q[st.i%st.q.length]};
 </script></body></html>
