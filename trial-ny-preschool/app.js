@@ -72,30 +72,39 @@ var sn=document.getElementById("snow"),sc=sn.getContext("2d");sn.width=1280;sn.h
 var BUD=[{id:"peppa",n:"Peppa"},{id:"chase",n:"Chase"},{id:"mickey",n:"Mickey"},{id:"bluey",n:"Bluey"}];
 BUD.forEach(function(b){IMG["c_"+b.id]=IMG["b_"+b.id];});
 var S={b:null,words:false,score:{}};
+/* soft magical sounds (no bangs) */
+SFX.bells=function(){[1568,1760,2093,1760,2349].forEach(function(f,i){tone(f,i*0.06,0.5,"triangle",0.05);tone(f*2,i*0.06,0.25,"sine",0.02);});};
+SFX.twinkle=function(){for(var i=0;i<5;i++){var f=1800+Math.random()*1600;tone(f,i*0.07,0.35,"sine",0.035);}};
+SFX.pop=function(){tone(660,0,0.18,"sine",0.12,990);tone(1320,0.05,0.2,"sine",0.04);};
+SFX.tick=function(){tone(2400+Math.random()*600,0,0.08,"sine",0.025);};
+SFX.whoosh=function(){noise(0,0.6,0.06,1200,0.5,"lowpass");tone(1046,0.35,0.6,"sine",0.08);tone(1568,0.42,0.6,"sine",0.05);};
+SFX.unwrap=function(){SFX.bells();setTimeout(function(){SFX.chime(1);},180);};
+SFX.fw=function(){SFX.twinkle();};
+SFX.boing=function(){tone(392,0,0.3,"sine",0.12,262);};
 SFX.knock=function(){tone(170,0,.09,"square",.28,90);noise(0,.06,.3,600,1);tone(170,.2,.09,"square",.28,90);noise(.2,.06,.3,600,1);};
 var MODS=[
- {id:"gifts",t:"Magical Gifts",ic:"🎁",g:"Початок",bg:"bg_village",dim:.55,tip:"Дитина називає предмет англійською → клік по подарунку, він відкривається. 🔊 — послухати слово (саме не звучить). «Ці слова схожі на українські — ти вже знаєш англійську!»"},
- {id:"buddy",t:"Choose Your Buddy",ic:"✨",g:"Початок",bg:"bg_village",dim:.25,tip:"Дитина обирає друга. Ялинка поки темна — разом з другом запалимо її наприкінці уроку. Друг іде з дитиною весь урок."},
- {id:"branch",t:"Numbers or Story?",ic:"🔀",g:"Початок",bg:"bg_village",dim:.45,tip:"Дитина з повного нуля → Numbers (цифри 1–5). Дитина щось знає → Story (рахуємо, тварини, їжа, іграшки). 🔊 Hello — привітатися з другом."},
- {id:"count5",t:"Count 1 – 5",ic:"🔢",g:"Numbers · з нуля",bg:"bg_village",dim:.55,pv:"branch",tip:"Клік по кульці-цифрі → з'являються предмети, рахуємо разом, торкаючись кожного (клік по предмету — звучить число)."},
- {id:"feed",t:"Give me cookies!",ic:"🍪",g:"Numbers · з нуля",bg:"bg_room",dim:.4,tip:"Оберіть число (1–5 або 🎲). 🔊 — друг просить «Give me 3 cookies, please!». Дитина перетягує печиво на тарілку і рахує вголос."},
- {id:"findnum",t:"Pop the Baubles",ic:"🎈",g:"Numbers · з нуля",bg:"bg_village",dim:.5,tip:"🔊 Listen — звучить число. Дитина знаходить кульку з цим числом (крапки — підказка) і лопає її."},
- {id:"move",t:"Let's Move!",ic:"🕺",g:"Numbers · з нуля",bg:"bg_meadow",dim:.35,tip:"Stand up / Sit down / Clap / Jump… Клік по картці — команда звучить, друг рухається, дитина виконує. 🎲 — випадкова команда."},
- {id:"song1",t:"Song: How Many Fingers?",ic:"🎵",g:"Numbers · з нуля",bg:"bg_village",dim:.6,nx:"thanks",tip:"Пісенька з уроку (Super Simple Songs). Далі — Thank you, або тварини, якщо є час."},
- {id:"count10",t:"Count to 10",ic:"⭐",g:"Story",bg:"bg_village",dim:.55,pv:"branch",tip:"Дитина рахує 1–10 і запалює кульки на гірлянді. Клік — звучить число."},
- {id:"house",t:"Who lives in the house?",ic:"🏠",g:"Story",bg:"bg_cottage",dim:.1,tip:"«Who lives in the house?» Клік по дверях — тук-тук, з'являється тінь тварини. Дитина вгадує → клік по тіні, тварина виходить. 🔊 — слово. Знає тварин → одразу до їжі."},
- {id:"acards",t:"Animals",ic:"🐾",g:"Animals · якщо не знає",bg:"bg_meadow",dim:.15,tip:"Клік по тварині — звучить слово, дитина повторює. 😍 / 😠 — дитина каже «I like dogs!» / «I don't like…»."},
- {id:"dobble",t:"Animal Dobble",ic:"🃏",g:"Animals · якщо не знає",bg:"bg_meadow",dim:.45,tip:"Знайди однакову тварину в двох сніжних кулях і назви її. 8 раундів."},
- {id:"amiss",t:"What's missing? Animals",ic:"❄️",g:"Animals · якщо не знає",bg:"bg_meadow",dim:.3,tip:"Запам'ятай тварин → «Close your eyes!» → одна зникає. Хто зник? 💡 — тінь-підказка, 👀 — показати."},
- {id:"fridge",t:"Magic Fridge",ic:"🧊",g:"Food",bg:"bg_room",dim:.3,tip:"Відкрийте холодильник. Дитина називає їжу (клік — 🔊) і годує друга: перетягує на тарілку, каже «I like pizza!». Знає їжу → одразу до іграшок."},
- {id:"feedme",t:"I'm hungry!",ic:"😋",g:"Food",bg:"bg_room",dim:.35,tip:"🔊 — друг просить «A banana, please!» (тінь у хмаринці — підказка). Дитина дає правильну їжу."},
- {id:"scratch",t:"Snowy Surprise",ic:"🍕",g:"Food",bg:"bg_room",dim:.45,tip:"Дитина стирає сніг мишкою і вгадує, що там. 👀 — показати, 🔊 — слово."},
- {id:"sack",t:"Santa's Toy Sack",ic:"🎅",g:"Toys",bg:"bg_room",dim:.35,tip:"Клік по мішку — визирає тінь іграшки, дитина вгадує. Ще клік — іграшка вистрибує. 🔊 — слово. Знає іграшки → одразу Thank you."},
- {id:"tmem",t:"Toy Pairs",ic:"🎴",g:"Toys",bg:"bg_room",dim:.5,tip:"Гра «знайди пару»: відкрий 2 подарунки. Пара — дитина називає іграшку."},
- {id:"tmiss",t:"What's missing? Toys",ic:"🎄",g:"Toys",bg:"bg_tree",dim:.35,tip:"Іграшки під ялинкою. «Close your eyes!» → одна зникає. Що зникло? 💡 — тінь-підказка."},
- {id:"thanks",t:"Thank you! Light the Tree",ic:"🎆",g:"Фінал",bg:"bg_tree",dim:0,tip:"«Thank you!» Разом рахуємо 5→1 — ялинка спалахує. Сертифікат: впишіть ім'я, оберіть дату, завантажте PNG."},
- {id:"bye",t:"Goodbye Song",ic:"👋",g:"Фінал",bg:"bg_village",dim:.55,tip:"Пісенька See You Later, Alligator. Потім — програма для батьків."},
- {id:"programs",t:"Програма навчання",ic:"📚",g:"Для батьків",bg:"bg_tree",dim:.7,tip:"Оберіть курс, що підходить дитині (+ Reading за бажанням), покажіть батькам теми, граматику і «Що отримує учень». «Сформувати програму» — PDF / PNG."}
+ {id:"gifts",t:"Magical Gifts",ic:"🎁",g:"Start",bg:"bg_village",dim:.55,tip:"Child names the item in English → click the gift to open it. These words sound like Ukrainian — the child already knows English!"},
+ {id:"buddy",t:"Choose Your Buddy",ic:"✨",g:"Start",bg:"bg_village",dim:.25,tip:"Child picks a buddy. The tree is still dark — together you will light it at the end. The buddy stays for the whole lesson."},
+ {id:"branch",t:"Numbers or Story?",ic:"🔀",g:"Start",bg:"bg_village",dim:.45,tip:"Zero level → Numbers (1–5). Knows some English → Story (counting, animals, food, toys)."},
+ {id:"count5",t:"Count 1 – 5",ic:"🔢",g:"Numbers · beginners",bg:"bg_village",dim:.55,pv:"branch",tip:"Click a number bauble → objects appear. Count together, touching each one (a number badge appears)."},
+ {id:"song1",t:"Song: How Many Fingers?",ic:"🎵",g:"Numbers · beginners",bg:"bg_village",dim:.6,tip:"Song from the lesson (Super Simple Songs). Then the games."},
+ {id:"cube",t:"Magic Cube",ic:"🎲",g:"Numbers · beginners",bg:"bg_village",dim:.55,tip:"Click the cube — it spins and lands on 1–5 New Year things. The child counts aloud and says the number. Show answer — the big number appears."},
+ {id:"feed",t:"Give me cookies!",ic:"🍪",g:"Numbers · beginners",bg:"bg_room",dim:.4,tip:"Choose a number (1–5 or 🎲). Say \"Give me 3 cookies, please!\" The child drags cookies to the plate and counts aloud."},
+ {id:"move",t:"Let's Move!",ic:"🕺",g:"Numbers · beginners",nx:"thanks",bg:"bg_meadow",dim:.35,tip:"Stand up / Sit down / Clap / Jump… Click a card — the buddy moves, you say the command, the child does it. 🎲 — random command."},
+ {id:"count10",t:"Count to 10",ic:"⭐",g:"Story",bg:"bg_village",dim:.55,pv:"branch",tip:"The child counts 1–10 and lights the baubles on the garland."},
+ {id:"house",t:"Who lives in the house?",ic:"🏠",g:"Story",bg:"bg_cottage",dim:.1,tip:"\"Who lives in the house?\" Click the door — knock knock, an animal's shadow appears. Child guesses → click the shadow, the animal comes out. Knows animals → go to food."},
+ {id:"acards",t:"Animals",ic:"🐾",g:"Animals · extra games",bg:"bg_meadow",dim:.15,tip:"Click an animal, say the word, the child repeats. 😍 / 😠 — the child says \"I like dogs!\" / \"I don't like…\"."},
+ {id:"dobble",t:"Animal Dobble",ic:"🃏",g:"Animals · extra games",bg:"bg_meadow",dim:.45,tip:"Find the same animal in both snow globes and name it. 8 rounds."},
+ {id:"amiss",t:"What's missing? Animals",ic:"❄️",g:"Animals · extra games",bg:"bg_meadow",dim:.3,tip:"Remember the animals → \"Close your eyes!\" → one disappears. Who is missing? 💡 — shadow hint, 👀 — show."},
+ {id:"fridge",t:"Magic Fridge",ic:"🧊",g:"Food",bg:"bg_room",dim:.3,tip:"Open the fridge. The child names the food and feeds the buddy: drag to the plate, say \"I like pizza!\". Knows food → go to toys."},
+ {id:"feedme",t:"I'm hungry!",ic:"😋",g:"Food",bg:"bg_room",dim:.35,tip:"Say \"A banana, please!\" (blurred picture in the bubble is the clue). The child gives the right food."},
+ {id:"scratch",t:"Snowy Surprise",ic:"🍕",g:"Food",bg:"bg_room",dim:.45,tip:"The child rubs off the snow and guesses what it is. 👀 — show."},
+ {id:"sack",t:"Santa's Toy Sack",ic:"🎅",g:"Toys",bg:"bg_room",dim:.35,tip:"Click the sack — a toy's shadow peeks out, the child guesses. Click again — the toy jumps out. Knows toys → go to Thank you."},
+ {id:"tmem",t:"Toy Pairs",ic:"🎴",g:"Toys",bg:"bg_room",dim:.5,tip:"Memory game: open 2 gifts. A pair — the child names the toy."},
+ {id:"tmiss",t:"What's missing? Toys",ic:"🎄",g:"Toys",bg:"bg_tree",dim:.35,tip:"Toys under the tree. \"Close your eyes!\" → one disappears. What's missing? 💡 — shadow hint."},
+ {id:"thanks",t:"Thank you! Light the Tree",ic:"🎆",g:"Finale",bg:"bg_tree",dim:0,tip:"\"Thank you!\" Count 5→1 together — the tree lights up. Certificate: type the name, choose the date, download PNG."},
+ {id:"bye",t:"Goodbye Song",ic:"👋",g:"Finale",bg:"bg_village",dim:.55,tip:"Song: See You Later, Alligator. Then the programme for parents."},
+ {id:"programs",t:"Programme",ic:"📚",g:"For parents",bg:"bg_tree",dim:.7,tip:"Choose the course for the child (+ Reading if wanted) and show parents the topics, grammar and what the student gets. The green button at the bottom makes a PDF / PNG."}
 ];
 var cur=null,bgA=document.getElementById("bgA"),bgB=document.getElementById("bgB"),bgFront=bgA,dim=document.getElementById("dim");
 var SCR={},ENTER={};
@@ -111,9 +120,9 @@ function prev(){var m=curM();if(m&&m.pv){go(m.pv);return;}go(MODS[Math.max(0,idx
 function cheer(){var a=document.querySelector("#comp .av");if(!S.b)return;retrig(a,"cheer");var c=center(a);sparkle(c.x,c.y,14);}
 function title(sc,t,s){el("div","title",t,sc);if(s)el("div","sub",s,sc);}
 function banner(sc,txt,ms){var b=el("div","banner glass",txt,sc);setTimeout(function(){b.classList.add("show");},20);setTimeout(function(){b.classList.remove("show");setTimeout(function(){b.remove();},600);},ms||2400);}
-function resetBtn(sc,fn){var r=el("button","tb reset","↺",sc);r.title="Почати знову";r.onclick=function(){SFX.pop();fn();};}
-function playWord(w){if(muted)return;var src=(window.AUD||{})[w];if(!src){speak(w);return;}try{var a=new Audio(src);a.volume=1;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){speak(w);});}catch(e){speak(w);}}
-function sndBtn(parent,key,cls){var b=el("button","mini "+(cls||""),"🔊",parent);b.title="Послухати";b.onclick=function(e){e.stopPropagation();ac();playWord(key);};return b;}
+function resetBtn(sc,fn){var r=el("button","tb reset","↺",sc);r.title="Reset";r.onclick=function(){SFX.pop();fn();};}
+function playWord(w){}
+function sndBtn(parent,key,cls){return document.createElement("span");}
 function wl(parent,txt){return el("div","wl",txt,parent);}
 function skipBar(sc,items){var b=el("div","skipbar",null,sc);items.forEach(function(it){var x=el("button","btn sm "+(it[2]||"pl"),it[0],b);x.onclick=function(){ac();SFX.chime(1.1);go(it[1]);};});return b;}
 function budImg(sc,css){var b=el("img","budcut",null,sc);b.src=I("c_peppa");b.style.cssText="position:absolute;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));"+css;return b;}
@@ -122,16 +131,16 @@ function picEl(parent,key,cls){var d=el("div",cls||"pic2",null,parent);var im=el
 /* ---------- TOP BAR / DOCK ---------- */
 var tb=document.getElementById("topbar");
 function tbtn(h,t,fn,cls){var b=el("button","tb "+(cls||""),h,tb);b.title=t;b.onclick=function(e){ac();fn(e);};return b;}
-tbtn("◀","Назад",prev);tbtn("▶","Далі",next);
-var mb=tbtn("🔊","Звук увімк/вимк",function(){muted=!muted;mb.innerHTML=muted?"🔇":"🔊";});
-tbtn("🔀","Вибір гілки: Numbers / Story",function(){go("branch");});
-var fb=tbtn("🎄","Фінал: Thank you / ялинка",function(){go("thanks");});fb.id="finBtn";
-tbtn("☰","Меню вчителя",function(){dock.classList.toggle("open");});
+tbtn("◀","Back",prev);tbtn("▶","Next",next);
+var mb=tbtn("🔊","Sound on/off",function(){muted=!muted;mb.innerHTML=muted?"🔇":"🔊";});
+tbtn("🔀","Numbers / Story",function(){go("branch");});
+var fb=tbtn("🎄","Finale",function(){go("thanks");});fb.id="finBtn";
+tbtn("☰","Teacher menu",function(){dock.classList.toggle("open");});
 var dock=document.getElementById("dock");
 function closeDock(){dock.classList.remove("open");}
-function renderDock(){var h='<div class="head"><span>🎓 Меню вчителя</span><button class="tb" id="dclose">✕</button></div>';var g="";
+function renderDock(){var h='<div class="head"><span>🎓 Teacher menu</span><button class="tb" id="dclose">✕</button></div>';var g="";
  MODS.forEach(function(m){if(m.g!==g){g=m.g;h+="<h3>"+g+"</h3>";}h+='<button class="di'+(m.id===cur?" cur":"")+'" data-go="'+m.id+'"><span>'+m.ic+"</span>"+m.t+"</button>"+'<div class="tip">'+m.tip+"</div>";});
- h+='<h3>Опції</h3><button class="di" id="dwords">👁 Слова під картинками: '+(S.words?"УВІМК":"ВИМК")+'</button><div class="tip">Урок без читання: слова сховані. Увімкніть лише для себе, якщо треба.</div>';
+ h+='<h3>Options</h3><button class="di" id="dwords">👁 Words under pictures: '+(S.words?"ON":"OFF")+'</button><div class="tip">No-reading lesson: words are hidden. Turn on only if needed.</div>';
  dock.innerHTML=h;
  dock.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){ac();go(b.dataset.go);};});
  document.getElementById("dclose").onclick=closeDock;
@@ -189,7 +198,7 @@ function bname(){return S.b?S.b.n:"Peppa";}
 (function(){var s=SCR.branch;title(s,"Hello! Let's play! ✨");
  var bd=budImg(s,"left:520px;top:230px;height:330px;z-index:5");bd.classList.add("float");
  var bub=el("div","bubble show",'Hello! 👋 ',s);pos(bub,535,140);bub.style.width="210px";sndBtn(bub,"hello");
- [["count5","🔢","Numbers","1 · 2 · 3 · 4 · 5","дитина з нуля",80],["count10","📖","Story","🏠 🐾 🍕 🧸","дитина вже щось знає",860]].forEach(function(c){var b=el("div","brcard glass",'<div class="e">'+c[1]+'</div><div class="t">'+c[2]+'</div><div class="d">'+c[3]+'</div><div class="u">'+c[4]+'</div>',s);pos(b,c[5],190);
+ [["count5","🔢","Numbers","1 · 2 · 3 · 4 · 5","zero level",80],["count10","📖","Story","🏠 🐾 🍕 🧸","knows some English",860]].forEach(function(c){var b=el("div","brcard glass",'<div class="e">'+c[1]+'</div><div class="t">'+c[2]+'</div><div class="d">'+c[3]+'</div><div class="u">'+c[4]+'</div>',s);pos(b,c[5],190);
   b.onclick=function(){ac();SFX.chime(1.1);var q=center(b);confetti(q.x,q.y,60);setTimeout(function(){go(c[0]);},350);};});
 })();
 
@@ -228,16 +237,28 @@ function orn(parent,txt,x,y,i){var o=pos(el("div","orn",txt,parent),x,y);o.style
  resetBtn(s,function(){build();});
 })();
 
-/* ========== 6. FIND NUMBER ========== */
-(function(){var s=SCR.findnum;title(s,"Pop the baubles! 🎈");
- var lb=el("button","btn or lbtn","🔊 Listen!",s);pos(lb,520,92);
- var bd=budImg(s,"left:40px;top:420px;height:250px;z-index:5");
- var B=[],T=null,P=[[260,260],[430,330],[600,250],[770,330],[940,260],[1110,330],[340,470],[520,540],[700,470],[880,540],[1060,480]];
- function build(){B.forEach(function(b){b.remove();});B=[];T=null;lb.innerHTML="🔊 Listen!";var nums=shuffle([1,2,3,4,5,1,2,3,4,5]);nums.forEach(function(n,i){var p=P[i];var o=orn(s,'<span class="nn">'+n+'</span><span class="dt">'+"●".repeat(n)+"</span>",p[0],p[1],n+1);o.classList.add("big");o.dataset.n=n;
-   o.onclick=function(){ac();if(o.classList.contains("popped"))return;if(T===null){retrig(o,"shake");return;}if(+o.dataset.n===T){o.classList.add("popped");SFX.chime(1+n*.05);var q=center(o);confetti(q.x,q.y,50);sparkle(q.x,q.y,16);T=null;lb.innerHTML="🔊 Next number";retrig(bd,"cheer");
-    if(B.every(function(b){return b.classList.contains("popped");})){SFX.hooray();for(var r=0;r<5;r++)setTimeout(rocket,r*250);banner(s,"Super! 🎉",2200);}}else{SFX.boing();retrig(o,"shake");}};B.push(o);});}
- lb.onclick=function(){ac();if(T===null){var left=B.filter(function(b){return !b.classList.contains("popped");});if(!left.length){build();return;}T=+left[Math.floor(Math.random()*left.length)].dataset.n;lb.innerHTML="🔊 Again";}playWord("n"+T);};
- build();resetBtn(s,build);
+/* ========== 6. MAGIC CUBE ========== */
+(function(){var s=SCR.cube;title(s,"Magic Cube 🎲","Spin, count and say the number!");
+ var sc=el("div","cscene",null,s);pos(sc,450,190);var cube=el("div","cube",null,sc);
+ var FN=["front","back","right","left","top","bottom"],ROT=[[0,0],[0,180],[0,-90],[0,90],[-90,0],[90,0]];
+ var F=FN.map(function(n){return el("div","cface "+n,null,cube);});
+ var ITEMS=["bauble","gift","star","tree","snowman","cookie"];
+ var PIP={1:[[50,50]],2:[[27,27],[73,73]],3:[[25,25],[50,50],[75,75]],4:[[27,27],[73,27],[27,73],[73,73]],5:[[25,25],[75,25],[50,50],[25,75],[75,75]]};
+ function fill(f,n){f.innerHTML="";var it=ITEMS[Math.floor(Math.random()*ITEMS.length)];var mix=Math.random()<.3;PIP[n].forEach(function(q,k){var im=el("img",null,null,f);im.src=I(mix?ITEMS[(k+Math.floor(Math.random()*6))%6]:it);im.draggable=false;im.style.left=q[0]+"%";im.style.top=q[1]+"%";if(n===1){im.style.width=im.style.height="150px";}});}
+ F.forEach(function(f){fill(f,1+Math.floor(Math.random()*5));});
+ var bd=budImg(s,"left:860px;top:300px;height:300px;z-index:5");
+ var big=el("div","cbig",null,s);pos(big,190,250);
+ var bar=el("div","ctrlbar",null,s);var b1=el("button","btn","🎲 Spin!",bar);var b2=el("button","btn sm em","👀 Show answer",bar);
+ var bag=[],last=0,cur=0,fi=0,rx=0,ry=0,busy=false;
+ function nextN(){if(!bag.length){bag=shuffle([1,2,3,4,5]);if(bag[0]===last)bag.push(bag.shift());}return bag.shift();}
+ function spin(){if(busy)return;busy=true;big.classList.remove("show");var n=nextN();last=n;cur=n;var nf;do{nf=Math.floor(Math.random()*6);}while(nf===fi);fi=nf;
+  F.forEach(function(f,k){if(k!==nf)fill(f,1+Math.floor(Math.random()*5));});fill(F[nf],n);
+  var t=ROT[nf];rx=(Math.floor(rx/360)+2)*360+t[0];ry=(Math.floor(ry/360)+3)*360+t[1];cube.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";
+  SFX.whoosh();var tw=setInterval(function(){SFX.tick();},160);
+  setTimeout(function(){clearInterval(tw);SFX.chime(1);var q=center(sc);sparkle(q.x,q.y,24);retrig(bd,"cheer");busy=false;},1900);}
+ cube.onclick=b1.onclick=function(){ac();spin();};
+ b2.onclick=function(){ac();if(!cur||busy)return;big.innerHTML=String(cur);big.classList.remove("show");void big.offsetWidth;big.classList.add("show");SFX.twinkle();var q=center(big);sparkle(q.x,q.y,20);cheer();};
+ resetBtn(s,function(){bag=[];last=0;cur=0;big.classList.remove("show");});
 })();
 
 /* ========== 7. MOVE ========== */
@@ -247,6 +268,7 @@ function orn(parent,txt,x,y,i){var o=pos(el("div","orn",txt,parent),x,y);o.style
  function act(i){var a=A[i];K.forEach(function(k){k.classList.remove("hl");});K[i].classList.add("hl");playWord(a[0]);bd.classList.remove("jumpa","spina","squat");void bd.offsetWidth;bd.classList.add(i===3||i===0?"jumpa":i===4?"spina":i===1?"squat":"jumpa");var q=center(K[i]);sparkle(q.x,q.y,14);}
  A.forEach(function(a,i){var c=pos(el("div","acard glass",'<div class="em">'+a[1]+"</div>",s),170+(i%3)*270,150+Math.floor(i/3)*250);wl(c,{standup:"Stand up!",sitdown:"Sit down!",clap:"Clap your hands!",jump:"Jump!",turn:"Turn around!",touch:"Touch your nose!"}[a[0]]);c.onclick=function(){ac();act(i);};K.push(c);});
  var rb=el("button","btn em","🎲 Simon says…",s);pos(rb,420,660);rb.style.position="absolute";rb.onclick=function(){ac();act(Math.floor(Math.random()*A.length));};
+ skipBar(s,[["🐾 Animals","acards","pl sm2"],["Thank you 🎄 ➜","thanks","em"]]);
 })();
 
 /* ========== YouTube helper ========== */
@@ -254,7 +276,7 @@ function ytScreen(s,id,label,top){var fr=el("iframe","yt",null,s);fr.setAttribut
  var a=el("a","btn sm pl ytl","▶ "+label+" — YouTube",s);a.href="https://www.youtube.com/watch?v="+id;a.target="_blank";a.rel="noopener";
  return function(){fr.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&modestbranding=1";};}
 (function(){var s=SCR.song1;title(s,"Song: How Many Fingers? 🎵");ENTER.song1=ytScreen(s,"xNw1SSz18Gg","How Many Fingers?");
- skipBar(s,[["🐾 Тварини (є час)","acards","or"],["Thank you 🎄 ➜","thanks","em"]]);})();
+ skipBar(s,[["Let's play ➜","cube","em"]]);})();
 
 /* ========== 8. COUNT 10 ========== */
 (function(){var s=SCR.count10;title(s,"Count to 10 with me! ⭐");
@@ -288,7 +310,7 @@ function ytScreen(s,id,label,top){var fr=el("iframe","yt",null,s);fr.setAttribut
   if(ctl)ctl.remove();k++;stateA=0;nb.style.display="none";upd();SFX.pop();
   if(k>=ord.length){SFX.hooray();banner(s,"Well done! 🎉",2000);for(var r=0;r<4;r++)setTimeout(rocket,r*250);}};
  door.onclick=function(){ac();knock();};
- skipBar(s,[["✔ Знає тварин → Їжа","fridge","em"],["Вчимо тварин ➜","acards","or"]]);
+ skipBar(s,[["✔ Knows animals → Food","fridge","em"],["Learn animals ➜","acards","or"]]);
  resetBtn(s,function(){s.querySelectorAll(".hani,.hctl").forEach(function(e){e.remove();});k=0;stateA=0;nb.style.display="none";upd();});
  upd();
 })();
@@ -322,7 +344,7 @@ function missing(s,items,P,h){var E=[],gone=-1,busy=false;
  var fl=el("div","flurry",'<span>❄️</span><span>❄️</span><span>❄️</span>',s);
  items.forEach(function(a,i){var e=pos(el("div","ani mi",null,s),P[i][0],P[i][1]);e.style.height=h+"px";var im=el("img",null,null,e);im.src=I(a);im.draggable=false;el("div","word",wd(a),e);
   e.onclick=function(){ac();if(e.classList.contains("gone"))return;playWord(a);retrig(e,"cheer");};E.push(e);});
- var bar=el("div","ctrlbar",null,s);var b1=el("button","btn","🙈 Close your eyes!",bar);var b2=el("button","btn sm pl","💡 Підказка",bar);var b3=el("button","btn sm em","👀 Show",bar);
+ var bar=el("div","ctrlbar",null,s);var b1=el("button","btn","🙈 Close your eyes!",bar);var b2=el("button","btn sm pl","💡 Hint",bar);var b3=el("button","btn sm em","👀 Show",bar);
  function restore(){if(gone<0)return;var e=E[gone];e.classList.remove("gone","hint");var q=center(e);sparkle(q.x,q.y,22);SFX.chime(1.1);cheer();gone=-1;}
  b1.onclick=function(){ac();if(busy)return;busy=true;if(gone>=0){E[gone].classList.remove("gone","hint");}fl.classList.add("on");SFX.whoosh();setTimeout(function(){gone=Math.floor(Math.random()*E.length);E[gone].classList.add("gone");},700);setTimeout(function(){fl.classList.remove("on");busy=false;},1700);};
  b2.onclick=function(){ac();if(gone<0)return;E[gone].classList.toggle("hint");SFX.pop();};
@@ -346,7 +368,7 @@ function missing(s,items,P,h){var E=[],gone=-1,busy=false;
  function toggle(){open=!open;fz.classList.toggle("open",open);fd.classList.toggle("open",open);SFX.whoosh();if(open){sparkle(310,400,30);setTimeout(function(){SFX.chime(1);},300);}}
  fz.onclick=fd.onclick=function(){ac();toggle();};
  build();
- skipBar(s,[["✔ Знає їжу → Іграшки","sack","em"],["Ігри з їжею ➜","feedme","or"]]);
+ skipBar(s,[["✔ Knows food → Toys","sack","em"],["Food games ➜","feedme","or"]]);
  resetBtn(s,function(){build();if(open)toggle();});
 })();
 
@@ -400,7 +422,7 @@ function missing(s,items,P,h){var E=[],gone=-1,busy=false;
    var sb=el("div","tsb",null,e);sndBtn(sb,t);wl(sb,wd(t));e.onclick=function(){ac();retrig(e,"cheer");};k++;st=0;cheer();
    if(k>=ord.length)setTimeout(function(){SFX.hooray();banner(s,"Wow! 6 toys! 🎉",2000);},700);}}
  sk.onclick=function(){ac();step();};
- skipBar(s,[["✔ Знає іграшки → Thank you","thanks","em"],["Ігри з іграшками ➜","tmem","or"]]);
+ skipBar(s,[["✔ Knows toys → Thank you","thanks","em"],["Toy games ➜","tmem","or"]]);
  resetBtn(s,function(){s.querySelectorAll(".toy,.peek").forEach(function(e){e.remove();});k=0;st=0;});
 })();
 
@@ -465,7 +487,7 @@ function missing(s,items,P,h){var E=[],gone=-1,busy=false;
 (function(){var s=SCR.bye;title(s,"Goodbye! See you soon! 👋");var tsb=el("div","tsbx",null,s);tsb.style.left="1010px";sndBtn(tsb,"goodbye");
  var bd=budImg(s,"left:40px;top:300px;height:320px;z-index:5");bd.classList.add("wave");
  ENTER.bye=ytScreen(s,"UQfvAlmr5g0","See You Later, Alligator");
- skipBar(s,[["📚 Програма для батьків ➜","programs","em"]]);
+ skipBar(s,[["📚 Programme for parents ➜","programs","em"]]);
 })();
 window.__app={go:go,pick:pick,SCR:SCR,ENTER:ENTER,SFX:SFX,confetti:confetti,sparkle:sparkle};
 go("gifts");
