@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa's Gift Sorter</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:#fff8e1}
+body{background:radial-gradient(ellipse at 50% 0%,#5b2a86 0%,#2a1250 45%,#0f2a22 100%)}
+#stars{position:fixed;inset:0;pointer-events:none}
+.snow{position:fixed;top:-20px;color:#ffe9a8;opacity:.8;pointer-events:none;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#app{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(300px,36%) 1fr;gap:2vw;padding:2vh 2vw}
+#left{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#treewrap{position:relative;width:100%;max-width:420px;aspect-ratio:3/4}
+svg{width:100%;height:100%}
+.bulb{fill:#4a3a5a;transition:all .5s}
+.bulb.on{filter:drop-shadow(0 0 8px #ffd24a) drop-shadow(0 0 16px #ffb300)}
+#gifts{position:absolute;left:0;right:0;bottom:0;height:16%;display:flex;justify-content:center;align-items:flex-end;gap:2px;font-size:clamp(18px,3.2vw,38px);flex-wrap:wrap}
+.gift{animation:drop .6s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 0 8px #ffd24a)}
+@keyframes drop{from{transform:translateY(-300px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+#score{margin-top:1vh;font-size:clamp(16px,2vw,24px);color:#ffd24a;font-weight:bold;text-shadow:0 0 10px #ffb300}
+#right{display:flex;flex-direction:column;justify-content:center;gap:2.5vh}
+h1{font-size:clamp(22px,3vw,40px);color:#ffd24a;text-shadow:0 0 14px #ffb300,0 3px 0 #6a3a00}
+#bar{height:16px;border-radius:10px;background:#1b0d33;border:2px solid #ffd24a;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#ffd24a,#ffb300);transition:width .5s}
+#card{background:rgba(20,8,45,.75);border:3px solid #ffd24a;border-radius:28px;padding:4vh 3vw;box-shadow:0 0 30px rgba(255,210,74,.35)}
+#sent{font-size:clamp(24px,3.2vw,46px);line-height:1.45;font-weight:bold}
+#sent .tw{background:#ffd24a;color:#3b1a00;border-radius:10px;padding:0 .3em;box-shadow:0 0 14px #ffb300}
+#sent .gap{display:inline-block;min-width:4.5em;border-bottom:5px dashed #ffd24a;text-align:center;color:#7dffa8;padding:0 .2em}
+#sent .vb{color:#9ff0c1}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin-top:3vh}
+.opt{font:inherit;font-size:clamp(20px,2.6vw,36px);font-weight:bold;padding:2.4vh 1vw;border-radius:22px;border:4px solid #ffd24a;background:linear-gradient(#1f7a4d,#0f4a2e);color:#fff8e1;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 0 #082c1b}
+.opt:hover{transform:translateY(-3px);box-shadow:0 9px 0 #082c1b,0 0 22px #ffd24a}
+.opt:active{transform:translateY(3px)}
+.opt.good{background:linear-gradient(#ffd24a,#ff9d00);color:#3b1a00}
+.opt.bad{background:#5b2a86;opacity:.6}
+#hint{min-height:2.6em;font-size:clamp(16px,1.9vw,26px);color:#ffe9a8;text-align:center;font-weight:bold}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-14px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+#top{display:flex;justify-content:space-between;align-items:center;gap:1vw}
+.btn{font:inherit;font-weight:bold;font-size:clamp(14px,1.5vw,20px);padding:.6em 1.1em;border-radius:16px;border:3px solid #ffd24a;background:#2a1250;color:#ffd24a;cursor:pointer}
+.btn:hover{background:#ffd24a;color:#2a1250}
+#end{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,5,35,.82);text-align:center;padding:4vw}
+#end h2{font-size:clamp(30px,6vw,84px);color:#ffd24a;text-shadow:0 0 24px #ffb300,0 5px 0 #6a3a00;line-height:1.15}
+#end p{font-size:clamp(18px,2.6vw,34px);margin:2vh 0 4vh}
+canvas#fx{position:fixed;inset:0;z-index:11;pointer-events:none}
+@media(max-width:800px){#app{grid-template-columns:1fr;overflow:auto}}
+</style></head><body>
+<canvas id="stars"></canvas>
+<div id="app">
+ <div id="left">
+  <div id="treewrap">
+   <svg viewBox="0 0 300 400">
+    <polygon points="150,20 215,130 185,130 240,230 200,230 265,330 35,330 100,230 60,230 115,130 85,130" fill="#0f6b3a" stroke="#0a4a28" stroke-width="4"/>
+    <rect x="132" y="330" width="36" height="40" fill="#7a4a1e"/>
+    <polygon id="star" points="150,0 157,16 175,16 161,26 166,43 150,33 134,43 139,26 125,16 143,16" fill="#ffd24a" style="filter:drop-shadow(0 0 10px #ffb300)"/>
+    <g id="bulbs"></g>
+   </svg>
+   <div id="gifts"></div>
+  </div>
+  <div id="score">Gifts under the tree: 0</div>
+ </div>
+ <div id="right">
+  <div id="top"><h1>🎁 Santa's Gift Sorter</h1><button class="btn" id="restart">↻ Restart</button><button class="btn" id="mute">🔔 Sound on</button></div>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="card">
+   <div id="sent"></div>
+   <div id="opts"></div>
+  </div>
+  <div id="hint">Choose the right form to light the tree! ✨</div>
+ </div>
+</div>
+<div id="end"><h2>🎆 Merry Christmas &<br>Happy New Year! 🎆</h2><p id="endp"></p><button class="btn" id="again" style="font-size:28px">↻ Play again</button></div>
+<canvas id="fx"></canvas>
+ html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa's Gift Sorter</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:#fff8e1}
+body{background:radial-gradient(ellipse at 50% 0%,#5b2a86 0%,#2a1250 45%,#0f2a22 100%)}
+#stars{position:fixed;inset:0;pointer-events:none}
+.snow{position:fixed;top:-20px;color:#ffe9a8;opacity:.8;pointer-events:none;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#app{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(300px,36%) 1fr;gap:2vw;padding:2vh 2vw}
+#left{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#treewrap{position:relative;width:100%;max-width:420px;aspect-ratio:3/4}
+svg{width:100%;height:100%}
+.bulb{fill:#4a3a5a;transition:all .5s}
+.bulb.on{filter:drop-shadow(0 0 8px #ffd24a) drop-shadow(0 0 16px #ffb300)}
+#gifts{position:absolute;left:0;right:0;bottom:0;height:16%;display:flex;justify-content:center;align-items:flex-end;gap:2px;font-size:clamp(18px,3.2vw,38px);flex-wrap:wrap}
+.gift{animation:drop .6s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 0 8px #ffd24a)}
+@keyframes drop{from{transform:translateY(-300px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+#score{margin-top:1vh;font-size:clamp(16px,2vw,24px);color:#ffd24a;font-weight:bold;text-shadow:0 0 10px #ffb300}
+#right{display:flex;flex-direction:column;justify-content:center;gap:2.5vh}
+h1{font-size:clamp(22px,3vw,40px);color:#ffd24a;text-shadow:0 0 14px #ffb300,0 3px 0 #6a3a00}
+#bar{height:16px;border-radius:10px;background:#1b0d33;border:2px solid #ffd24a;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#2ecc71,#ffd24a,#ffb300);transition:width .5s}
+#card{background:rgba(20,8,45,.75);border:3px solid #ffd24a;border-radius:28px;padding:4vh 3vw;box-shadow:0 0 30px rgba(255,210,74,.35)}
+#sent{font-size:clamp(24px,3.2vw,46px);line-height:1.45;font-weight:bold}
+#sent .tw{background:#ffd24a;color:#3b1a00;border-radius:10px;padding:0 .3em;box-shadow:0 0 14px #ffb300}
+#sent .gap{display:inline-block;min-width:4.5em;border-bottom:5px dashed #ffd24a;text-align:center;color:#7dffa8;padding:0 .2em}
+#sent .vb{color:#9ff0c1}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin-top:3vh}
+.opt{font:inherit;font-size:clamp(20px,2.6vw,36px);font-weight:bold;padding:2.4vh 1vw;border-radius:22px;border:4px solid #ffd24a;background:linear-gradient(#1f7a4d,#0f4a2e);color:#fff8e1;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 0 #082c1b}
+.opt:hover{transform:translateY(-3px);box-shadow:0 9px 0 #082c1b,0 0 22px #ffd24a}
+.opt:active{transform:translateY(3px)}
+.opt.good{background:linear-gradient(#ffd24a,#ff9d00);color:#3b1a00}
+.opt.bad{background:#5b2a86;opacity:.6}
+#hint{min-height:2.6em;font-size:clamp(16px,1.9vw,26px);color:#ffe9a8;text-align:center;font-weight:bold}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-14px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+#top{display:flex;justify-content:space-between;align-items:center;gap:1vw}
+.btn{font:inherit;font-weight:bold;font-size:clamp(14px,1.5vw,20px);padding:.6em 1.1em;border-radius:16px;border:3px solid #ffd24a;background:#2a1250;color:#ffd24a;cursor:pointer}
+.btn:hover{background:#ffd24a;color:#2a1250}
+#end{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,5,35,.82);text-align:center;padding:4vw}
+#end h2{font-size:clamp(30px,6vw,84px);color:#ffd24a;text-shadow:0 0 24px #ffb300,0 5px 0 #6a3a00;line-height:1.15}
+#end p{font-size:clamp(18px,2.6vw,34px);margin:2vh 0 4vh}
+canvas#fx{position:fixed;inset:0;z-index:11;pointer-events:none}
+@media(max-width:800px){#app{grid-template-columns:1fr;overflow:auto}}
+</style></head><body>
+<canvas id="stars"></canvas>
+<div id="app">
+ <div id="left">
+  <div id="treewrap">
+   <svg viewBox="0 0 300 400">
+    <polygon points="150,20 215,130 185,130 240,230 200,230 265,330 35,330 100,230 60,230 115,130 85,130" fill="#0f6b3a" stroke="#0a4a28" stroke-width="4"/>
+    <rect x="132" y="330" width="36" height="40" fill="#7a4a1e"/>
+    <polygon id="star" points="150,0 157,16 175,16 161,26 166,43 150,33 134,43 139,26 125,16 143,16" fill="#ffd24a" style="filter:drop-shadow(0 0 10px #ffb300)"/>
+    <g id="bulbs"></g>
+   </svg>
+   <div id="gifts"></div>
+  </div>
+  <div id="score">Gifts under the tree: 0</div>
+ </div>
+ <div id="right">
+  <div id="top"><h1>🎁 Santa's Gift Sorter</h1><button class="btn" id="restart">↻ Restart</button><button class="btn" id="mute">🔔 Sound on</button></div>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="card">
+   <div id="sent"></div>
+   <div id="opts"></div>
+  </div>
+  <div id="hint">Choose the right form to light the tree! ✨</div>
+ </div>
+</div>
+<div id="end"><h2>🎆 Merry Christmas &<br>Happy New Year! 🎆</h2><p id="endp"></p><button class="btn" id="again" style="font-size:28px">↻ Play again</button></div>
+<canvas id="fx"></canvas>
+<script>
+const QS=[
+{b:"Look! The elves ",t:"right now",a:" ___ the presents.",v:"wrap",c:"are wrapping",w:"wrap",h:"Time word: right now → Present Continuous"},
+{b:"Santa ",t:"always",a:" ___ a red coat.",v:"wear",c:"wears",w:"is wearing",h:"always → Present Simple (a regular habit)"},
+{b:"Santa ",t:"",a:" ___ all the children's names.",v:"know",c:"knows",w:"is knowing",h:"know is a state verb → no -ing"},
+{b:"The children are happy: they ",t:"at the moment",a:" ___ on the ice rink.",v:"skate",c:"are skating",w:"skate",h:"Time word: at the moment → Present Continuous"},
+{b:"",t:"Every winter",a:", my family ___ a big tree.",v:"buy",c:"buys",w:"is buying",h:"every winter → Present Simple"},
+{b:"Shh! Rudolph ",t:"right now",a:" ___ on the roof.",v:"land",c:"is landing",w:"lands",h:"Time word: right now → Present Continuous"},
+{b:"I ",t:"",a:" ___ some help with these gifts!",v:"need",c:"need",w:"am needing",h:"need is a state verb → no -ing"},
+{b:"My grandma ",t:"often",a:" ___ cookies on New Year's Eve.",v:"bake",c:"bakes",w:"is baking",h:"often → Present Simple (a habit)"},
+{b:"Listen! The band ",t:"now",a:" ___ a lovely winter song.",v:"play",c:"is playing",w:"plays",h:"Time word: now → Present Continuous"},
+{b:"Sorry, I ",t:"",a:" ___ this word. What does it mean?",v:"not understand",c:"don't understand",w:"'m not understanding",h:"understand is a state verb → no -ing"},
+{b:"",t:"On Sundays",a:", we ___ hot chocolate by the fire.",v:"drink",c:"drink",w:"are drinking",h:"on Sundays → Present Simple (regular activity)"},
+{b:"",t:"This month",a:", Tom ___ at a gift shop in town.",v:"work",c:"is working",w:"works",h:"this month → temporary situation → Present Continuous"},
+{b:"Anna ",t:"",a:" ___ snowy days. They are her favourite!",v:"love",c:"loves",w:"is loving",h:"love is a state verb → no -ing"},
+{b:"",t:"Today",a:", the snow ___ very fast, so we can't go out.",v:"fall",c:"is falling",w:"falls",h:"Time word: today → Present Continuous"}
+];
+</script>
+<script>
+const AC=window.AudioContext||window.webkitAudioContext;let ac,muted=false;
+function tone(f,t0,d,vol,type){if(muted)return;ac=ac||new AC();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;const n=ac.currentTime+t0;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(vol,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.05)}
+function chime(){[784,988,1319].forEach((f,i)=>{tone(f,i*.09,.9,.12);tone(f*2,i*.09,.5,.03)})}
+function soft(){tone(294,0,.35,.08,'triangle');tone(262,.12,.4,.07,'triangle')}
+function fanfare(){[523,659,784,1047,1319,1568].forEach((f,i)=>{tone(f,i*.14,1.4,.1);tone(f*2,i*.14,.8,.03)})}
+const $=id=>document.getElementById(id);
+// stars bg
+(function(){const c=$('stars'),x=c.getContext('2d');function r(){c.width=innerWidth;c.height=innerHeight;for(let i=0;i<120;i++){x.fillStyle='rgba(255,233,168,'+(Math.random()*.7+.2)+')';x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height*.8,Math.random()*1.8+.4,0,7);x.fill()}}r();addEventListener('resize',r)})();
+for(let i=0;i<18;i++){const s=document.createElement('div');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*16)+'px';s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(s)}
+// bulbs positions
+const BP=[[150,60],[128,100],[172,100],[110,150],[150,150],[190,150],[90,200],[130,200],[170,200],[210,200],[70,260],[110,260],[150,260],[190,260],[230,260]];
+const BC=['#ffd24a','#7dffa8','#ff9d3c','#c58bff','#ffe9a8'];
+const bg=$('bulbs');BP.forEach((p,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',9);c.setAttribute('class','bulb');c.dataset.col=BC[i%5];bg.appendChild(c)});
+const GI=['🎁','🎀','🧸','🎄','🔔','⭐'];
+let order,idx,score,locked;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){order=shuffle(QS);idx=0;score=0;locked=false;$('end').style.display='none';$('gifts').innerHTML='';document.querySelectorAll('.bulb').forEach(b=>{b.classList.remove('on');b.style.fill=''});upd();show()}
+function upd(){$('score').textContent='Gifts under the tree: '+score+' / '+QS.length;$('fill').style.width=(score/QS.length*100)+'%'}
+function show(){locked=false;const q=order[idx];
+ $('sent').innerHTML=q.b+(q.t&&q.b?'<span class="tw">'+q.t+'</span>':'')+(q.t&&!q.b?'<span class="tw">'+q.t+'</span>':'')+q.a.replace('___','<span class="gap" id="gap">&nbsp;<span class="vb">('+q.v+')</span>&nbsp;</span>');
+ const o=shuffle([q.c,q.w]);$('opts').innerHTML='';o.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(b,t===q.c,q);$('opts').appendChild(b)});
+ $('hint').textContent='Choose the right form to light the tree! ✨'}
+function pick(btn,ok,q){if(locked)return;
+ if(!ok){soft();btn.classList.add('bad');$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake');$('hint').textContent='💡 '+q.h;return}
+ locked=true;chime();btn.classList.add('good');$('gap').innerHTML=q.c;$('gap').style.borderBottom='none';
+ const g=document.createElement('span');g.className='gift';g.textContent=GI[score%GI.length];$('gifts').appendChild(g);
+ const bulbs=document.querySelectorAll('.bulb');const bu=bulbs[Math.min(bulbs.length-1,Math.floor(score*bulbs.length/QS.length))];bu.classList.add('on');bu.style.fill=bu.dataset.col;
+ // also light extra bulbs proportional
+ const target=Math.round((score+1)*bulbs.length/QS.length);for(let i=0;i<target;i++){bulbs[i].classList.add('on');bulbs[i].style.fill=bulbs[i].dataset.col}
+ score++;upd();$('hint').textContent='✨ Correct! '+q.h;
+ setTimeout(()=>{idx++;if(idx>=order.length)finish();else show()},1500)}
+function finish(){$('endp').textContent='The tree is shining! You sorted all '+QS.length+' gifts. 🌟';$('end').style.display='flex';fanfare();boom()}
+// fireworks
+const fx=$('fx'),fc=fx.getContext('2d');let P=[],run=false;
+function boom(){fx.width=innerWidth;fx.height=innerHeight;const cols=['#ffd24a','#7dffa8','#ff9d3c','#c58bff','#ffe9a8','#ff7ac8'];
+ for(let k=0;k<7;k++)setTimeout(()=>{const cx=fx.width*(.15+Math.random()*.7),cy=fx.height*(.15+Math.random()*.45);for(let i=0;i<70;i++){const a=Math.random()*6.28,s=2+Math.random()*5;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:cols[i%cols.length]})}
+  for(let i=0;i<30;i++)P.push({x:Math.random()*fx.width,y:-10,vx:Math.random()*2-1,vy:2+Math.random()*3,l:2,c:cols[i%cols.length],sq:1})},k*500);
+ if(!run){run=true;loop()}}
+function loop(){fc.clearRect(0,0,fx.width,fx.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(!p.sq)p.vy+=.05;p.l-=.008;fc.globalAlpha=Math.max(0,Math.min(1,p.l));fc.fillStyle=p.c;if(p.sq)fc.fillRect(p.x,p.y,8,5);else{fc.beginPath();fc.arc(p.x,p.y,3,0,7);fc.fill()}});P=P.filter(p=>p.l>0&&p.y<fx.height+20);if(P.length||$('end').style.display==='flex')requestAnimationFrame(loop);else{run=false;fc.clearRect(0,0,fx.width,fx.height)}}
+$('restart').onclick=start;$('again').onclick=start;
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔕 Sound off':'🔔 Sound on'};
+start();
+</script></body></html>
