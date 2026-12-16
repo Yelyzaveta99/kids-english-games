@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style Studio: Dress the Client</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:Poppins,system-ui,sans-serif;color:#2a2340}
+#app{position:relative;width:100vw;height:100vh;overflow:hidden;background:linear-gradient(160deg,#fff1e6 0%,#ffe0ec 50%,#e6e0ff 100%)}
+.fred{font-family:Fredoka,Poppins,sans-serif}
+#topbar{position:absolute;right:.6rem;top:.5rem;display:flex;gap:.4rem;z-index:60}
+.icon{border:0;background:#fff;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer;box-shadow:0 3px 0 #e3c9d6}
+#hud{position:absolute;left:.8rem;top:.6rem;display:flex;gap:.6rem;z-index:55;font-weight:700}
+#hud span{background:#fff;border-radius:1rem;padding:.25rem .8rem;box-shadow:0 3px 0 #e3c9d6}
+#wordmark{position:absolute;left:.7rem;bottom:.4rem;font-family:Fredoka,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;color:rgba(42,35,64,.55);z-index:50;pointer-events:none}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem 1.6rem}
+.screen.on{display:flex}
+.btn{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.3rem;border:0;border-radius:1.4rem;padding:.7rem 1.8rem;background:#ff5d8f;color:#fff;cursor:pointer;box-shadow:0 5px 0 #c93b6a;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c93b6a}
+.btn.teal{background:#13a3a3;box-shadow:0 5px 0 #0b7474}
+h1.logo{font-size:clamp(2.2rem,6vw,3.8rem);text-align:center;line-height:1.05;color:#2a2340}
+h1.logo small{display:block;font-size:.35em;letter-spacing:.2em;color:#ff5d8f}
+.tag{max-width:40rem;text-align:center;font-size:1.05rem;margin:.9rem 0 1.3rem;line-height:1.45}
+.hangers{font-size:3.4rem;animation:sw 2.4s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:1.2rem;width:min(100%,64rem);height:100%;align-items:stretch}
+#left{background:#fff;border-radius:1.6rem;box-shadow:0 6px 0 #f0cfe0;position:relative;display:flex;flex-direction:column;align-items:center;padding:.6rem .6rem .4rem;min-height:0}
+#bubble{background:#2a2340;color:#fff;border-radius:1.1rem;padding:.55rem .9rem;font-size:1rem;line-height:1.35;position:relative;width:100%;min-height:4.4rem}
+#bubble:after{content:'';position:absolute;left:2.2rem;bottom:-.7rem;border:.7rem solid transparent;border-top-color:#2a2340;border-bottom:0}
+#bubble b{color:#ffd166}
+#client{font-weight:700;font-size:.85rem;color:#ff5d8f;align-self:flex-start;margin:.9rem 0 0 .4rem}
+#model{flex:1;min-height:0;width:100%}
+#right{display:flex;flex-direction:column;min-height:0}
+#rtitle{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.25rem;margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:center}
+#need{font-family:Poppins;font-size:.85rem;font-weight:600;background:#fff;border-radius:1rem;padding:.15rem .7rem}
+#rail{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:.7rem;position:relative;padding-top:.6rem}
+#rail:before{content:'';position:absolute;left:-.3rem;right:-.3rem;top:0;height:.4rem;border-radius:.3rem;background:#b08a6a}
+.item{background:#fff;border:3px solid transparent;border-radius:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #ecd3df;transition:transform .15s,opacity .3s;position:relative;min-height:0}
+.item:hover{transform:translateY(-3px)}
+.item svg{width:88%;height:88%}
+.item.ok{border-color:#13a3a3;opacity:.25;pointer-events:none}
+.item.bad{animation:shake .4s;border-color:#ff5d8f}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#fb{height:1.6rem;text-align:center;font-weight:700;margin-top:.3rem}
+#done{position:absolute;inset:0;background:rgba(42,35,64,.55);display:none;align-items:center;justify-content:center;z-index:70}
+#done.on{display:flex}
+.card{background:#fff;border-radius:1.6rem;padding:1.4rem 2rem;text-align:center;max-width:30rem;animation:pop .35s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.card h3{font-family:Fredoka;font-size:1.8rem;margin-bottom:.3rem}
+.card p{margin-bottom:1rem}
+.stars{font-size:2.6rem;letter-spacing:.3rem;margin:.4rem 0}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:80}
+@media (max-height:520px){.tag{font-size:.9rem}#bubble{font-size:.85rem;min-height:3.6rem}}
+</style></head><body><div id="app">
+<div id="topbar"><button class="icon" id="bHome" title="Start again">🏠</button><button class="icon" id="bSound" title="Sound effects on/off">🔊</button></div>
+<div id="hud" style="display:none"><span>⭐ <b id="sc">0</b></span><span id="lvl">Client 1/8</span></div>
+<div id="wordmark">MovaLand</div>
+<canvas id="confetti"></canvas>
+<section class="screen on" id="title">
+  <div class="hangers">👗🧥👟</div>
+  <h1 class="logo fred"><small>UNIT 2 · CLOTHES</small>Style Studio:<br>Dress the Client</h1>
+  <p class="tag">You are the stylist! Read what each client wants and tap the right clothes on the rail. Look carefully: <b>striped</b> or <b>checked</b>? <b>baggy</b> or <b>tight</b>? <b>light</b> or <b>dark</b>?</p>
+  <button class="btn" id="bStart">✂️ Open the studio</button>
+</section>
+<section class="screen" id="game">
+  <div id="studio">
+    <div id="left"><div id="client"></div><div id="bubble"></div><svg id="model" viewBox="0 0 300 470" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div id="right"><div id="rtitle"><span>The clothes rail</span><span id="need"></span></div><div id="rail"></div><div id="fb"></div></div>
+  </div>
+</section>
+<section class="screen" id="final">
+  <div class="hangers">🏆</div>
+  <h1 class="logo fred" style="font-size:2.6rem">Top Stylist!</h1>
+  <div class="stars" id="stars"></div>
+  <p class="tag" id="fsum"></p>
+  <button class="btn" id="bAgain">🔁 Play again</button>
+</section>
+<div id="done"><div class="card"><h3 id="dTitle">Perfect outfit!</h3><p id="dText"></p><button class="btn teal" id="bNext">Next client ➜</button></div></div>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var soundOn=true,AC=null;
+function tone(f,t,d,type,v){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,AC.currentTime+t);g.gain.linearRampToValueAtTime(v||.1,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.05);}catch(e){}}
+var SFX={ok:function(){tone(660,0,.12,'triangle');tone(990,.08,.16,'triangle')},bad:function(){tone(180,0,.22,'sawtooth',.06)},win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.09,.22,'triangle')})},click:function(){tone(440,0,.05,'square',.04)}};
+$('#bSound').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇'};
+
+/* ---------- clothes drawing ---------- */
+var COL={light:'#9fd3f2',dark:'#253262',red:'#e4505d',green:'#3fae84',yellow:'#ffc93c',purple:'#9a6ad8',pink:'#ff8fb3',orange:'#ff9a4a',leather:'#3a2a25',grey:'#9aa0ad'};
+var uid=0;
+function pat(p,c){var id='p'+(++uid),s='';
+ if(p==='striped')s='<pattern id="'+id+'" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="'+c+'"/><rect width="12" height="5" fill="#fff" opacity=".85"/></pattern>';
+ else if(p==='checked')s='<pattern id="'+id+'" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="16" fill="'+c+'" opacity=".75"/><rect width="16" height="8" fill="'+c+'" opacity=".75"/><rect width="8" height="8" fill="'+c+'"/></pattern>';
+ else if(p==='woolly')s='<pattern id="'+id+'" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="'+c+'"/><path d="M1 2l4 5 4-5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"/></pattern>';
+ else if(p==='leather')s='<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4e44"/><stop offset=".35" stop-color="'+COL.leather+'"/><stop offset=".5" stop-color="#8a6a5e"/><stop offset=".65" stop-color="'+COL.leather+'"/><stop offset="1" stop-color="#1e1512"/></linearGradient>';
+ else return {defs:'',fill:c};
+ return {defs:s,fill:'url(#'+id+')'};}
+var ST='stroke="#2a2340" stroke-width="2.5" stroke-linejoin="round"';
+function shape(it){var c=COL[it.light||it.colour||'red'];if(it.pattern==='leather')c=COL.leather;var P=pat(it.pattern||'plain',c),f=P.fill,s='';
+ var k=it.fit==='baggy'?1.22:it.fit==='tight'?0.78:1;
+ switch(it.type){
+ case 'T-shirt':s='<g transform="translate(50 50) scale('+k+' 1) translate(-50 -50)"><path d="M30 18 L42 12 Q50 20 58 12 L70 18 L86 34 L76 44 L70 38 L70 88 L30 88 L30 38 L24 44 L14 34 Z" fill="'+f+'" '+ST+'/></g>';break;
+ case 'hoodie':s='<path d="M36 16 Q50 2 64 16 L72 20 L88 70 L78 74 L70 46 L70 90 L30 90 L30 46 L22 74 L12 70 L28 20 Z" fill="'+f+'" '+ST+'/><path d="M40 16 Q50 26 60 16" fill="none" '+ST+'/><path d="M38 66 L62 66 L58 80 L42 80Z" fill="none" '+ST+'/>';break;
+ case 'jacket':s='<path d="M32 14 L44 10 L50 20 L56 10 L68 14 L86 72 L76 76 L70 46 L70 90 L30 90 L30 46 L24 76 L14 72 Z" fill="'+f+'" '+ST+'/><path d="M50 20 L50 90" '+ST+'/><path d="M44 10 L42 26 L50 20 L58 26 L56 10" fill="#fff" '+ST+'/>';break;
+ case 'trousers':var w=it.fit==='baggy'?1.25:it.fit==='tight'?0.72:1;s='<g transform="translate(50 0) scale('+w+' 1) translate(-50 0)"><path d="M30 8 L70 8 L74 92 L56 92 L50 34 L44 92 L26 92 Z" fill="'+f+'" '+ST+'/><path d="M30 16 L70 16" '+ST+'/></g>';break;
+ case 'skirt':s='<path d="M34 14 L66 14 L84 84 L16 84 Z" fill="'+f+'" '+ST+'/><path d="M34 22 L66 22" '+ST+'/>';break;
+ case 'scarf':s='<path d="M26 20 Q50 34 74 20 L74 30 Q50 44 26 30 Z" fill="'+f+'" '+ST+'/><path d="M58 32 L66 32 L68 84 L56 84 Z" fill="'+f+'" '+ST+'/><path d="M56 84 L56 92 M60 84 L60 92 M64 84 L64 92 M68 84 L68 92" stroke="#2a2340" stroke-width="2"/>';break;
+ case 'cap':s='<path d="M22 60 Q24 24 54 24 Q80 26 80 60 Z" fill="'+f+'" '+ST+'/><path d="M70 60 Q92 60 96 70 L60 70 Z" fill="'+f+'" '+ST+'/><circle cx="52" cy="25" r="4" fill="#2a2340"/>';break;
+ case 'gloves':s='<path d="M12 80 L12 40 Q12 26 26 26 Q38 26 38 40 L38 80 Z" fill="'+f+'" '+ST+'/><path d="M12 48 Q4 44 6 36 Q8 30 14 36" fill="'+f+'" '+ST+'/><path d="M62 80 L62 40 Q62 26 76 26 Q88 26 88 40 L88 80 Z" fill="'+f+'" '+ST+'/><path d="M88 48 Q96 44 94 36 Q92 30 86 36" fill="'+f+'" '+ST+'/><path d="M12 72 L38 72 M62 72 L88 72" '+ST+'/>';break;
+ }
+ return '<defs>'+P.defs+'</defs>'+s;}
+function svgItem(it){return '<svg viewBox="0 0 100 100">'+shape(it)+'</svg>';}
+var SLOT={cap:[110,0,80,80],scarf:[100,78,100,100],'T-shirt':[60,80,180,180],hoodie:[60,74,180,186],jacket:[60,74,180,186],trousers:[75,235,150,220],skirt:[75,235,150,150],gloves:[22,215,256,70]};
+var ORDER_Z=['trousers','skirt','T-shirt','hoodie','jacket','scarf','gloves','cap'];
+function drawModel(worn){var s='<ellipse cx="150" cy="462" rx="90" ry="8" fill="#e9c9d8"/><circle cx="150" cy="52" r="34" fill="#f3c7a6" stroke="#2a2340" stroke-width="2.5"/><path d="M150 86 L150 100" stroke="#2a2340" stroke-width="6"/><path d="M108 102 Q150 92 192 102 L198 248 L102 248 Z" fill="#f6e4d8" stroke="#2a2340" stroke-width="2.5"/><path d="M106 108 L84 240 M194 108 L216 240" stroke="#f3c7a6" stroke-width="16" stroke-linecap="round"/><circle cx="84" cy="246" r="11" fill="#f3c7a6"/><circle cx="216" cy="246" r="11" fill="#f3c7a6"/><path d="M118 250 L112 445 M182 250 L188 445" stroke="#f6e4d8" stroke-width="26" stroke-linecap="round"/><circle cx="138" cy="50" r="3.5" fill="#2a2340"/><circle cx="162" cy="50" r="3.5" fill="#2a2340"/><path d="M138 66 Q150 76 162 66" fill="none" stroke="#2a2340" stroke-width="2.5"/>';
+ var list=worn.slice().sort(function(a,b){return ORDER_Z.indexOf(a.type)-ORDER_Z.indexOf(b.type)});
+ list.forEach(function(it){if(it.type==='gloves'){s+='<svg x="62" y="222" width="40" height="64" viewBox="4 22 40 64">'+shape(it)+'</svg><svg x="198" y="222" width="40" height="64" viewBox="56 22 40 64">'+shape(it)+'</svg>';return}var b=SLOT[it.type];s+='<svg x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" viewBox="0 0 100 100" preserveAspectRatio="none">'+shape(it)+'</svg>';});
+ $('#model').innerHTML=s;}
+
+/* ---------- orders ---------- */
+/* each want: type + the attributes the client SAYS (only these are checked) */
+var ORDERS=[
+ {who:'Mia',say:'Hi! I need a <b>striped scarf</b> and a <b>plain cap</b>, please.',want:[{type:'scarf',pattern:'striped',colour:'red'},{type:'cap',pattern:'plain',colour:'yellow'}]},
+ {who:'Leo',say:'Hello! Can I have a <b>checked jacket</b> and <b>dark trousers</b>?',want:[{type:'jacket',pattern:'checked',colour:'red'},{type:'trousers',light:'dark'}]},
+ {who:'Zoe',say:"It's party time! I want a <b>tight T-shirt</b> and a <b>striped skirt</b>.",want:[{type:'T-shirt',fit:'tight',colour:'pink'},{type:'skirt',pattern:'striped',colour:'purple'}]},
+ {who:'Sam',say:"I'm going to the skate park. <b>Light baggy trousers</b> and a <b>dark hoodie</b>, please!",want:[{type:'trousers',light:'light',fit:'baggy'},{type:'hoodie',light:'dark'}]},
+ {who:'Ava',say:"Brrr, it's cold outside! I need <b>woolly gloves</b> and a <b>woolly scarf</b>.",want:[{type:'gloves',pattern:'woolly',colour:'green'},{type:'scarf',pattern:'woolly',colour:'orange'}]},
+ {who:'Max',say:"I'm in a rock band. I want a <b>leather jacket</b> and <b>dark tight trousers</b>.",want:[{type:'jacket',pattern:'leather'},{type:'trousers',light:'dark',fit:'tight'}]},
+ {who:'Kai',say:'Sports day! A <b>checked cap</b> and a <b>light baggy T-shirt</b>, please.',want:[{type:'cap',pattern:'checked',colour:'green'},{type:'T-shirt',light:'light',fit:'baggy'}]},
+ {who:'Ella',say:'My big day! A <b>striped T-shirt</b>, a <b>plain skirt</b> and <b>leather gloves</b>.',want:[{type:'T-shirt',pattern:'striped',colour:'red'},{type:'skirt',pattern:'plain',colour:'yellow'},{type:'gloves',pattern:'leather'}]}];
+var FLIP={pattern:{striped:'checked',checked:'striped',plain:'striped',woolly:'plain',leather:'plain'},light:{light:'dark',dark:'light'},fit:{tight:'baggy',baggy:'tight'}};
+var EXTRA_TYPES=['T-shirt','hoodie','jacket','trousers','skirt','scarf','cap','gloves'];
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function said(w){return Object.keys(w).filter(function(k){return k!=='type'&&k!=='colour'})}
+function full(w){var it=clone(w);if(!it.pattern)it.pattern='plain';if(!it.colour&&!it.light)it.colour='purple';return it}
+function matches(it,w){if(it.type!==w.type)return false;var ks=said(w);for(var i=0;i<ks.length;i++){var k=ks[i];var v=it[k]||(k==='pattern'?'plain':k==='fit'?'normal':undefined);if(v!==w[k])return false}return true}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function buildRail(o){var items=o.want.map(full);
+ o.want.forEach(function(w){var ks=said(w);ks.forEach(function(k){var d=full(w);d[k]=FLIP[k][w[k]];if(k==='pattern'&&d.pattern==='plain'&&w.pattern==='leather')d.colour='orange';items.push(d)})});
+ var cols=['green','orange','pink','yellow','purple','grey'];
+ while(items.length<9){var t=EXTRA_TYPES[Math.floor(Math.random()*EXTRA_TYPES.length)];if(o.want.some(function(w){return w.type===t}))continue;items.push({type:t,pattern:['plain','striped','checked'][items.length%3],colour:cols[items.length%cols.length]})}
+ return shuffle(items.slice(0,9));}
+
+var cur=0,score=0,miss=0,totalMiss=0,worn=[],got=0,rail=[];
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});$('#hud').style.display=id==='game'?'flex':'none'}
+function start(){cur=0;score=0;totalMiss=0;$('#sc').textContent=0;show('game');load()}
+function load(){var o=ORDERS[cur];miss=0;worn=[];got=0;$('#lvl').textContent='Client '+(cur+1)+'/'+ORDERS.length;$('#client').textContent='👤 '+o.who+' says:';$('#bubble').innerHTML=o.say;$('#fb').textContent='';drawModel(worn);updNeed();
+ rail=buildRail(o);var r=$('#rail');r.innerHTML='';rail.forEach(function(it,i){var d=document.createElement('div');d.className='item';d.dataset.i=i;d.innerHTML=svgItem(it);d.onclick=function(){pick(i,d)};r.appendChild(d)})}
+function updNeed(){var o=ORDERS[cur];$('#need').textContent='Items: '+got+' / '+o.want.length}
+function pick(i,el){var o=ORDERS[cur],it=rail[i];var w=-1;o.want.forEach(function(x,k){if(w<0&&!x.done&&matches(it,x))w=k});
+ if(w>=0){o.want[w].done=true;got++;worn.push(it);el.classList.add('ok');drawModel(worn);SFX.ok();score+=10;$('#sc').textContent=score;$('#fb').style.color='#0b7474';$('#fb').textContent=['Great choice!','Stylish!','Yes, that\'s it!'][got%3];updNeed();
+   if(got===o.want.length)setTimeout(finishOrder,600);}
+ else{miss++;totalMiss++;SFX.bad();el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');$('#fb').style.color='#c93b6a';$('#fb').textContent=hint(it,o)}}
+function hint(it,o){var same=o.want.filter(function(w){return !w.done&&w.type===it.type})[0];if(!same)return 'Oops! The client didn\'t ask for that. Read again!';
+ var ks=said(same);for(var i=0;i<ks.length;i++){var k=ks[i],v=it[k]||(k==='pattern'?'plain':'normal');if(v!==same[k])return 'Look again: is it '+same[k]+'?'}return 'Try again!'}
+function finishOrder(){var o=ORDERS[cur];o.want.forEach(function(w){delete w.done});SFX.win();confetti(40);if(miss===0)score+=5;$('#sc').textContent=score;
+ $('#dTitle').textContent=miss===0?'Perfect outfit! +5 bonus':'Outfit ready!';$('#dText').textContent=o.who+' loves the new outfit! '+(miss===0?'No mistakes!':'Mistakes: '+miss);
+ $('#bNext').textContent=cur===ORDERS.length-1?'See my results ➜':'Next client ➜';$('#done').classList.add('on')}
+$('#bNext').onclick=function(){SFX.click();$('#done').classList.remove('on');cur++;if(cur<ORDERS.length)load();else end()};
+function end(){show('final');var st=totalMiss<=2?3:totalMiss<=6?2:1;$('#stars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);$('#fsum').innerHTML='You dressed <b>8 clients</b> and scored <b>'+score+'</b> points with <b>'+totalMiss+'</b> '+(totalMiss===1?'mistake':'mistakes')+'. Now describe YOUR outfit today: "I\'ve got …"';confetti(120);SFX.win()}
+$('#bStart').onclick=function(){SFX.click();start()};$('#bAgain').onclick=function(){SFX.click();start()};
+$('#bHome').onclick=function(){$('#done').classList.remove('on');ORDERS.forEach(function(o){o.want.forEach(function(w){delete w.done})});show('title')};
+/* confetti */
+var cv=$('#confetti'),cx=cv.getContext('2d'),parts=[],raf=0;
+function confetti(n){cv.width=innerWidth;cv.height=innerHeight;for(var i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.3,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,c:['#ff5d8f','#13a3a3','#ffd166','#9a6ad8','#ff9a4a'][i%5],a:Math.random()*6});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();return p.y<cv.height+20});raf=parts.length?requestAnimationFrame(loop):0}
+window.__G={ORDERS:ORDERS,get rail(){return rail},matches:matches,get cur(){return cur}};
+</script></body></html>
