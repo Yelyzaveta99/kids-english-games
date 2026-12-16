@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovaLand · Work: Present Simple vs Present Continuous</title>
+<style>
+:root{--ps:#1878AA;--psbg:#E2F0F8;--pc:#C0392B;--pcbg:#FDECEA;--ink:#22314a;--card:#fffdf8;--bg1:#eaf3fb;--bg2:#f7eef0;--ok:#2e9d5b;--bad:#d2473f;--gold:#e7a613}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),#f3f7fb 50%,var(--bg2));min-height:100vh;font-size:20px;line-height:1.4}
+button{font-family:inherit;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px #9cc3e6;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}
+body.nosnow #snow{display:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:8px 16px;background:rgba(255,255,255,.92);border-bottom:3px solid #d9e6f2;backdrop-filter:blur(4px)}
+.logo{font-weight:900;font-size:28px;letter-spacing:.5px;background:linear-gradient(90deg,#1878AA,#2e9d5b 55%,#C0392B);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.logo small{font-size:15px;color:#c0392b;-webkit-text-fill-color:#c0392b;margin-left:2px}
+.htitle{flex:1;font-weight:700;font-size:18px;color:#4a5b75;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{border:2px solid #cfdcea;background:#fff;border-radius:12px;font-size:22px;width:46px;height:42px;line-height:1}
+.hbtn.off{opacity:.5}
+nav{position:relative;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(255,255,255,.7);border-bottom:1px solid #e1e9f2}
+nav button{flex:0 0 auto;border:2px solid #d6e2ee;background:#fff;border-radius:999px;padding:5px 12px;font-size:15px;color:#3c4d66}
+nav button.cur{background:#1878AA;color:#fff;border-color:#1878AA}
+nav button.done{border-color:#2e9d5b}
+nav button.done::after{content:" ✔";color:#2e9d5b}
+nav button.cur.done::after{color:#fff}
+#prog{height:6px;background:#e3ebf3;position:relative;z-index:4}
+#progbar{height:100%;width:0;background:linear-gradient(90deg,#2e9d5b,#e7a613);transition:width .4s}
+main{position:relative;z-index:1;max-width:1080px;margin:16px auto 90px;padding:0 14px}
+.stage{background:var(--card);border-radius:22px;box-shadow:0 6px 24px rgba(30,60,100,.12);padding:20px 26px 26px;border:2px solid #eef2f6}
+.shead{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+.shead h2{margin:0;font-size:30px;flex:1}
+.shead .min{background:#fff3e0;color:#b4630f;border-radius:999px;padding:4px 12px;font-size:16px;font-weight:700;white-space:nowrap}
+.instr{font-size:21px;color:#3f5170;margin:0 0 14px}
+.reset{border:2px solid #e3c9c6;background:#fff;color:#a2423a;border-radius:12px;padding:6px 12px;font-size:16px;font-weight:700}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-size:21px;font-weight:700;background:#1878AA;color:#fff;box-shadow:0 3px 0 #0f5b83}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0f5b83}
+.btn.green{background:#2e9d5b;box-shadow:0 3px 0 #1f7442}
+.btn.gold{background:#e7a613;box-shadow:0 3px 0 #b07d08}
+.btn.ghost{background:#fff;color:#1878AA;border:2px solid #b8d3e6;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.counter{display:flex;justify-content:space-between;font-size:17px;color:#61718a;margin-bottom:8px;font-weight:600}
+.qcard{background:#fff;border:2px solid #e4ecf4;border-radius:18px;padding:22px;text-align:center}
+.big{font-size:64px;line-height:1.1;margin-bottom:6px}
+.prompt{font-size:28px;font-weight:600;margin:8px 0 16px}
+.ua{font-size:28px;font-weight:700;color:#7a4a00}
+.hintline{font-size:22px;color:#8592a6;letter-spacing:2px;margin:-6px 0 12px;min-height:30px;font-family:Consolas,monospace}
+input.typ{font-size:28px;padding:10px 14px;border:3px solid #c9d8e7;border-radius:14px;width:min(560px,92%);text-align:center;color:var(--ink);background:#fbfdff}
+input.typ:focus{outline:none;border-color:#1878AA}
+input.gap{font-size:24px;padding:4px 8px;border:0;border-bottom:3px solid #1878AA;background:#eef6fc;border-radius:8px 8px 0 0;width:190px;text-align:center;color:var(--ink);margin:0 4px}
+input.ok,.okc{border-color:var(--ok)!important;background:#e8f7ee!important}
+input.no,.noc{border-color:var(--bad)!important;background:#fdeceb!important}
+.fb{min-height:40px;font-size:23px;font-weight:700;margin-top:14px}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.fb .ans{color:#1d3e66;background:#fff6d8;border-radius:8px;padding:2px 8px}
+.finish{text-align:center;padding:26px}
+.finish .stars{font-size:58px}
+.finish h3{font-size:34px;margin:8px 0}
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.opt{border:3px solid #cfdcea;background:#fff;border-radius:16px;padding:14px 22px;font-size:25px;font-weight:700;color:var(--ink);min-width:180px}
+.opt:hover{border-color:#1878AA}
+.opt.okc{color:#1f7442}.opt.noc{color:#a2302a}
+/* rule card */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rcol{border-radius:18px;padding:14px 18px;border:3px solid}
+.rcol.ps{background:var(--psbg);border-color:var(--ps)} .rcol.pc{background:var(--pcbg);border-color:var(--pc)}
+.rcol h3{margin:0 0 4px;font-size:27px}
+.rcol.ps h3{color:var(--ps)} .rcol.pc h3{color:var(--pc)}
+.rcol .use{font-size:19px;margin-bottom:8px}
+.mk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.mk span{background:#fff;border-radius:999px;padding:3px 10px;font-size:17px;font-weight:700}
+.ps .mk span{color:var(--ps);border:2px solid #9cc7e0} .pc .mk span{color:var(--pc);border:2px solid #efb1ab}
+table.ft{width:100%;border-collapse:collapse;font-size:18px;background:#fff;border-radius:10px;overflow:hidden}
+table.ft td{padding:5px 8px;border-bottom:1px solid #eef1f4;vertical-align:top}
+table.ft td:first-child{width:34px;font-weight:900;text-align:center;font-size:22px}
+.ps b.k{color:var(--ps)} .pc b.k{color:var(--pc)}
+.rnote{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.watch{background:#FFFBEB;border:3px dashed #e7b416;border-radius:16px;padding:12px 16px;font-size:18px}
+.watch h4,.spell h4{margin:0 0 6px;font-size:21px}
+.spell{background:#fff;border:2px solid #e4ecf4;border-radius:16px;padding:12px 16px;font-size:18px}
+/* sort */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:60px;margin-bottom:16px}
+.chip{border:3px solid #d9c690;background:#fffaf0;border-radius:14px;padding:9px 16px;font-size:23px;font-weight:700;color:#5a4a1c}
+.chip.sel{border-color:#e7a613;background:#ffe9a8;transform:scale(1.07);box-shadow:0 0 0 4px #ffe08a}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.basket{border-radius:20px;border:4px dashed;min-height:180px;padding:12px;text-align:center;cursor:pointer}
+.basket.ps{border-color:var(--ps);background:var(--psbg)} .basket.pc{border-color:var(--pc);background:var(--pcbg)}
+.basket h3{margin:0 0 8px;font-size:25px}
+.basket.ps h3{color:var(--ps)} .basket.pc h3{color:var(--pc)}
+.basket .in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.basket .in span{background:#fff;border-radius:10px;padding:4px 10px;font-size:18px;font-weight:700;border:2px solid #9fcfb0}
+.basket .in span.w{border-color:var(--bad);color:var(--bad)}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mcard{height:118px;border-radius:16px;border:0;background:linear-gradient(135deg,#1878AA,#5aa9d6);color:#fff;font-size:40px;position:relative;padding:8px}
+.mcard.open{background:#fff;color:var(--ink);border:3px solid #9cc7e0;font-size:19px;font-weight:700}
+.mcard.open.def{border-color:#e9b58f;font-size:16px;font-weight:600;color:#5b3b20}
+.mcard.got{background:#e8f7ee;border:3px solid var(--ok);color:#1f6a3f;cursor:default}
+/* gifts */
+.gifts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.gift{font-size:46px;border:3px solid #f0d6d6;border-radius:16px;background:#fff;height:88px;position:relative}
+.gift span{position:absolute;top:3px;left:8px;font-size:15px;font-weight:800;color:#a2423a}
+.gift.okc{background:#e8f7ee}.gift.noc{background:#fdeceb}
+.gift.cur{border-color:#e7a613;box-shadow:0 0 0 4px #ffe08a}
+/* builder */
+.line{min-height:66px;border:3px dashed #b8d3e6;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#f6fbff;margin-bottom:14px;font-size:24px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
+.tile{border:3px solid #c3d6e8;background:#fff;border-radius:12px;padding:8px 14px;font-size:24px;font-weight:700;color:var(--ink)}
+.tile.used{visibility:hidden}
+.line .tile{background:#fff8e3;border-color:#e7c66a}
+/* gapfill */
+.gaps{display:flex;flex-direction:column;gap:12px}
+.gline{background:#fff;border:2px solid #e8eef4;border-radius:14px;padding:10px 14px;font-size:24px}
+.gline .n{display:inline-block;width:34px;color:#8a97aa;font-weight:800}
+.gline .sol{font-size:18px;color:#a2302a;margin-left:6px}
+/* email */
+.mail{background:#fff;border:2px solid #d8e3ee;border-radius:14px;padding:6px 14px;margin-bottom:10px;font-size:17px;color:#61718a}
+/* fix */
+.chunks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.chunk{border:3px solid #d6e2ee;background:#fff;border-radius:12px;padding:10px 16px;font-size:27px;font-weight:600;color:var(--ink)}
+/* transform */
+.tf{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:center;text-align:left;max-width:820px;margin:0 auto}
+.tf .lab{font-size:32px;font-weight:900;text-align:center}
+.tf input{width:100%;text-align:left;font-size:25px}
+.tf .sol{grid-column:2;font-size:19px;color:#a2302a;margin-top:-6px}
+/* speed */
+.timer{font-size:44px;font-weight:900;color:#1878AA;font-family:Consolas,monospace}
+.timer.low{color:var(--bad)}
+.speedq{font-size:32px;font-weight:600;margin:14px 0}
+.flash{animation:fl .5s}
+@keyframes fl{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* speaking */
+.spk{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.spk .box{border-radius:18px;padding:14px;text-align:center}
+.spk .u{background:var(--psbg);border:3px solid var(--ps)} .spk .t{background:var(--pcbg);border:3px solid var(--pc)}
+.spk h4{margin:0;font-size:22px}
+.spk .u h4{color:var(--ps)} .spk .t h4{color:var(--pc)}
+.spk .e{font-size:70px}
+.model{background:#fff8e3;border-radius:14px;padding:10px 16px;font-size:22px;text-align:left;margin-top:10px}
+.qs{columns:2;font-size:21px;padding-left:24px}
+.qs li{margin-bottom:8px;break-inside:avoid;cursor:pointer}
+.qs li.asked{color:#9aa6b6;text-decoration:line-through}
+/* tree */
+.boss{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center}
+.orn{transition:all .5s}
+.start{text-align:center;padding:10px}
+.start h1{font-size:40px;margin:6px 0}
+.plan{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:left;max-width:860px;margin:16px auto;font-size:18px}
+.plan div{background:#fff;border:2px solid #e8eef4;border-radius:12px;padding:6px 12px;cursor:pointer}
+.plan div:hover{border-color:#1878AA}
+.stickers{font-size:44px;letter-spacing:10px}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:rgba(255,255,255,.93);border-top:2px solid #e1e9f2}
+footer .info{font-size:16px;color:#61718a}
+.corner{position:fixed;font-size:34px;z-index:2;pointer-events:none;opacity:.9}
+@media (max-width:760px){.rules,.rnote,.baskets,.spk,.boss{grid-template-columns:1fr}.gifts{grid-template-columns:repeat(4,1fr)}.mem{grid-template-columns:repeat(3,1fr)}.htitle{display:none}.qs{columns:1}.plan{grid-template-columns:1fr}body{font-size:18px}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div class="corner" style="left:8px;bottom:62px">🎄</div>
+<div class="corner" style="right:10px;bottom:62px">⛄</div>
+<header>
+ <div class="logo">MovaLand<small>❄</small></div>
+ <div class="htitle">Wider World 3 · Unit 3 Work · Present Simple vs Present Continuous</div>
+ <button class="hbtn" id="snowBtn" title="Snow on/off">❄️</button>
+ <button class="hbtn" id="sfxMute" title="Sound">🔊</button>
+</header>
+<nav id="nav"></nav>
+<div id="prog"><div id="progbar"></div></div>
+<main id="main"></main>
+<footer>
+ <button class="btn ghost" id="prevBtn">◀ Back</button>
+ <div class="info" id="finfo"></div>
+ <button class="btn" id="nextBtn">Next ▶</button>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+// ---------- gentle sound effects (Web Audio, no files) ----------
+const SND=(function(){
+ let AC=null,master=null,unlocked=false,muted=false;
+ const KEY='ww3u3PsPcXmasMuted', MASTER=0.32;
+ try{muted=localStorage.getItem(KEY)==='1'}catch(e){}
+ function gesture(){unlocked=true;
+  try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    AC=new C();master=AC.createGain();master.gain.value=muted?0:MASTER;
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=0.5;
+    master.connect(lp).connect(AC.destination);}
+   if(AC.state==='suspended')AC.resume();}catch(e){}}
+ ['pointerdown','mousedown','touchstart','keydown','click'].forEach(ev=>window.addEventListener(ev,gesture,{capture:true,passive:true}));
+ function ready(){return AC&&unlocked&&!muted}
+ function tone(f,dur,vol,when,type,attack){if(!ready())return;
+  const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(attack||0.015));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(master);o.start(t);o.stop(t+dur+0.05);}
+ const S={
+  click(){tone(1250,.07,.10,0,'sine',.004)},
+  flip(){tone(990,.12,.08,0,'sine',.006)},
+  correct(){tone(880,.45,.22,0,'sine',.012);tone(1318.5,.7,.20,.11,'sine',.012);tone(2637,.35,.035,.11,'sine',.012)},
+  wrong(){tone(330,.22,.20,0,'sine',.03);tone(262,.42,.18,.18,'sine',.03)},
+  bell(){[1568,2093,2637].forEach((f,i)=>tone(f,.9,.06,i*.06,'sine',.005))},
+  fanfare(){[[523.25,0],[659.25,.15],[783.99,.30],[1046.5,.45]].forEach(([f,w],k)=>tone(f,k===3?.9:.32,.18,w,'triangle',.02));
+   tone(1318.5,.9,.05,.45,'sine',.02);tone(523.25,.9,.06,.45,'sine',.03);tone(659.25,.9,.05,.45,'sine',.03)}
+ };
+ function paint(){const b=$('sfxMute');b.textContent=muted?'🔇':'🔊';b.classList.toggle('off',muted);b.title=muted?'Sound off (click to turn on)':'Sound on (click to turn off)'}
+ function setMuted(m){muted=!!m;if(master){try{master.gain.setTargetAtTime(muted?0:MASTER,AC.currentTime,0.02)}catch(e){master.gain.value=muted?0:MASTER}}
+  try{localStorage.setItem(KEY,muted?'1':'0')}catch(e){}paint()}
+ function play(k){try{if(S[k])S[k]()}catch(e){}}
+ function init(){$('sfxMute').addEventListener('click',e=>{e.stopPropagation();gesture();const was=muted;setMuted(!muted);if(was)play('click')});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.id==='sfxMute'||b.dataset.q||b.disabled)return;play('click')},true);paint()}
+ init();
+ return {play,setMuted,isMuted:()=>muted};
+})();
+function sfx(k){SND.play(k)}
+// ---------- snow ----------
+(function(){const s=$('snow');const ch=['❄','❅','❆','•'];for(let i=0;i<26;i++){const f=document.createElement('div');f.className='flake';f.textContent=ch[i%4];
+ f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(10+Math.random()*16)+'px';f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.opacity=(.35+Math.random()*.45).toFixed(2);s.appendChild(f)}
+ let on=true;try{on=localStorage.getItem('ww3u3snow')!=='0'}catch(e){}
+ const b=$('snowBtn');function paint(){document.body.classList.toggle('nosnow',!on);b.classList.toggle('off',!on)}
+ b.onclick=()=>{on=!on;try{localStorage.setItem('ww3u3snow',on?'1':'0')}catch(e){}paint()};paint()})();
+// ---------- helpers ----------
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s,stripArt){
+ s=String(s||'').toLowerCase().replace(/[’‘\u0060´ʼ]/g,"'");
+ s=s.replace(/[.!?,;:"“”]/g,' ').replace(/-/g,' ');
+ s=s.replace(/\bcannot\b/g,'can not').replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/\b(he|she|it|that|what|who|there|where)'s\b/g,'$1 is');
+ s=s.replace(/\s+/g,' ').trim();
+ if(stripArt)s=s.replace(/^(a|an|the) /,'');
+ return s;
+}
+function isRight(inp,answers,stripArt){const n=norm(inp,stripArt);return n.length>0&&answers.some(a=>norm(a,stripArt)===n)}
+function stars(score,total){const r=total?score/total:0;return r>=.9?'⭐⭐⭐':r>=.6?'⭐⭐':'⭐'}
+function finishHTML(score,total,extra){return '<div class="finish"><div class="stars">'+stars(score,total)+'</div><h3>Well done! '+score+' / '+total+'</h3>'+(extra||'')+'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" data-act="again">↺ Play again</button><button class="btn green" data-act="next">Next stage ▶</button></div></div>'}
+function wireFinish(el){const a=el.querySelector('[data-act=again]'),n=el.querySelector('[data-act=next]');if(a)a.onclick=()=>renderStage(cur);if(n)n.onclick=()=>go(cur+1)}
+function stageDone(){done.add(cur);sfx('fanfare');paintNav()}
+function capFirst(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+// ================= DATA =================
+const JOBS=[
+ {e:'🦷',p:'This person looks after your teeth.',a:['dentist']},
+ {e:'🚿🔧',p:'This person repairs water pipes, taps and toilets.',a:['plumber']},
+ {e:'🚗🔧',p:'I need a … because there’s a problem with my car.',a:['mechanic']},
+ {e:'✂️💇',p:'This person cuts people’s hair.',a:['hairdresser']},
+ {e:'🏨🛎️',p:'This person works at the front desk of a hotel and welcomes guests.',a:['receptionist']},
+ {e:'🧮📊',p:'This person works with numbers and financial documents.',a:['accountant']},
+ {e:'📰🎤',p:'This person usually works for a newspaper or a TV station.',a:['journalist','reporter']},
+ {e:'🏥💉',p:'This person works in a hospital and looks after patients.',a:['nurse','doctor']},
+ {e:'🐶🩺',p:'This person is an animal doctor.',a:['vet']},
+ {e:'🍽️📋',p:'In a restaurant, this person brings you the menu.',a:['waiter','waitress']},
+ {e:'📐🏢',p:'This person designs houses and buildings.',a:['architect']},
+ {e:'🛍️🧾',p:'This person helps customers in a shop.',a:['shop assistant','sales assistant']}
+];
+const MEM=[
+ ['factory','a big place where people produce things'],
+ ['salary','money you get regularly for your work (every month)'],
+ ['customer','a person who buys a product or a service'],
+ ['quality','how good a product is'],
+ ['responsible for','it is your duty to take care of something'],
+ ['earn a living','get money for work so you can live'],
+ ['demanding','it needs a lot of time and effort'],
+ ['well-paid','you get a lot of money for this job']
+];
+const PHR=[
+ {ua:'працювати довгі години',h:'w___ l___ h____',a:['work long hours']},
+ {ua:'працювати в команді',h:'w___ i_ a t___',a:['work in a team']},
+ {ua:'працювати з дітьми',h:'w___ w___ c_______',a:['work with children','work with kids']},
+ {ua:'робота на неповний день',h:'a p___-t___ j__',a:['a part-time job','part-time job','a part time job']},
+ {ua:'погано оплачувана робота',h:'a b_____-p___ j__',a:['a badly-paid job','badly-paid job']},
+ {ua:'працювати на компанію',h:'w___ f__ a c______',a:['work for a company']},
+ {ua:'заробляти на життя',h:'e___ a l_____',a:['earn a living','earn your living','earn my living']},
+ {ua:'отримувати гроші (за роботу)',h:'g__ p___',a:['get paid']},
+ {ua:'Наш учитель <b>навчає</b> нас англійської.',en:'Our teacher is t_______ us English.',h:'',a:['teaching'],sent:1},
+ {ua:'Ми <b>вивчаємо</b> історію Європи цього тижня.',en:'This week we are l_______ about the history of Europe.',h:'',a:['learning'],sent:1}
+];
+const MARKERS=[
+ ['always','ps'],['usually','ps'],['often','ps'],['sometimes','ps'],['never','ps'],['every day','ps'],['on Saturdays','ps'],['once a week','ps'],
+ ['now','pc'],['right now','pc'],['at the moment','pc'],['today','pc'],['this week','pc'],['this summer','pc'],['Look!','pc'],['Listen!','pc']
+];
+const FORMS=[
+ {p:'She ____ TV every evening. <i>(watch)</i>',a:['watches']},
+ {p:'He ____ English at school. <i>(study)</i>',a:['studies']},
+ {p:'My dad ____ to work by bus. <i>(go)</i>',a:['goes']},
+ {p:'A mechanic ____ cars. <i>(fix)</i>',a:['fixes']},
+ {p:'Tom ____ football on Saturdays. <i>(play)</i>',a:['plays']},
+ {p:'Maria is ____ coffee. <i>(make)</i>',a:['making']},
+ {p:'Gomez is ____ vegetables. <i>(chop)</i>',a:['chopping']},
+ {p:'The journalist is ____ an article. <i>(write)</i>',a:['writing']},
+ {p:'The kids are ____ in the pool. <i>(swim)</i>',a:['swimming']},
+ {p:'Gina is ____ at the table. <i>(sit)</i>',a:['sitting']},
+ {p:'They are ____ at the party. <i>(dance)</i>',a:['dancing']},
+ {p:'It is ____ dark. <i>(get)</i>',a:['getting']}
+];
+const GIFTS=[
+ {q:'Maria usually ____ coffee in the café.',o:['makes','is making'],a:0},
+ {q:'Look! Maria ____ coffee for a customer.',o:['makes','is making'],a:1},
+ {q:'Sally is a cook. She ____ food every day.',o:['prepares','is preparing'],a:0},
+ {q:'Shh! Adam ____ on the phone right now.',o:['talks','is talking'],a:1},
+ {q:'My mum is a nurse. She always ____ long hours.',o:['works','is working'],a:0},
+ {q:'This summer I ____ at a hotel.',o:['work','am working'],a:1},
+ {q:'The vet ____ sick animals every day.',o:['helps','is helping'],a:0},
+ {q:'Listen! The children ____ a song.',o:['sing','are singing'],a:1},
+ {q:'At the moment the waiters ____ more tables.',o:['bring','are bringing'],a:1},
+ {q:'I ____ what you mean.',o:['understand','am understanding'],a:0},
+ {q:'We never ____ on Sundays.',o:['work','are working'],a:0},
+ {q:'Today Freddie ____ the kids.',o:['looks after','is looking after'],a:1}
+];
+const BUILD=[
+ {t:['does','Maria','work','in a café','works'],a:['does maria work in a café'],end:'?'},
+ {t:['is','Adam','talking','on the phone','now','talk'],a:['is adam talking on the phone now'],end:'?'},
+ {t:['Gina','isn’t','doing','anything','at the moment','don’t'],a:['gina isn’t doing anything at the moment','at the moment gina isn’t doing anything'],end:'.'},
+ {t:['he','doesn’t','work','at the weekend','works'],a:['he doesn’t work at the weekend','at the weekend he doesn’t work'],end:'.'},
+ {t:['what','are','you','doing','now','do'],a:['what are you doing now'],end:'?'},
+ {t:['where','does','your dad','work','is'],a:['where does your dad work'],end:'?'},
+ {t:['they','aren’t','working','today','don’t'],a:['they aren’t working today','today they aren’t working'],end:'.'},
+ {t:['how often','do','you','help','at home','does'],a:['how often do you help at home'],end:'?'}
+];
+const GAPS=[
+ {t:'At the moment I {} (sit) on the beach.',a:[['am sitting']]},
+ {t:'I usually {} (play) with the kids in the morning.',a:[['play']]},
+ {t:'The kids {} (sleep) now.',a:[['are sleeping']]},
+ {t:'My boss {} (not / work) on Sundays.',a:[['doesn’t work']]},
+ {t:'{} your sister {} (work) in a hotel?',a:[['does'],['work']]},
+ {t:'Look! The waiter {} (carry) five plates!',a:[['is carrying']]},
+ {t:'My mum {} (not / cook) today. Dad is cooking.',a:[['isn’t cooking']]},
+ {t:'Freddie {} (love) the water.',a:[['loves']]},
+ {t:'{} Adam {} (look) at his phone now?',a:[['is'],['looking']]},
+ {t:'The hotel {} (open) at 7 a.m. every day.',a:[['opens']]},
+ {t:'We {} (not / understand) this question.',a:[['don’t understand']]},
+ {t:'What time {} your dad usually {} (start) work?',a:[['does'],['start']]}
+];
+const FIX=[
+ {c:['Maria','is working','in a café','every day.'],w:1,fix:'Maria <b>works</b> in a café every day.'},
+ {c:['Look!','The children','play','in the snow.'],w:2,fix:'Look! The children <b>are playing</b> in the snow.'},
+ {c:['My dad','don’t','work','on Saturdays.'],w:1,fix:'My dad <b>doesn’t</b> work on Saturdays.'},
+ {c:['She','is wanting','a new job.'],w:1,fix:'She <b>wants</b> a new job. (want → no -ing!)'},
+ {c:['Do','Adam','talking','on the phone','now?'],w:0,fix:'<b>Is</b> Adam talking on the phone now?'},
+ {c:['I','am not understand','the homework.'],w:1,fix:'I <b>don’t understand</b> the homework.'},
+ {c:['He','usually','go','to work','by bus.'],w:2,fix:'He usually <b>goes</b> to work by bus.'},
+ {c:['Sally','is','makeing','a salad','now.'],w:2,fix:'Sally is <b>making</b> a salad now. (make → making)'}
+];
+const TRANS=[
+ {s:'Tom works in a factory.',n:['Tom doesn’t work in a factory.'],q:['Does Tom work in a factory?']},
+ {s:'Anna is washing the dishes.',n:['Anna isn’t washing the dishes.'],q:['Is Anna washing the dishes?']},
+ {s:'They work long hours.',n:['They don’t work long hours.'],q:['Do they work long hours?']},
+ {s:'You are learning English.',n:['You aren’t learning English.'],q:['Are you learning English?']},
+ {s:'The vet helps sick animals.',n:['The vet doesn’t help sick animals.'],q:['Does the vet help sick animals?']},
+ {s:'Gomez is chopping vegetables.',n:['Gomez isn’t chopping vegetables.'],q:['Is Gomez chopping vegetables?']}
+];
+const SPEED=[
+ {q:'Every morning she ____ the bus.',o:['catches','is catching'],a:0},
+ {q:'Be quiet! The baby ____.',o:['sleeps','is sleeping'],a:1},
+ {q:'I ____ pizza! It’s my favourite.',o:['love','am loving'],a:0},
+ {q:'He ____ his homework right now.',o:['does','is doing'],a:1},
+ {q:'We ____ to school on foot every day.',o:['go','are going'],a:0},
+ {q:'____ your brother like his new job?',o:['Does','Is'],a:0},
+ {q:'Look! It ____!',o:['snows','is snowing'],a:1},
+ {q:'My brother never ____ his room.',o:['tidies','is tidying'],a:0},
+ {q:'This week I ____ at my grandma’s.',o:['stay','am staying'],a:1},
+ {q:'Water ____ at 100°C.',o:['boils','is boiling'],a:0},
+ {q:'What ____ you doing at the moment?',o:['are','do'],a:0},
+ {q:'They ____ English on Mondays and Fridays.',o:['have','are having'],a:0},
+ {q:'I ____ your help, please!',o:['need','am needing'],a:0},
+ {q:'Listen! Somebody ____ the piano.',o:['plays','is playing'],a:1}
+];
+const SPEAK=[
+ {who:'Sally',job:'a cook',je:'👩‍🍳',he:'she',ue:'🍝',u:'cooks pasta in a restaurant',te:'⛷️',t:'is skiing in the mountains',yn:'Is she cooking today?',yna:'No, she isn’t. She’s skiing.'},
+ {who:'Dr Brown',job:'a dentist',je:'🧑‍⚕️',he:'he',ue:'🦷',u:'checks people’s teeth',te:'⛄',t:'is building a snowman',yn:'Does he usually check teeth?',yna:'Yes, he does. But today he isn’t working.'},
+ {who:'Ms Lee',job:'a teacher',je:'👩‍🏫',he:'she',ue:'📚',u:'teaches English',te:'🎄',t:'is decorating a Christmas tree',yn:'Is she teaching today?',yna:'No, she isn’t. She’s decorating a tree.'},
+ {who:'Max',job:'a mechanic',je:'🧑‍🔧',he:'he',ue:'🚗',u:'repairs cars',te:'🎁',t:'is buying presents',yn:'Does he repair bikes?',yna:'No, he doesn’t. He repairs cars.'},
+ {who:'Anna',job:'a farmer',je:'👩‍🌾',he:'she',ue:'🐄',u:'feeds the animals',te:'⛸️',t:'is ice skating',yn:'Is she feeding the animals now?',yna:'No, she isn’t. She’s ice skating.'},
+ {who:'Leo',job:'an astronaut',je:'🧑‍🚀',he:'he',ue:'🚀',u:'works in space',te:'🍪',t:'is baking Christmas cookies',yn:'Does he work in space?',yna:'Yes, he does. But today he’s baking cookies!'}
+];
+const PERSONAL=['What do you usually do after school?','What are you doing right now?','What do your parents do? Where do they work?','Do you help at home? What do you usually do?','What are you learning at school this week?','What are you wearing today?','What do you usually do on New Year’s Eve?','What are you doing this winter holiday?','Which job would you like to do? Why?','Would you like to work with children? With animals?'];
+const BOSS=[
+ {q:'Does Maria work in a café?',o:['Yes, she does.','Yes, she is.','Yes, she works.'],a:0},
+ {q:'Are you listening to me?',o:['Yes, I am.','Yes, I do.','Yes, I listening.'],a:0},
+ {q:'Is your dad working today?',o:['No, he isn’t.','No, he doesn’t.','No, he not.'],a:0},
+ {q:'Do they work long hours?',o:['Yes, they do.','Yes, they are.','Yes, they does.'],a:0},
+ {q:'She ____ coffee. She prefers tea.',o:['doesn’t like','isn’t liking','don’t like'],a:0},
+ {q:'____ he usually ____ at the weekend?',o:['Does … work','Is … working','Do … work'],a:0},
+ {q:'Right now the kids ____ a snowman.',o:['are making','make','are makeing'],a:0},
+ {q:'My sister ____ in a shop this winter.',o:['is working','works','are working'],a:0},
+ {q:'Which marker goes with Present Continuous?',o:['at the moment','every day','usually'],a:0},
+ {q:'How often ____ you ____ your grandma?',o:['do … visit','are … visiting','does … visit'],a:0}
+];
+
+// ================= GENERIC ENGINES =================
+// typed one-by-one
+function typedSeq(el,items,o){
+ let i=0,score=0,answered=false;const order=o.shuffle?shuffle(items):items.slice();
+ function show(){
+  if(i>=order.length){stageDone();el.innerHTML=finishHTML(score,order.length);wireFinish(el);return}
+  answered=false;const it=order[i];window.__item=it;
+  el.innerHTML='<div class="counter"><span>'+(i+1)+' / '+order.length+'</span><span>⭐ '+score+'</span></div><div class="qcard">'+o.prompt(it)+
+   '<div class="hintline" id="hl"></div><input class="typ" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here…"><div class="row" style="justify-content:center;margin-top:14px">'+
+   (o.hint?'<button class="btn ghost" id="hb">💡 Hint</button>':'')+'<button class="btn green" id="cb">✔ Check</button><button class="btn" id="nb" style="display:none">Next ➜</button></div><div class="fb" id="fb"></div></div>';
+  const ti=$('ti');setTimeout(()=>ti.focus(),30);
+  if(o.hint)$('hb').onclick=()=>{$('hl').textContent=o.hint(it)};
+  $('cb').onclick=check;$('nb').onclick=()=>{i++;show()};
+  ti.onkeydown=e=>{if(e.key==='Enter'){answered?$('nb').click():check()}};
+ }
+ function check(){const ti=$('ti');if(answered)return;if(!ti.value.trim()){ti.classList.add('shake');setTimeout(()=>ti.classList.remove('shake'),400);return}
+  answered=true;const it=order[i];const ok=isRight(ti.value,it.a,o.stripArt);
+  ti.classList.add(ok?'ok':'no');ti.readOnly=true;
+  $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=ok?'✔ Correct!'+(norm(ti.value,o.stripArt)!==norm(it.a[0],o.stripArt)?' <span class="ans">'+esc(it.a[0])+'</span> is also fine.':''):'✘ The answer is: <span class="ans">'+esc(it.a[0])+'</span>';
+  if(ok)score++;sfx(ok?'correct':'wrong');$('cb').style.display='none';if($('hb'))$('hb').style.display='none';$('nb').style.display='';$('nb').focus();
+ }
+ show();
+}
+// multiple choice one-by-one (used by speed round / boss use own)
+// ================= STAGES =================
+const STAGES=[
+ {t:'Start',e:'🎄',min:0,instr:'',r:renderStart},
+ {t:'Who am I?',e:'🧑‍🔧',min:4,kind:'typed: picture + clue → job',instr:'Read the clue and <b>type the job</b>. 💡 Hint shows the first letter.',r:el=>typedSeq(el,JOBS,{shuffle:true,stripArt:true,hint:it=>it.a[0].split(' ').map(w=>w[0]+' _'.repeat(w.length-1)).join('   '),prompt:it=>'<div class="big">'+it.e+'</div><div class="prompt">'+esc(it.p)+'</div>'})},
+ {t:'Snow Memory',e:'🃏',min:4,kind:'memory cards: word ↔ meaning',instr:'Flip two cards. Find a <b>word</b> and its <b>meaning</b> (Reading 3.4 words). Say the word aloud!',r:renderMemory},
+ {t:'Work Phrases',e:'💼',min:4,kind:'typed: Ukrainian → phrase',instr:'Translate. <b>Type</b> the English phrase. The letters help you.',r:el=>typedSeq(el,PHR,{stripArt:false,prompt:it=>it.sent?'<div class="ua" style="font-size:22px">'+it.ua+'</div><div class="prompt">'+esc(it.en)+'</div><div style="color:#8592a6;font-size:18px">Type the missing word: <b>learn</b> or <b>teach</b> + -ing</div>':'<div class="big">💼</div><div class="ua">'+esc(it.ua)+'</div><div class="hintline">'+esc(it.h)+'</div>'})},
+ {t:'Rule Card',e:'📘',min:4,kind:'rule card (teacher explains)',instr:'Compare the two tenses. Read the examples aloud.',r:renderRules},
+ {t:'Marker Sort',e:'🧺',min:3,kind:'click-to-sort into two baskets',instr:'Click a word, then click the right basket.',r:renderSort},
+ {t:'Verb Factory',e:'🏭',min:3,kind:'typed: -s / -ing forms',instr:'<b>Type</b> the correct form of the verb in brackets.',r:el=>typedSeq(el,FORMS,{shuffle:true,prompt:it=>'<div class="big">🏭</div><div class="prompt">'+it.p+'</div>'})},
+ {t:'Gift Quiz',e:'🎁',min:4,kind:'open gifts: choose the tense',instr:'Open a gift 🎁 and choose the correct form. Look for the <b>marker</b>!',r:renderGifts},
+ {t:'Sentence Builder',e:'🧱',min:4,kind:'word tiles: questions & negatives',instr:'Click the tiles to build the sentence. <b>One tile is extra</b> – don’t use it!',r:renderBuilder},
+ {t:'Brackets Challenge',e:'✍️',min:5,kind:'typed gap-fill (verb in brackets)',instr:'<b>Type</b> the verbs in the correct form. Look for the marker! Then press Check.',r:renderGaps},
+ {t:'Fix the Mistake',e:'🔍',min:3,kind:'click the mistake',instr:'Every sentence has <b>one mistake</b>. Click it!',r:renderFix},
+ {t:'Transformer',e:'🔄',min:4,kind:'typed: make − and ?',instr:'<b>Type</b> the negative (−) and the question (?).',r:renderTrans},
+ {t:'Speed Round',e:'⏱️',min:2,kind:'timed quick choice',instr:'60 seconds! Choose fast. ⏱ can switch the timer off.',r:renderSpeed},
+ {t:'Speaking',e:'🗣️',min:3,kind:'speaking: picture prompts + personal questions',instr:'Ask: <b>What does … usually do?</b> &nbsp; <b>What is … doing today?</b> Then press Show.',r:renderSpeak},
+ {t:'Decorate the Tree',e:'⭐',min:3,kind:'final boss: short answers & forms',instr:'Every correct answer puts a decoration on the tree. Wrong answers come back at the end!',r:renderBoss}
+];
+let cur=0;const done=new Set();
+function paintNav(){
+ $('nav').innerHTML=STAGES.map((s,i)=>'<button data-i="'+i+'" class="'+(i===cur?'cur ':'')+(done.has(i)?'done':'')+'">'+(i?i+'. ':'')+s.e+' '+s.t+(s.min?' · '+s.min+'′':'')+'</button>').join('');
+ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ const c=$('nav').querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'});
+ const tot=STAGES.reduce((a,s)=>a+s.min,0),before=STAGES.slice(0,cur).reduce((a,s)=>a+s.min,0);
+ $('progbar').style.width=(100*before/tot)+'%';
+ $('finfo').textContent=cur?('Stage '+cur+' / '+(STAGES.length-1)+' · about '+before+'–'+(before+STAGES[cur].min)+' min of '+tot):('Lesson plan · '+tot+' minutes');
+ $('prevBtn').disabled=cur===0;$('nextBtn').disabled=cur===STAGES.length-1;
+}
+function renderStage(i){
+ const s=STAGES[i];const m=$('main');
+ if(i===0){m.innerHTML='<div class="stage" id="sbody"></div>';s.r($('sbody'));paintNav();return}
+ m.innerHTML='<div class="stage"><div class="shead"><h2>'+s.e+' '+s.t+'</h2><span class="min">≈ '+s.min+' min</span><button class="reset" id="rst">↺ Reset</button></div><p class="instr">'+s.instr+'</p><div id="sbody"></div></div>';
+ $('rst').onclick=()=>renderStage(cur);
+ s.r($('sbody'));paintNav();
+}
+function go(i){if(i<0||i>=STAGES.length)return;stopTimers();cur=i;renderStage(i);window.scrollTo(0,0)}
+$('prevBtn').onclick=()=>go(cur-1);$('nextBtn').onclick=()=>go(cur+1);
+let timers=[];function stopTimers(){timers.forEach(t=>clearInterval(t));timers=[]}
+
+// ---------- start ----------
+function renderStart(el){
+ const tot=STAGES.reduce((a,s)=>a+s.min,0);
+ el.innerHTML='<div class="start"><div class="stickers">❄️🎄🎁⛄⭐</div><h1>Work: Present Simple <span style="color:#8592a6">vs</span> Present Continuous</h1><p class="instr">Wider World 3 · Unit 3 · Winter practice · '+tot+' minutes</p>'+
+ '<div class="plan">'+STAGES.slice(1).map((s,k)=>'<div data-i="'+(k+1)+'"><b>'+(k+1)+'. '+s.e+' '+s.t+'</b> · '+s.min+'′<br><span style="color:#7a879a;font-size:15px">'+s.kind+'</span></div>').join('')+'</div>'+
+ '<button class="btn gold" id="startBtn" style="font-size:26px;padding:14px 34px">Start the lesson ▶</button></div>';
+ el.querySelectorAll('.plan div').forEach(d=>d.onclick=()=>go(+d.dataset.i));
+ $('startBtn').onclick=()=>{sfx('bell');go(1)};
+}
+// ---------- memory ----------
+function renderMemory(el){
+ const cards=shuffle(MEM.flatMap((p,k)=>[{k,txt:p[0],def:0},{k,txt:p[1],def:1}]));
+ let open=[],got=0,moves=0,lock=false;
+ el.innerHTML='<div class="counter"><span id="mv">Moves: 0</span><span id="mg">Pairs: 0 / '+MEM.length+'</span></div><div class="mem" id="mem"></div><div class="fb" id="fb"></div>';
+ const g=$('mem');
+ cards.forEach((c,idx)=>{const b=document.createElement('button');b.className='mcard';b.textContent='❄️';b.dataset.idx=idx;b.dataset.k=c.k;b.dataset.q=1;
+  b.onclick=()=>{if(lock||b.classList.contains('open')||b.classList.contains('got'))return;sfx('flip');b.classList.add('open');if(c.def)b.classList.add('def');b.textContent=c.txt;open.push([b,c]);
+   if(open.length===2){moves++;$('mv').textContent='Moves: '+moves;const [[b1,c1],[b2,c2]]=open;
+    if(c1.k===c2.k){b1.classList.add('got');b2.classList.add('got');open=[];got++;$('mg').textContent='Pairs: '+got+' / '+MEM.length;sfx('correct');$('fb').className='fb ok';$('fb').textContent='✔ '+MEM[c1.k][0]+' = '+MEM[c1.k][1];
+     if(got===MEM.length){setTimeout(()=>{stageDone();el.innerHTML=finishHTML(MEM.length,MEM.length,'<p class="instr">Moves: '+moves+'</p>');wireFinish(el)},900)}}
+    else{lock=true;sfx('wrong');setTimeout(()=>{[b1,b2].forEach(x=>{x.classList.remove('open','def');x.textContent='❄️'});open=[];lock=false},1100)}}};
+  g.appendChild(b)});
+}
+// ---------- rules ----------
+function renderRules(el){
+ el.innerHTML='<div class="rules">'+
+ '<div class="rcol ps"><h3>🎄 Present Simple</h3><div class="use">habits, routines, things that are <b>always</b> true<br><i>I usually <b class="k">help</b> with breakfast.</i></div>'+
+ '<div class="mk"><span>always</span><span>usually</span><span>often</span><span>sometimes</span><span>never</span><span>every day</span><span>on Saturdays</span><span>once a week</span></div>'+
+ '<table class="ft"><tr><td>+</td><td>I / you / we / they <b class="k">work</b><br>he / she / it <b class="k">works</b></td></tr><tr><td>−</td><td>I / you / we / they <b class="k">don’t work</b><br>he / she / it <b class="k">doesn’t work</b></td></tr><tr><td>?</td><td><b class="k">Do</b> you <b class="k">work</b>? – Yes, I <b class="k">do</b>. / No, I <b class="k">don’t</b>.<br><b class="k">Does</b> she <b class="k">work</b>? – Yes, she <b class="k">does</b>. / No, she <b class="k">doesn’t</b>.</td></tr></table></div>'+
+ '<div class="rcol pc"><h3>⛄ Present Continuous</h3><div class="use">actions happening <b>now</b> or for a short time (temporary)<br><i>Our town <b class="k">is organising</b> an arts festival this summer.</i></div>'+
+ '<div class="mk"><span>now</span><span>right now</span><span>at the moment</span><span>today</span><span>this week</span><span>this summer</span><span>Look!</span><span>Listen!</span></div>'+
+ '<table class="ft"><tr><td>+</td><td>I <b class="k">am (’m) working</b><br>he / she / it <b class="k">is (’s) working</b><br>you / we / they <b class="k">are (’re) working</b></td></tr><tr><td>−</td><td>I <b class="k">’m not working</b> · she <b class="k">isn’t working</b> · they <b class="k">aren’t working</b></td></tr><tr><td>?</td><td><b class="k">Is</b> she <b class="k">working</b>? – Yes, she <b class="k">is</b>. / No, she <b class="k">isn’t</b>.<br><b class="k">Are</b> they <b class="k">working</b>? – Yes, they <b class="k">are</b>. / No, they <b class="k">aren’t</b>.</td></tr></table></div></div>'+
+ '<div class="rnote"><div class="spell"><h4>✏️ Spelling: -s and -ing</h4>work → work<b>s</b> · watch → watch<b>es</b> · go → go<b>es</b> · study → stud<b>ies</b><br>work → work<b>ing</b> · make → mak<b>ing</b> (no -e) · chop → chop<b>ping</b> (double letter)</div>'+
+ '<div class="watch"><h4>⚠️ Watch out!</h4>These verbs are <b>not</b> used in Present Continuous:<br><b>believe, hate, know, like, love, mean, need, prefer, understand, want</b><br><i>I <b>like</b> it now.</i> ✔ &nbsp; <s>I’m liking it now.</s> ✘</div></div>'+
+ '<div class="center" style="margin-top:16px"><button class="btn green" id="rgo">Got it! Next ▶</button></div>';
+ $('rgo').onclick=()=>{done.add(cur);go(cur+1)};
+}
+// ---------- sort ----------
+function renderSort(el){
+ const items=shuffle(MARKERS);let sel=null,score=0,left=items.length;
+ el.innerHTML='<div class="counter"><span id="lf">Left: '+left+'</span><span id="sc">⭐ 0</span></div><div class="chips" id="chips"></div><div class="baskets"><div class="basket ps" data-b="ps"><h3>🎄 Present Simple</h3><div class="in" id="in_ps"></div></div><div class="basket pc" data-b="pc"><h3>⛄ Present Continuous</h3><div class="in" id="in_pc"></div></div></div><div class="fb" id="fb"></div>';
+ items.forEach(([w,k])=>{const c=document.createElement('button');c.className='chip';c.textContent=w;c.dataset.k=k;c.onclick=()=>{el.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c};$('chips').appendChild(c)});
+ el.querySelectorAll('.basket').forEach(b=>{b.dataset.q=1;b.onclick=()=>{if(!sel)return;const k=sel.dataset.k,ok=b.dataset.b===k;const s=document.createElement('span');s.textContent=sel.textContent;if(!ok)s.className='w';$('in_'+k).appendChild(s);
+  $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=ok?'✔ Yes! <b>'+esc(sel.textContent)+'</b>':'✘ <b>'+esc(sel.textContent)+'</b> → '+(k==='ps'?'Present Simple':'Present Continuous');
+  if(ok)score++;sfx(ok?'correct':'wrong');sel.remove();sel=null;left--;$('lf').textContent='Left: '+left;$('sc').textContent='⭐ '+score;
+  if(!left)setTimeout(()=>{stageDone();el.innerHTML=finishHTML(score,items.length);wireFinish(el)},900)}});
+}
+// ---------- gifts ----------
+function renderGifts(el){
+ const st=GIFTS.map(()=>null);let score=0,curG=-1;
+ el.innerHTML='<div class="counter"><span id="gl">Opened: 0 / '+GIFTS.length+'</span><span id="gs">⭐ 0</span></div><div class="gifts" id="gifts"></div><div class="qcard" id="gq"><div class="prompt" style="color:#8592a6">Click a gift! 🎁</div></div>';
+ function paint(){$('gifts').innerHTML=GIFTS.map((g,i)=>'<button class="gift '+(st[i]===true?'okc':st[i]===false?'noc':'')+(i===curG?' cur':'')+'" data-i="'+i+'"><span>'+(i+1)+'</span>'+(st[i]===null?'🎁':st[i]?'⭐':'❄️')+'</button>').join('');
+  $('gifts').querySelectorAll('.gift').forEach(b=>b.onclick=()=>open(+b.dataset.i))}
+ function open(i){if(st[i]!==null)return;curG=i;paint();const g=GIFTS[i];
+  $('gq').innerHTML='<div class="prompt">'+(i+1)+'. '+esc(g.q).replace('____','<u>&nbsp;?&nbsp;</u>')+'</div><div class="opts">'+g.o.map((o,k)=>'<button class="opt" data-q="1" data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  $('gq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st[i]!==null)return;const ok=+b.dataset.k===g.a;st[i]=ok;if(ok)score++;
+   b.classList.add(ok?'okc':'noc');$('gq').querySelectorAll('.opt')[g.a].classList.add('okc');sfx(ok?'correct':'wrong');
+   $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=(ok?'✔ ':'✘ ')+esc(g.q.replace('____',g.o[g.a]));curG=-1;paint();
+   const n=st.filter(x=>x!==null).length;$('gl').textContent='Opened: '+n+' / '+GIFTS.length;$('gs').textContent='⭐ '+score;
+   if(n===GIFTS.length)setTimeout(()=>{stageDone();el.innerHTML=finishHTML(score,GIFTS.length);wireFinish(el)},1300)})}
+ paint();
+}
+// ---------- builder ----------
+function renderBuilder(el){
+ let i=0,score=0;const order=shuffle(BUILD);
+ function show(){if(i>=order.length){stageDone();el.innerHTML=finishHTML(score,order.length);wireFinish(el);return}
+  const it=order[i];window.__item=it;const tiles=shuffle(it.t.map((w,k)=>({w,k})));let line=[],answered=false;
+  el.innerHTML='<div class="counter"><span>'+(i+1)+' / '+order.length+'</span><span>⭐ '+score+'</span></div><div class="line" id="line"></div><div class="tiles" id="tiles"></div><div class="row" style="justify-content:center"><button class="btn ghost" id="clr">⌫ Clear</button><button class="btn green" id="cb">✔ Check</button><button class="btn" id="nb" style="display:none">Next ➜</button></div><div class="fb center" id="fb"></div>';
+  function paint(){$('line').innerHTML=line.length?line.map((t,j)=>'<button class="tile" data-j="'+j+'">'+esc(j===0?capFirst(t.w):t.w)+'</button>').join('')+'<b>'+it.end+'</b>':'<span style="color:#9fb0c4">click the tiles…</span>';
+   $('tiles').innerHTML=tiles.map((t,j)=>'<button class="tile'+(line.includes(t)?' used':'')+'" data-j="'+j+'">'+esc(t.w)+'</button>').join('');
+   $('tiles').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(answered)return;const t=tiles[+b.dataset.j];if(!line.includes(t)){line.push(t);paint()}});
+   $('line').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(answered)return;line.splice(+b.dataset.j,1);paint()})}
+  paint();
+  $('clr').onclick=()=>{if(!answered){line=[];paint()}};
+  $('cb').onclick=()=>{if(answered||!line.length)return;answered=true;const s=line.map(t=>t.w).join(' ');const ok=isRight(s,it.a);if(ok)score++;sfx(ok?'correct':'wrong');
+   $('line').classList.add(ok?'okc':'noc');   $('fb').className='fb center '+(ok?'ok':'no');$('fb').innerHTML=(ok?'✔ Great! ':'✘ Correct: ')+'<span class="ans">'+esc(capFirst(fixCase(it)))+esc(it.end)+'</span>';
+   $('cb').style.display='none';$('clr').style.display='none';$('nb').style.display=''};
+  $('nb').onclick=()=>{i++;show()};
+ }
+ show();
+}
+function fixCase(it){ // rebuild the first accepted answer from the original tiles so names keep capitals
+ let rest=it.a[0],out=[];const tl=it.t.slice().sort((a,b)=>b.length-a.length);
+ while(rest.length){const t=tl.find(x=>rest.startsWith(x.toLowerCase()+' ')||rest===x.toLowerCase());if(!t){out.push(rest);break}out.push(t);rest=rest.slice(t.length).trim()}
+ return out.join(' ')}
+// ---------- gap fill ----------
+function renderGaps(el){
+ let checked=false;
+ el.innerHTML='<div class="gaps" id="gaps"></div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn green" id="cb">✔ Check</button><button class="btn" id="nb" style="display:none">Finish ▶</button></div><div class="fb center" id="fb"></div>';
+ $('gaps').innerHTML=GAPS.map((g,i)=>{let k=0;return '<div class="gline"><span class="n">'+(i+1)+'</span>'+esc(g.t).replace(/\{\}/g,()=>'<input class="gap" data-i="'+i+'" data-k="'+(k++)+'" autocomplete="off" autocapitalize="off" spellcheck="false">')+'<span class="sol" id="sol'+i+'"></span></div>'}).join('');
+ const ins=[...el.querySelectorAll('input.gap')];
+ ins.forEach((x,j)=>x.onkeydown=e=>{if(e.key==='Enter'){if(ins[j+1])ins[j+1].focus();else $('cb').click()}});
+ $('cb').onclick=()=>{if(checked)return;checked=true;let score=0;
+  GAPS.forEach((g,i)=>{const my=ins.filter(x=>+x.dataset.i===i);const ok=my.every(x=>isRight(x.value,g.a[+x.dataset.k]));
+   my.forEach(x=>{x.classList.add(isRight(x.value,g.a[+x.dataset.k])?'ok':'no');x.readOnly=true});
+   if(ok)score++;else{let k=0;$('sol'+i).innerHTML='→ '+esc(g.t.replace(/\{\}/g,()=>'⟨'+g.a[k++][0]+'⟩')).replace(/⟨/g,'<b>').replace(/⟩/g,'</b>').replace(/\s*\([^)]*\)/,'')}});
+  sfx(score>=GAPS.length*.7?'correct':'wrong');$('fb').className='fb center '+(score===GAPS.length?'ok':'no');$('fb').innerHTML='⭐ '+score+' / '+GAPS.length+(score<GAPS.length?' – look at the red corrections.':' – perfect!');
+  $('cb').style.display='none';$('nb').style.display='';$('nb').onclick=()=>{stageDone();el.innerHTML=finishHTML(score,GAPS.length);wireFinish(el)}};
+}
+// ---------- fix the mistake ----------
+function renderFix(el){
+ let i=0,score=0;const order=shuffle(FIX);
+ function show(){if(i>=order.length){stageDone();el.innerHTML=finishHTML(score,order.length);wireFinish(el);return}
+  const it=order[i];window.__item=it;let answered=false;
+  el.innerHTML='<div class="counter"><span>'+(i+1)+' / '+order.length+'</span><span>⭐ '+score+'</span></div><div class="qcard"><div class="big">🔍</div><div class="chunks" id="ch">'+it.c.map((c,k)=>'<button class="chunk" data-q="1" data-k="'+k+'">'+esc(c)+'</button>').join('')+'</div><div class="fb" id="fb"></div><button class="btn" id="nb" style="display:none;margin-top:10px">Next ➜</button></div>';
+  $('ch').querySelectorAll('.chunk').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=+b.dataset.k===it.w;if(ok)score++;
+   b.classList.add(ok?'okc':'noc');$('ch').querySelectorAll('.chunk')[it.w].classList.add(ok?'okc':'noc');if(!ok)$('ch').querySelectorAll('.chunk')[it.w].style.outline='4px solid #e7a613';
+   sfx(ok?'correct':'wrong');$('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=(ok?'✔ Yes! ':'✘ The mistake is “'+esc(it.c[it.w])+'”. ')+'<br><span class="ans">'+it.fix+'</span>';$('nb').style.display=''});
+  $('nb').onclick=()=>{i++;show()};
+ }
+ show();
+}
+// ---------- transform ----------
+function renderTrans(el){
+ let i=0,score=0;const total=TRANS.length*2;
+ function show(){if(i>=TRANS.length){stageDone();el.innerHTML=finishHTML(score,total);wireFinish(el);return}
+  const it=TRANS[i];let answered=false;
+  el.innerHTML='<div class="counter"><span>'+(i+1)+' / '+TRANS.length+'</span><span>⭐ '+score+' / '+total+'</span></div><div class="qcard"><div class="prompt">✅ '+esc(it.s)+'</div><div class="tf"><div class="lab" style="color:#C0392B">−</div><input class="typ" id="tn" autocomplete="off" spellcheck="false" placeholder="negative…"><div class="sol" id="sn"></div><div class="lab" style="color:#1878AA">?</div><input class="typ" id="tq" autocomplete="off" spellcheck="false" placeholder="question…"><div class="sol" id="sq"></div></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn green" id="cb">✔ Check</button><button class="btn" id="nb" style="display:none">Next ➜</button></div><div class="fb" id="fb"></div></div>';
+  setTimeout(()=>$('tn').focus(),30);
+  $('tn').onkeydown=e=>{if(e.key==='Enter')$('tq').focus()};$('tq').onkeydown=e=>{if(e.key==='Enter'){answered?$('nb').click():$('cb').click()}};
+  $('cb').onclick=()=>{if(answered)return;if(!$('tn').value.trim()||!$('tq').value.trim()){($('tn').value.trim()?$('tq'):$('tn')).focus();return}answered=true;
+   const okN=isRight($('tn').value,it.n),okQ=isRight($('tq').value,it.q);score+=okN+okQ;
+   $('tn').classList.add(okN?'ok':'no');$('tq').classList.add(okQ?'ok':'no');$('tn').readOnly=$('tq').readOnly=true;
+   if(!okN)$('sn').textContent='→ '+it.n[0];if(!okQ)$('sq').textContent='→ '+it.q[0];
+   sfx(okN&&okQ?'correct':'wrong');$('fb').className='fb '+(okN&&okQ?'ok':'no');$('fb').textContent=okN&&okQ?'✔ Both correct!':(okN||okQ?'Almost! Look at the red line.':'✘ Look at the corrections.');
+   $('cb').style.display='none';$('nb').style.display='';$('nb').focus()};
+  $('nb').onclick=()=>{i++;show()};
+ }
+ show();
+}
+// ---------- speed ----------
+let speedTimerOn=true;
+function renderSpeed(el){
+ el.innerHTML='<div class="center"><div class="big">⏱️❄️</div><p class="instr">'+SPEED.length+' sentences. Read the sentence aloud and choose!</p><div class="row" style="justify-content:center"><button class="btn ghost" id="tt">⏱ Timer: '+(speedTimerOn?'ON (60 s)':'OFF')+'</button><button class="btn gold" id="go">Start ▶</button></div></div>';
+ $('tt').onclick=()=>{speedTimerOn=!speedTimerOn;$('tt').textContent='⏱ Timer: '+(speedTimerOn?'ON (60 s)':'OFF')};
+ $('go').onclick=()=>run();
+ function run(){const order=shuffle(SPEED);let i=0,score=0,t=60,over=false,lock=false;const log=[];
+  el.innerHTML='<div class="counter"><span id="sc">⭐ 0</span><span class="timer" id="tm">'+(speedTimerOn?'60':'∞')+'</span><span id="nn">1 / '+order.length+'</span></div><div class="qcard"><div class="speedq" id="sq"></div><div class="opts" id="so"></div><div class="fb" id="fb"></div></div>';
+  if(speedTimerOn){const id=setInterval(()=>{t--;$('tm').textContent=t;if(t<=10)$('tm').classList.add('low');if(t<=0){clearInterval(id);end()}},1000);timers.push(id)}
+  function q(){if(i>=order.length){end();return}const it=order[i];window.__item=it;lock=false;$('nn').textContent=(i+1)+' / '+order.length;
+   $('sq').innerHTML=esc(it.q).replace('____','<u>&nbsp;?&nbsp;</u>');$('so').innerHTML=it.o.map((o,k)=>'<button class="opt" data-q="1" data-k="'+k+'">'+esc(o)+'</button>').join('');$('fb').textContent='';
+   $('so').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock||over)return;lock=true;const ok=+b.dataset.k===it.a;if(ok)score++;log.push({it,ok});b.classList.add(ok?'okc':'noc');$('so').querySelectorAll('.opt')[it.a].classList.add('okc');
+    sfx(ok?'correct':'wrong');$('sc').textContent='⭐ '+score;$('fb').className='fb '+(ok?'ok':'no');$('fb').textContent=(ok?'✔ ':'✘ ')+it.q.replace('____',it.o[it.a]);setTimeout(()=>{i++;q()},ok?700:1500)})}
+  function end(){if(over)return;over=true;stopTimers();stageDone();const bad=log.filter(x=>!x.ok);
+   el.innerHTML=finishHTML(score,order.length,'<p class="instr">Answered: '+log.length+' / '+order.length+'</p>'+(bad.length?'<div style="text-align:left;max-width:700px;margin:0 auto;font-size:20px">Check again:<ul>'+bad.map(x=>'<li>'+esc(x.it.q.replace('____',x.it.o[x.it.a]))+'</li>').join('')+'</ul></div>':''));wireFinish(el)}
+  q()}
+}
+// ---------- speaking ----------
+function renderSpeak(el){
+ let i=0;
+ function show(){const s=SPEAK[i];const He=capFirst(s.he);
+  el.innerHTML='<div class="counter"><span>Card '+(i+1)+' / '+SPEAK.length+'</span><span></span></div><div class="qcard"><div class="big">'+s.je+'</div><div class="prompt">'+s.who+' is '+s.job+'.</div>'+
+  '<div class="spk"><div class="box u"><h4>🗓️ usually</h4><div class="e">'+s.ue+'</div></div><div class="box t"><h4>❄️ today</h4><div class="e">'+s.te+'</div></div></div>'+
+  '<div style="font-size:22px">❓ What does '+s.who+' usually do? &nbsp; What is '+s.he+' doing today?<br>❓ '+esc(s.yn)+'</div>'+
+  '<div id="md"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="pv">◀</button><button class="btn gold" id="sh">👀 Show</button><button class="btn ghost" id="nx">▶</button></div></div>'+
+  '<h3 style="margin:22px 0 8px">💬 Questions for you</h3><ol class="qs" id="qs">'+PERSONAL.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>';
+  $('sh').onclick=()=>{$('md').innerHTML='<div class="model">'+He+' usually <b>'+esc(s.u)+'</b>.<br>Today '+s.he+' <b>'+esc(s.t)+'</b>.<br>'+esc(s.yn)+' – <b>'+esc(s.yna)+'</b></div>';sfx('bell')};
+  $('pv').onclick=()=>{i=(i+SPEAK.length-1)%SPEAK.length;show()};$('nx').onclick=()=>{if(i===SPEAK.length-1)done.add(cur),paintNav();i=(i+1)%SPEAK.length;show()};
+  $('qs').querySelectorAll('li').forEach(li=>li.onclick=()=>li.classList.toggle('asked'));
+ }
+ show();
+}
+// ---------- boss: tree ----------
+function treeSVG(n,star){const P=[[150,95],[125,140],[175,150],[100,195],[150,200],[200,190],[85,250],[130,255],[175,258],[220,248]];const C=['#e25058','#e7a613','#1878AA','#78468C','#e68228','#2e9d5b','#e25058','#1878AA','#e7a613','#78468C'];
+ return '<svg viewBox="0 0 300 330" width="100%" style="max-width:300px"><rect x="135" y="285" width="30" height="35" rx="4" fill="#8a5a33"/><polygon points="150,40 60,150 100,150 40,230 90,230 30,290 270,290 210,230 260,230 200,150 240,150" fill="#2f8f5b"/><polygon points="150,40 60,150 100,150 40,230 90,230 30,290 150,290" fill="#277a4d" opacity=".5"/>'+
+ P.map((p,k)=>'<circle class="orn" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k<n?13:7)+'" fill="'+(k<n?C[k]:'#cfe6d7')+'" stroke="#fff" stroke-width="'+(k<n?3:1)+'"/>').join('')+
+ '<text x="150" y="48" font-size="'+(star?52:34)+'" text-anchor="middle" opacity="'+(star?1:.25)+'">⭐</text></svg>'}
+function renderBoss(el){
+ let queue=shuffle(BOSS.map((b,k)=>k)),lit=0,tries=0,first=0;const firstTry=new Set();
+ el.innerHTML='<div class="boss"><div id="tree"></div><div><div class="counter"><span id="bl">Decorations: 0 / '+BOSS.length+'</span><span id="bt"></span></div><div class="qcard" id="bq"></div></div></div>';
+ function paint(){$('tree').innerHTML=treeSVG(lit,lit===BOSS.length)}
+ function q(){paint();if(!queue.length){stageDone();sfx('bell');$('bq').innerHTML=finishHTML(first,BOSS.length,'<p class="instr">🎄 The tree is ready! Correct the first time: '+first+' / '+BOSS.length+'</p>');wireFinish($('bq'));return}
+  const k=queue[0],it=BOSS[k];window.__item=it;const ord=shuffle(it.o.map((o,j)=>j));let lock=false;
+  $('bq').innerHTML='<div class="prompt">'+esc(it.q).replace(/____/g,'<u>&nbsp;?&nbsp;</u>')+'</div><div class="opts">'+ord.map(j=>'<button class="opt" data-q="1" data-j="'+j+'">'+esc(it.o[j])+'</button>').join('')+'</div><div class="fb" id="fb"></div>';
+  $('bq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=+b.dataset.j===it.a;b.classList.add(ok?'okc':'noc');
+   $('bq').querySelector('.opt[data-j="'+it.a+'"]').classList.add('okc');queue.shift();
+   if(ok){lit++;if(!firstTry.has(k))first++;sfx('correct')}else{firstTry.add(k);queue.push(k);sfx('wrong')}
+   $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=ok?'✔ A new decoration! 🎉':'✘ Correct: <span class="ans">'+esc(it.o[it.a])+'</span> – this one comes back later.';
+   $('bl').textContent='Decorations: '+lit+' / '+BOSS.length;paint();setTimeout(q,ok?900:1900)})}
+ q();
+}
+// ---------- go ----------
+renderStage(0);
+</script>
+</body>
+</html>
