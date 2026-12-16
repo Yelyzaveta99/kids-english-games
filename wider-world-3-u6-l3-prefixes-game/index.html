@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youth Court: Negative Prefixes · MovaLand</title>
+<style>
+:root{--ink:#1f2533;--wood:#7a4b2a;--wood2:#5b3419;--paper:#fbf4e4;--paper2:#f1e3c6;--red:#b8322a;--navy:#1b2a4a;--navy2:#263a63;--gold:#d9a441;--green:#2e8b57;--purple:#6b4a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Segoe UI',Poppins,system-ui,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 30% 15%,#2e4370 0%,var(--navy) 60%,#0e1730 100%);overflow:hidden}
+#app{height:100vh;display:flex;flex-direction:column}
+header{height:54px;flex:0 0 54px;display:flex;align-items:center;gap:14px;padding:0 16px;background:rgba(0,0,0,.32);border-bottom:3px solid rgba(217,164,65,.45)}
+.logo{font-weight:800;font-size:21px;letter-spacing:.5px;color:#fff}
+.logo span{color:var(--gold)}
+.htitle{flex:1;text-align:center;color:#fbf4e4;font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{color:#fff;font-weight:700;font-size:17px;background:rgba(255,255,255,.12);padding:5px 13px;border-radius:20px;white-space:nowrap}
+.btn{font-family:inherit;font-weight:700;border:0;border-radius:12px;cursor:pointer;font-size:18px;padding:10px 22px;transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#2a1d05}
+.btn.red{background:var(--red);color:#fff}
+.btn.dark{background:var(--navy2);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.13);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 340px;gap:14px;padding:12px 14px}
+.file{position:relative;background:linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:18px 28px;display:flex;flex-direction:column;min-height:0;overflow:auto;border-top:8px solid var(--wood)}
+.file:after{content:'⚖️';position:absolute;right:18px;bottom:4px;font-size:120px;opacity:.06;pointer-events:none}
+.chap{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.chap h2{font-size:26px;color:var(--wood2)}
+.chap .num{background:var(--wood);color:#fff;font-size:15px;font-weight:700;padding:4px 11px;border-radius:6px;letter-spacing:1px}
+.dots{display:flex;gap:7px;margin:4px 0 10px;flex-wrap:wrap}
+.dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--wood);background:transparent}
+.dot.ok{background:var(--green);border-color:var(--green)}
+.dot.half{background:var(--gold);border-color:#a87a1f}
+.dot.miss{background:#b3a58a;border-color:#b3a58a}
+.dot.now{box-shadow:0 0 0 3px rgba(184,50,42,.35)}
+.task{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}
+.kind{font-size:15px;font-weight:700;letter-spacing:1.5px;color:var(--red);text-transform:uppercase}
+.instr{font-size:19px;color:#5a4520}
+.q{font-size:30px;font-weight:600;line-height:1.35}
+.q.sent{font-size:28px}
+.gap{display:inline-block;min-width:150px;border-bottom:4px solid var(--ink);text-align:center;color:var(--green);font-weight:700;padding:0 6px}
+.q .pref{color:var(--red)}
+.base{display:inline-block;background:#fff;border:3px solid var(--wood);border-radius:12px;padding:6px 20px;font-size:34px;font-weight:700}
+.arrow{font-size:32px;color:var(--wood);margin:0 14px}
+.bracket{color:#6b5428;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt{background:#fffaf0;border:3px solid var(--wood2);border-radius:14px;padding:14px 10px;font-size:28px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.opts.three .opt{font-size:25px}
+.opt:hover:not(:disabled){background:#fff;transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt.right{background:#d8f2df;border-color:var(--green)}
+.opt.wrong{background:#f6d3cf;border-color:var(--red);opacity:.75;text-decoration:line-through}
+.typerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hint{font-size:26px;letter-spacing:5px;font-weight:700;color:#5a4520;font-family:'Courier New',monospace}
+input.ans{flex:1;min-width:220px;font-size:27px;font-family:inherit;padding:10px 14px;border:3px solid var(--wood2);border-radius:10px;background:#fffdf6;color:var(--ink);outline:none}
+input.ans:focus{box-shadow:0 0 0 4px rgba(217,164,65,.55)}
+.shake{animation:sh .4s}
+@keyframes sh{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+.fb{min-height:32px;font-size:21px;font-weight:700}
+.fb.good{color:var(--green)}.fb.bad{color:var(--red)}
+.fb u{text-decoration-thickness:3px}
+.foot{display:flex;justify-content:flex-end;gap:10px;min-height:46px}
+/* side: case file */
+.board{background:linear-gradient(180deg,#8a5732,#6a3f20);border:8px solid var(--wood2);border-radius:12px;box-shadow:inset 0 0 25px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.45);padding:12px;display:flex;flex-direction:column;min-height:0}
+.bhead{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:18px;font-weight:700;margin-bottom:8px;text-shadow:0 1px 2px #000;letter-spacing:1px}
+.folders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.folder{position:relative;background:#f3d79a;border-radius:4px 10px 8px 8px;padding:22px 8px 10px;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.35);min-height:96px}
+.folder:before{content:"";position:absolute;top:-9px;left:8px;width:46%;height:12px;background:#f3d79a;border-radius:6px 6px 0 0}
+.folder .ic{font-size:30px;line-height:1}
+.folder .ft{font-size:14px;font-weight:700;margin-top:14px;line-height:1.2}
+.folder .fs{font-size:13px;color:#5a4520;margin-top:2px}
+.folder.locked{filter:grayscale(.6) brightness(.85)}
+.folder.now{box-shadow:0 0 0 4px var(--gold)}
+.folder .stamp{position:absolute;left:50%;top:30px;transform:translate(-50%,-50%) rotate(-14deg);border:3px solid var(--green);color:var(--green);font-size:15px;font-weight:800;padding:1px 7px;background:rgba(255,255,255,.88);border-radius:4px;letter-spacing:1px;white-space:nowrap}
+.rule{margin-top:12px;background:#fffbe8;border-radius:8px;padding:10px 12px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.rule h4{font-size:15px;color:var(--red);letter-spacing:1px;margin-bottom:6px}
+.rule table{width:100%;border-collapse:collapse;font-size:16px}
+.rline{font-size:17px;line-height:1.35;margin-bottom:8px}.prefs{display:flex;gap:8px;justify-content:center}.prefs span{background:#f6f0fa;color:#78468c;font-weight:800;font-size:24px;padding:4px 12px;border-radius:10px;border:2px solid #d9c6e6}
+.rule td:first-child{font-weight:800;color:var(--purple);width:48px}
+.verdict{margin-top:auto;padding-top:12px;text-align:center;color:#fff;font-size:17px;text-shadow:0 1px 2px #000}
+.verdict b{color:var(--gold);font-size:22px}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(5,8,15,.78);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal{background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:16px;max-width:680px;width:100%;padding:26px 30px;box-shadow:0 20px 50px rgba(0,0,0,.6);position:relative;max-height:96vh;overflow:auto;border-top:8px solid var(--wood)}
+.modal h1{font-size:36px;color:var(--wood2);margin-bottom:6px}
+.modal h3{font-size:23px;color:var(--red);margin-bottom:8px}
+.modal p{font-size:19px;line-height:1.45;margin-bottom:12px}
+.conf{position:absolute;top:18px;right:20px;border:3px solid var(--red);color:var(--red);padding:2px 10px;transform:rotate(8deg);font-size:16px;font-weight:700;letter-spacing:2px}
+.menu{position:fixed;top:58px;right:12px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:10px;z-index:30;width:290px}
+.menu h4{font-size:14px;color:#777;margin:4px 8px 6px}
+.menu button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:16px;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.menu button:hover{background:#f1ead8}
+#sfxMute{min-width:46px;padding:6px 10px;font-size:21px;line-height:1}
+#sfxMute.off{opacity:.7}
+.hidden{display:none!important}
+.big{font-size:46px}
+@media (max-width:900px){body{overflow:auto}#app{height:auto;min-height:100vh}main{grid-template-columns:1fr}.board{min-height:380px}.q{font-size:24px}.opt{font-size:22px}}
+@media (max-height:660px){.q,.q.sent{font-size:24px}.base{font-size:28px}.opt{padding:10px;font-size:24px}.chap h2{font-size:21px}.file{padding:12px 20px}.task{gap:11px}.folder{min-height:80px}.folder .ic{font-size:24px}.rule td{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="logo">Mova<span>Land</span></div>
+  <div class="htitle">⚖️ YOUTH COURT · Judge the Case · Negative prefixes</div>
+  <div class="score" id="score">⭐ 0</div>
+  <button class="btn ghost" id="sfxMute" type="button" title="Sound on/off" aria-label="Sound on" aria-pressed="false">🔊</button>
+  <button class="btn ghost" id="menuBtn" title="Rounds">☰ Rounds</button>
+</header>
+<main>
+  <section class="file" id="file">
+    <div class="chap"><span class="num" id="chapNum">ROUND 1</span><h2 id="chapTitle">Choose the prefix</h2></div>
+    <div class="dots" id="dots"></div>
+    <div class="task" id="task"></div>
+  </section>
+  <aside class="board">
+    <div class="bhead"><span>📁 CASE FILE</span><span id="left">0 / 4 folders</span></div>
+    <div class="folders" id="folders"></div>
+    <div class="rule"><h4>NEGATIVE PREFIXES</h4><div class="rline">Adding a negative prefix makes an adjective mean <b>the opposite</b>.</div><div class="prefs"><span>un-</span><span>im-</span><span>il-</span><span>ir-</span></div></div>
+    <div class="verdict">Evidence collected: <b id="evc">0</b></div>
+  </aside>
+</main>
+</div>
+<div class="menu hidden" id="menu"></div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<script>
+// ---------- light sound effects (Web Audio API, generated in code, no files) ----------
+const SND=(function(){
+ let AC=null,master=null,unlocked=false,muted=false;
+ const KEY='ww3u6l3PrefixesMuted', MASTER=0.32;
+ try{muted=localStorage.getItem(KEY)==='1'}catch(e){}
+ function gesture(){ // AudioContext is created only after a user gesture
+  unlocked=true;
+  try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    AC=new C();master=AC.createGain();master.gain.value=muted?0:MASTER;
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=0.5; // soft, no harsh highs
+    master.connect(lp).connect(AC.destination);}
+   if(AC.state==='suspended')AC.resume();}catch(e){}
+ }
+ ['pointerdown','mousedown','touchstart','keydown','click'].forEach(ev=>window.addEventListener(ev,gesture,{capture:true,passive:true}));
+ function ready(){return AC&&unlocked&&!muted}
+ // soft tone: slow attack and gentle exponential decay
+ function tone(f,dur,vol,when,type,attack){
+  if(!ready())return;
+  const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(attack||0.015));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(master);o.start(t);o.stop(t+dur+0.05);
+ }
+ const S={
+  click(){ tone(1250,.07,.10,0,'sine',.004); },
+  correct(){ tone(880,.45,.22,0,'sine',.012); tone(1318.5,.7,.20,.11,'sine',.012); tone(2637,.35,.035,.11,'sine',.012); },
+  wrong(){ tone(330,.22,.20,0,'sine',.03); tone(262,.42,.18,.18,'sine',.03); },
+  fanfare(){ [[523.25,0],[659.25,.15],[783.99,.30],[1046.5,.45]].forEach(([f,w],k)=>tone(f,k===3?.9:.32,.18,w,'triangle',.02));
+   tone(1318.5,.9,.05,.45,'sine',.02); tone(523.25,.9,.06,.45,'sine',.03); tone(659.25,.9,.05,.45,'sine',.03); }
+ };
+ function paint(){const b=$('sfxMute');if(!b)return;b.textContent=muted?'🔇':'🔊';b.classList.toggle('off',muted);
+  b.setAttribute('aria-pressed',muted?'true':'false');b.setAttribute('aria-label',muted?'Sound off':'Sound on');b.title=muted?'Sound off (click to turn on)':'Sound on (click to turn off)'}
+ function setMuted(m){muted=!!m;if(master){try{master.gain.setTargetAtTime(muted?0:MASTER,AC.currentTime,0.02)}catch(e){master.gain.value=muted?0:MASTER}}
+  try{localStorage.setItem(KEY,muted?'1':'0')}catch(e){}paint()}
+ function play(k){try{if(S[k])S[k]()}catch(e){}}
+ function init(){const b=$('sfxMute');if(b)b.addEventListener('click',e=>{e.stopPropagation();gesture();const was=muted;setMuted(!muted);if(was)play('click')});
+  // light click for ordinary buttons (answer options and Check get their own correct/wrong sound)
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.id==='sfxMute'||b.classList.contains('opt')||b.id==='chk'||b.disabled)return;play('click')},true);
+  paint();}
+ setTimeout(init,0); // after $ is defined
+ return {play,setMuted,isMuted:()=>muted,state:()=>({created:!!AC,state:AC?AC.state:null,unlocked,muted,master:master?master.gain.value:null})};
+})();
+
+function sfx(k){SND.play(k)}
+// ---------- words (SB p.79 Vocabulary box, p.84 wordlist; WB p.63) ----------
+const WORDS={
+ illegal:['legal','il'], illogical:['logical','il'],
+ impatient:['patient','im'], impossible:['possible','im'],
+ irregular:['regular','ir'], irresponsible:['responsible','ir'],
+ uncomfortable:['comfortable','un'], unfair:['fair','un'], unhappy:['happy','un'], unimportant:['important','un'],
+ uninteresting:['interesting','un'], unkind:['kind','un'], unusual:['usual','un']
+};
+const PREF=['un','im','il','ir'];
+// ---------- rounds ----------
+const ROUNDS=[
+ {title:'Choose the prefix',kind:'Round 1 · Choose the prefix',instr:'Choose the negative prefix.',type:'prefix',
+  items:['illegal','impatient','irregular','unfair','illogical','impossible','irresponsible','uncomfortable'].map(w=>({w})),
+  ev:['📁 Folder 1','The prefix file: you know which prefix goes with which word.']},
+ {title:'Write the negative adjective',kind:'Round 2 · Type the negative adjective',instr:'Write the opposite adjective. Use a negative prefix.',type:'type',
+  items:['happy','kind','important','interesting','usual','possible','legal','responsible'].map(b=>({b,w:Object.keys(WORDS).find(k=>WORDS[k][0]===b)})),
+  ev:['📁 Folder 2','The spelling file: you can write negative adjectives correctly.']},
+ {title:'Which adjective fits?',kind:'Round 3 · Choose the adjective',instr:'Choose the negative adjective that fits the sentence.',type:'choose',
+  items:[
+   {s:'If you do something ___, the police will come after you.',w:'illegal',o:['illegal','unhappy','impatient']},
+   {s:'Why do you wash your hands before having a shower? It is completely ___.',w:'illogical',o:['illogical','unkind','irregular']},
+   {s:'That is a very ___ plant. I have never seen one like it before.',w:'unusual',o:['unusual','illegal','impatient']},
+   {s:'Henry hates waiting. He is really ___.',w:'impatient',o:['impatient','unfair','illogical']},
+   {s:"I didn't enjoy that lesson. It was really ___.",w:'uninteresting',o:['uninteresting','impossible','irresponsible']},
+   {s:'It was ___ to avoid punishment, but they hoped the young judges might understand.',w:'impossible',o:['impossible','unkind','irregular']},
+   {s:"They didn't want to be ___ anymore.",w:'irresponsible',o:['irresponsible','uncomfortable','illogical']}
+  ],
+  ev:['📁 Folder 3','The meaning file: you can choose the right negative adjective.']},
+ {title:'Complete the sentence',kind:'Round 4 · Type the negative adjective',instr:'Complete the sentence with the negative form of the adjective in brackets.',type:'sent',
+  items:[
+   {s:'The fingerprint was ___. It was not connected to the crime.',b:'important',w:'unimportant'},
+   {s:'The chair in the courtroom was very hard and ___.',b:'comfortable',w:'uncomfortable'},
+   {s:'It was ___ of the boy to steal the old man\'s bag.',b:'kind',w:'unkind'},
+   {s:'A very long prison sentence for a small crime can be ___.',b:'fair',w:'unfair'},
+   {s:'The witness looked sad and ___ after the verdict.',b:'happy',w:'unhappy'},
+   {s:'The bus times are ___. You never know when the bus comes.',b:'regular',w:'irregular'}
+  ],
+  ev:['📁 Folder 4','The context file: you can use negative adjectives in sentences.']}
+];
+const TOTAL=ROUNDS.reduce((n,r)=>n+r.items.length,0);
+// ---------- state ----------
+let st={r:0,i:0,score:0,res:[],done:[],tries:0,phase:'intro',first:0,ev:0};
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[\-‐-―_]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function maxScore(){return TOTAL*10}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function renderBoard(){
+ $('folders').innerHTML=ROUNDS.map((r,k)=>{const d=st.done.includes(k);
+  return '<div class="folder'+(d?'':' locked')+(k===st.r&&st.phase!=='intro'?' now':'')+'" data-k="'+k+'"><div class="ic">'+(d?'📂':'📁')+'</div><div class="ft">Round '+(k+1)+'</div><div class="fs">'+esc(r.title)+'</div>'+(d?'<div class="stamp">COLLECTED</div>':'')+'</div>'}).join('');
+ $('left').textContent=st.done.length+' / 4 folders';
+ $('evc').textContent=st.ev;
+ $('score').textContent='⭐ '+st.score;
+}
+function renderDots(){const r=ROUNDS[st.r];$('dots').innerHTML=r.items.map((t,k)=>{const x=st.res[k];return '<div class="dot '+(x===2?'ok':x===1?'half':x===0?'miss':'')+(k===st.i&&st.phase==='task'?' now':'')+'"></div>'}).join('')}
+function answer(r,it){return r.type==='prefix'?WORDS[it.w][1]:it.w}
+function renderTask(){
+ st.phase='task';st.tries=0;const r=ROUNDS[st.r],it=r.items[st.i];
+ $('chapNum').textContent='ROUND '+(st.r+1);$('chapTitle').textContent=r.title;renderDots();
+ let h='<div class="kind">'+r.kind+' · Question '+(st.i+1)+' of '+r.items.length+'</div><div class="instr">'+r.instr+'</div>';
+ if(r.type==='prefix'){
+  const base=WORDS[it.w][0];
+  h+='<div class="q"><span class="base">'+base+'</span><span class="arrow">➜</span><span class="gap" id="gapw">&nbsp;</span>'+base+'</div>';
+  h+='<div class="opts">'+shuffle(PREF).map(p=>'<button class="opt" data-o="'+p+'">'+p+'-</button>').join('')+'</div>';
+ } else if(r.type==='type'){
+  h+='<div class="q"><span class="base">'+it.b+'</span><span class="arrow">➜</span><span class="gap" id="gapw">&nbsp;</span></div>';
+  const hint='_ '.repeat(it.w.length).trim();
+  h+='<div class="typerow"><span class="hint">'+hint+'</span></div><div class="typerow"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the negative adjective…"><button class="btn red" id="chk">🔍 Check</button></div>';
+ } else if(r.type==='choose'){
+  h+='<div class="q sent">'+esc(it.s).replace('___','<span class="gap" id="gapw">&nbsp;</span>')+'</div>';
+  h+='<div class="opts three">'+shuffle(it.o).map(o=>'<button class="opt" data-o="'+o+'">'+o+'</button>').join('')+'</div>';
+ } else {
+  h+='<div class="q sent">'+esc(it.s).replace('___','<span class="gap" id="gapw">&nbsp;</span>')+' <span class="bracket">('+it.b+')</span></div>';
+  h+='<div class="typerow"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the negative adjective…"><button class="btn red" id="chk">🔍 Check</button></div>';
+ }
+ h+='<div class="fb" id="fb"></div><div class="foot"><button class="btn dark hidden" id="next">Next ➜</button></div>';
+ $('task').innerHTML=h;
+ if(r.type==='prefix'||r.type==='choose')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b,r,it));
+ else{const inp=$('ans');inp.focus();$('chk').onclick=()=>check(r,it);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!$('next').classList.contains('hidden'))next();else check(r,it)}}}
+ $('next').onclick=next;renderBoard();
+}
+function correctText(r,it){
+ if(r.type==='prefix')return WORDS[it.w][1]+'- + '+WORDS[it.w][0]+' = '+it.w;
+ if(r.type==='type')return it.b+' → '+it.w;
+ return it.s.replace('___',it.w);
+}
+function finish(pts,r,it){st.res[st.i]=pts===10?2:pts===5?1:0;st.score+=pts;if(pts>0)st.ev++;renderDots();renderBoard();
+ const g=$('gapw');if(g)g.textContent=answer(r,it);
+ const n=$('next');n.textContent=(st.i===r.items.length-1)?'Finish round ➜':'Next ➜';n.classList.remove('hidden');n.focus();}
+function choose(b,r,it){if(st.res[st.i]!==undefined)return;const a=answer(r,it);
+ if(b.dataset.o===a){sfx('correct');b.classList.add('right');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);const p=st.tries===0?10:st.tries===1?5:0;if(st.tries===0)st.first++;
+  $('fb').className='fb good';$('fb').textContent=(p===10?'✔ Correct! +10  ':'✔ Correct! +5  ')+correctText(r,it);finish(p,r,it)}
+ else{st.tries++;sfx('wrong');b.classList.add('wrong');b.disabled=true;$('fb').className='fb bad';$('fb').textContent='✘ Not this one. Try again.'}}
+function check(r,it){if(st.res[st.i]!==undefined)return;const inp=$('ans'),v=norm(inp.value);if(!v)return;
+ const ok=norm(it.w)===v;
+ if(ok){sfx('correct');const p=st.tries===0?10:5;if(st.tries===0)st.first++;$('fb').className='fb good';$('fb').textContent='✔ Correct! +'+p+'  '+correctText(r,it);inp.style.borderColor='#2e8b57';inp.disabled=true;$('chk').disabled=true;finish(p,r,it)}
+ else{st.tries++;sfx('wrong');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
+  if(st.tries>=2){$('fb').className='fb bad';$('fb').innerHTML='✘ The answer is <u>'+it.w+'</u>. Remember it!';inp.disabled=true;$('chk').disabled=true;finish(0,r,it)}
+  else{$('fb').className='fb bad';$('fb').textContent='✘ Check your spelling and try once more.';inp.select()}}}
+function next(){const r=ROUNDS[st.r];if(st.i<r.items.length-1){st.i++;renderTask()}else roundEnd()}
+function roundScore(k){return 0}
+function roundEnd(){sfx('fanfare');if(!st.done.includes(st.r))st.done.push(st.r);const r=ROUNDS[st.r];renderBoard();
+ const ok=st.res.filter(x=>x>0).length;
+ const last=st.r===ROUNDS.length-1;
+ modal('<div class="conf">EVIDENCE</div><h3>Round '+(st.r+1)+' complete!</h3><h1>'+r.ev[0]+' '+esc(r.title)+'</h1><p style="font-size:21px"><b>'+r.ev[1]+'</b></p><p>Correct answers in this round: <b>'+ok+' / '+r.items.length+'</b><br>Score so far: <b>'+st.score+'</b></p><button class="btn gold" id="go">'+(last?'⚖️ Hear the verdict ➜':'Next round ➜')+'</button>');
+ $('go').onclick=()=>{hide();if(!last){st.r++;st.i=0;st.res=[];renderTask()}else verdict()}}
+function verdict(){st.phase='done';setTimeout(()=>sfx('fanfare'),250);const m=maxScore(),p=st.score/m;
+ const rank=p>=.85?'⚖️ Chief Judge':p>=.6?'🧑‍⚖️ Judge':'📋 Junior Judge';
+ $('chapNum').textContent='VERDICT';$('chapTitle').textContent='The verdict';$('dots').innerHTML='';renderBoard();
+ $('task').innerHTML='<div class="kind">Case closed</div><div class="q">The jury has all the evidence. ⚖️</div>';
+ modal('<div class="conf">VERDICT</div><h1 class="big">⚖️ Case closed!</h1><p style="font-size:21px">You collected <b>'+st.ev+'</b> pieces of evidence in <b>4</b> rounds. The youth court jury has made its decision: <b>a fair verdict!</b></p><p style="font-size:23px"><b>Score: '+st.score+' / '+m+'</b><br>Your rank: <b>'+rank+'</b></p><p>Say the opposites: fair – unfair, legal – …, possible – …, responsible – …, patient – …</p><button class="btn gold" id="again">🔁 Play again</button>');
+ $('again').onclick=()=>{hide();restart()}}
+function modal(h){$('modal').innerHTML=h;$('ov').classList.remove('hidden')}
+function hide(){$('ov').classList.add('hidden')}
+function restart(){st={r:0,i:0,score:0,res:[],done:[],tries:0,phase:'intro',first:0,ev:0};intro()}
+function start(k){st.r=k;st.i=0;st.res=[];st.phase='task';renderTask()}
+function intro(){st.phase='intro';renderBoard();$('task').innerHTML='';$('chapNum').textContent='YOUTH COURT';$('chapTitle').textContent='Negative prefixes';$('dots').innerHTML='';
+ modal('<div class="conf">CASE FILE</div><h1>⚖️ Youth Court</h1><h3>Judge the Case · Negative prefixes</h3><p>Welcome to the <b>youth court</b>! The jury needs <b>evidence</b> to make a fair decision.</p><p>There are <b>4 rounds</b> and <b>'+TOTAL+' questions</b> about adjectives with <b>un-</b>, <b>im-</b>, <b>il-</b> and <b>ir-</b>. Every correct answer is one piece of evidence. Collect all the folders and hear the verdict!</p><button class="btn gold" id="open">📂 Open the case</button>');
+ $('open').onclick=()=>{hide();start(0)}}
+// ---------- teacher menu ----------
+function buildMenu(){let h='<h4>Choose a round</h4>';ROUNDS.forEach((r,k)=>h+='<button data-k="'+k+'"><span>'+(k+1)+'. '+esc(r.title)+'</span><span>'+r.items.length+' Qs</span></button>');
+ h+='<button data-k="verdict"><span>⚖️ Verdict (final screen)</span><span></span></button><button data-k="intro"><span>🔁 Start again</span><span></span></button>';$('menu').innerHTML=h;
+ $('menu').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('menu').classList.add('hidden');hide();const k=b.dataset.k;
+  if(k==='intro')restart();else if(k==='verdict'){st.done=[0,1,2,3];verdict()}else start(+k)})}
+$('menuBtn').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('hidden')};
+document.addEventListener('click',e=>{if(!$('menu').contains(e.target)&&e.target!==$('menuBtn'))$('menu').classList.add('hidden')});
+buildMenu();intro();
+</script>
+</body>
+</html>
