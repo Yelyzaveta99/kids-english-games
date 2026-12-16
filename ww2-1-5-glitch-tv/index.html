@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glitch TV: Channel Chaos</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#1d1140;--bg1:#2a1660;--bg2:#13093a;--pink:#ff5fa2;--yel:#ffd23f;--teal:#20e3c2;--lime:#b6f24a;--lil:#b69cff;--coral:#ff7a59}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(1.55vw,2.75vh)}
+html,body{height:100%;overflow:hidden;background:var(--bg2)}
+body{font-family:Poppins,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+.fred{font-family:Fredoka,Poppins,sans-serif}
+#app{position:relative;width:100vw;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#4a2a9a 0%,var(--bg1) 45%,var(--bg2) 100%)}
+#app:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none;z-index:1}
+#topbar{position:absolute;top:.5rem;right:.6rem;display:flex;gap:.45rem;z-index:50}
+.icon{width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(20,8,60,.55);color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#wordmark{position:absolute;left:.7rem;bottom:.4rem;font-family:Fredoka,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;color:rgba(255,255,255,.6);z-index:50;pointer-events:none}
+#score{position:absolute;top:.6rem;left:.8rem;z-index:50;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.1rem;background:rgba(0,0,0,.3);padding:.2rem .8rem;border-radius:1rem;display:none}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:2.6rem 2rem 1.6rem;z-index:5}
+.screen.on{display:flex}
+.btn{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.25rem;border:none;border-radius:1rem;padding:.5em 1.3em;cursor:pointer;color:var(--ink);background:var(--lime);box-shadow:0 .3rem 0 #6fa800;transition:transform .08s}
+.btn:active{transform:translateY(.2rem);box-shadow:0 .1rem 0 #6fa800}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 .3rem 0 #b02a6b}
+.btn[disabled]{opacity:.4;pointer-events:none}
+h2{font-family:Fredoka,sans-serif;font-size:1.7rem;color:var(--yel);text-shadow:0 .15rem 0 rgba(0,0,0,.35)}
+.instr{font-size:1rem;opacity:.92;margin:.2rem 0 .6rem;text-align:center;max-width:52rem}
+/* static */
+.static{background-color:#777;background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,#222 1px 3px),repeating-radial-gradient(circle at 73% 61%,#ccc 0 1px,#444 1px 2px);background-size:7px 7px,5px 5px;animation:noise .25s steps(4) infinite;filter:grayscale(1) contrast(1.4)}
+@keyframes noise{0%{background-position:0 0,3px 1px}25%{background-position:-3px 2px,-1px -2px}50%{background-position:2px -3px,2px 3px}75%{background-position:-2px -1px,-3px 2px}100%{background-position:1px 3px,0 -1px}}
+/* TITLE */
+#title{justify-content:center;gap:1rem;text-align:center}
+.bigtv{width:24rem;height:15rem;border-radius:2rem;background:#3a2478;border:.6rem solid #5b3fb0;box-shadow:0 .6rem 0 #1b0c46,0 0 3rem rgba(182,156,255,.35);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bigtv .scr{position:absolute;inset:.8rem;border-radius:1.2rem;overflow:hidden}
+.bigtv:after{content:"";position:absolute;left:50%;bottom:-1.9rem;width:8rem;height:1.2rem;margin-left:-4rem;background:#5b3fb0;border-radius:0 0 1rem 1rem}
+.logo{font-size:3rem;line-height:1;color:#fff;text-shadow:.2rem .2rem 0 var(--pink),-.15rem -.1rem 0 var(--teal)}
+.logo small{display:block;font-size:1.3rem;color:var(--yel);text-shadow:none;letter-spacing:.15em}
+.tag{max-width:40rem;font-size:1.05rem;opacity:.95}
+#gremlin{width:7rem;height:7rem;position:relative;z-index:2;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.4rem) rotate(-4deg)}}
+.glitchy{animation:glt .35s steps(2) 3}
+@keyframes glt{0%{transform:translate(0)}25%{transform:translate(-.4rem,.2rem)}50%{transform:translate(.4rem,-.2rem)}75%{transform:translate(-.2rem,-.3rem)}100%{transform:translate(0)}}
+/* R1 */
+#r1 .row{display:flex;gap:1.6rem;align-items:flex-start;width:100%;justify-content:center}
+.clue{width:17rem;background:#fff;color:var(--ink);border-radius:1.2rem;padding:1rem 1.1rem;box-shadow:0 .4rem 0 #b69cff;position:relative}
+.clue b{display:block;font-family:Fredoka,sans-serif;color:var(--pink);font-size:1rem;letter-spacing:.08em}
+.clue p{font-size:1.25rem;font-weight:600;line-height:1.3;margin-top:.3rem;min-height:6.6rem}
+.clue .prog{display:flex;gap:.3rem;margin-top:.5rem}
+.prog i{width:1.1rem;height:.5rem;border-radius:.3rem;background:#e3dcff}.prog i.ok{background:var(--teal)}.prog i.cur{background:var(--yel)}
+#wall{display:grid;grid-template-columns:repeat(3,11.5rem);grid-template-rows:repeat(3,6.3rem);gap:.7rem;padding:.9rem;background:#24124f;border-radius:1.4rem;box-shadow:inset 0 0 0 .3rem #5b3fb0}
+.tv{position:relative;border-radius:1rem;border:.35rem solid #6c4fd0;overflow:hidden;cursor:pointer;background:#111}
+.tv .sn{position:absolute;inset:0}
+.tv .lab{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:.3rem;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.35rem;line-height:1.05;color:var(--ink);background:linear-gradient(160deg,#fff5c2,#ffd23f)}
+.tv.live .lab{display:flex;animation:tunein .18s ease-out}
+.tv.live{border-color:var(--yel);box-shadow:0 0 1rem rgba(255,210,63,.7)}
+@keyframes tunein{0%{transform:scaleY(.05)}100%{transform:scaleY(1)}}
+.tv.hit .lab{background:linear-gradient(160deg,#bfffee,#20e3c2)}
+.tv.miss{animation:glt .3s steps(2) 2}
+.tv.miss .lab{background:#ff9aa6}
+#r1fb{height:1.8rem;margin-top:.6rem;font-family:Fredoka,sans-serif;font-size:1.3rem;font-weight:700;text-align:center}
+.combo{color:var(--yel)}
+/* R2 */
+#r2 .row{display:flex;gap:1.4rem;align-items:stretch;width:100%;justify-content:center}
+#guide{width:38rem;background:#fff;color:var(--ink);border-radius:1.2rem;padding:.8rem 1rem;box-shadow:0 .4rem 0 #b69cff}
+#guide h3{font-family:Fredoka,sans-serif;color:#5b3fb0;font-size:1.2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #d9cff7;padding-bottom:.3rem;margin-bottom:.3rem}
+.li{display:flex;align-items:center;gap:.6rem;padding:.22rem .4rem;border-radius:.7rem;font-size:.82rem;line-height:1.18;opacity:.45}
+.li.cur{opacity:1;background:#fff3c4;outline:3px solid var(--yel)}
+.li.done{opacity:1}
+.li .t{font-family:Fredoka,sans-serif;font-weight:700;color:#5b3fb0;width:3.1rem;flex:none}
+.li .nm{font-weight:700}
+.li .tagx{margin-left:auto;flex:none;min-width:8.4rem;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:.9rem;padding:.2rem .5rem;border-radius:.6rem;background:#eee;color:#999}
+.li.done .tagx{background:var(--teal);color:var(--ink);animation:stamp .3s}
+@keyframes stamp{0%{transform:scale(1.8) rotate(-8deg)}100%{transform:scale(1)}}
+#remote{width:15rem;background:linear-gradient(180deg,#3d3d4f,#1f1f2b);border-radius:2.2rem 2.2rem 1.6rem 1.6rem;padding:1rem .9rem;box-shadow:0 .5rem 0 #0c0c14,inset 0 0 0 .2rem #55556a;display:flex;flex-direction:column;gap:.45rem;align-items:center}
+#remote .led{width:.7rem;height:.7rem;border-radius:50%;background:#ff4d6d;box-shadow:0 0 .6rem #ff4d6d;margin-bottom:.2rem}
+#remote .led.on{background:var(--teal);box-shadow:0 0 .6rem var(--teal)}
+#keys{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;width:100%}
+.key{border:none;border-radius:.8rem;padding:.35rem .2rem;font-family:Fredoka,sans-serif;font-weight:600;font-size:.92rem;color:#fff;background:#5a5a74;box-shadow:0 .22rem 0 #2a2a38;cursor:pointer;line-height:1.05;min-height:2.7rem}
+.key small{display:block;font-size:.65rem;opacity:.7}
+.key:active{transform:translateY(.15rem);box-shadow:0 .07rem 0 #2a2a38}
+.key.bad{background:#ff5f7a}.key.good{background:var(--teal);color:var(--ink)}
+#r2fb{height:1.6rem;margin-top:.5rem;font-family:Fredoka,sans-serif;font-size:1.2rem;font-weight:700}
+/* R3 */
+#r3 .row{display:flex;gap:1.4rem;width:100%;justify-content:center;align-items:flex-start}
+#slots{width:20rem;display:flex;flex-direction:column;gap:.6rem}
+.slot{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.45);border-radius:1rem;padding:.5rem .7rem;min-height:3.6rem;cursor:pointer}
+.slot .tm{font-family:Fredoka,sans-serif;font-weight:700;color:var(--yel);font-size:1.25rem;width:4.3rem}
+.slot .pg{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.15rem}
+.slot.full{border-style:solid;border-color:var(--teal);background:rgba(32,227,194,.16)}
+#cards{display:grid;grid-template-columns:repeat(4,8.2rem);gap:.6rem}
+.pc{background:#fff;color:var(--ink);border-radius:1rem;padding:.5rem .3rem;text-align:center;cursor:pointer;box-shadow:0 .3rem 0 #b69cff;font-family:Fredoka,sans-serif;font-weight:600;font-size:1rem}
+.pc .em{font-size:1.9rem;display:block}
+.pc.used{opacity:.35;pointer-events:none}
+#onair{display:none;flex-direction:column;align-items:center;gap:.6rem;width:100%}
+#onair .bigtv{width:30rem;height:12.5rem}
+#onair .sched{position:relative;z-index:2;background:#0d1b3a;width:100%;height:100%;padding:1rem 1.4rem;display:flex;flex-direction:column;justify-content:center;gap:.35rem;font-family:Fredoka,sans-serif}
+.sched .hd{color:var(--pink);font-weight:700;font-size:1.1rem;letter-spacing:.1em;display:flex;align-items:center;gap:.5rem}
+.sched .hd i{width:.7rem;height:.7rem;border-radius:50%;background:#ff3355;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.sched .ln{font-size:1.3rem}.sched .ln b{color:var(--yel)}
+.say{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;max-width:52rem;margin-top:1.2rem}
+.say span{background:#fff;color:var(--ink);border-radius:.8rem;padding:.3rem .8rem;font-weight:600;font-size:1.05rem}
+.say span.op{background:var(--yel)}
+/* final */
+#final{justify-content:center;gap:.8rem;text-align:center}
+.stars{font-size:3rem;letter-spacing:.3rem}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:40}
+.toast{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:60;font-family:Fredoka,sans-serif;font-weight:700;font-size:2.4rem;color:var(--yel);text-shadow:0 .2rem 0 #000;transition:.25s;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style></head><body><div id="app">
+<div id="topbar"><button class="icon" id="bHome" title="Start again">🏠</button><button class="icon" id="bSound" title="Sound effects on/off">🔊</button></div>
+<div id="score">⭐ <span id="sc">0</span></div>
+<div id="wordmark">MovaLand</div>
+<div id="toast" class="toast"></div>
+<canvas id="confetti"></canvas>
+
+<section class="screen on" id="title">
+  <div class="bigtv"><div class="scr static"></div><svg id="gremlin" viewBox="0 0 100 100"></svg></div>
+  <h1 class="logo fred" style="margin-top:1.4rem"><small>MOVALAND TV</small>Glitch TV: Channel Chaos</h1>
+  <p class="tag">Oh no! The Glitch has jumped into the TV station and scrambled every channel. Catch the signals, fix tonight's TV guide and plan your own prime time!</p>
+  <button class="btn" id="bStart">📺 Switch on</button>
+</section>
+
+<section class="screen" id="r1">
+  <h2>Round 1 · Catch the Signal</h2>
+  <div class="instr">Read the clue. Programme names flash on the screens. Tap the screen with the right name before it turns back to static!</div>
+  <div class="row">
+    <div class="clue"><b>CLUE <span id="r1n">1</span>/6</b><p id="r1clue"></p><div class="prog" id="r1prog"></div></div>
+    <div id="wall"></div>
+  </div>
+  <div id="r1fb"></div>
+</section>
+
+<section class="screen" id="r2">
+  <h2>Round 2 · Fix the TV Guide</h2>
+  <div class="instr">The Glitch deleted the programme types in tonight's TV guide. Read each show and press the right button on the remote.</div>
+  <div class="row">
+    <div id="guide"><h3><span>📰 TONIGHT on MovaLand TV</span><span id="r2n">1/7</span></h3><div id="list"></div></div>
+    <div id="remote"><div class="led" id="led"></div><div id="keys"></div></div>
+  </div>
+  <div id="r2fb"></div>
+</section>
+
+<section class="screen" id="r3">
+  <h2>Round 3 · Prime Time: Your Channel</h2>
+  <div class="instr" id="r3instr">You are the boss of MovaLand TV now! Tap a programme, then tap a time. Fill all three times.</div>
+  <div class="row" id="r3build">
+    <div id="slots"></div>
+    <div id="cards"></div>
+  </div>
+  <button class="btn" id="bAir" disabled style="margin-top:1rem">🔴 Go on air!</button>
+  <div id="onair">
+    <div class="bigtv"><div class="scr"><div class="sched" id="sched"></div></div></div>
+    <div class="say" id="say"></div>
+    <button class="btn pink" id="bDone" style="margin-top:.6rem">✅ We talked about it</button>
+  </div>
+</section>
+
+<section class="screen" id="final">
+  <div class="bigtv" style="width:18rem;height:11rem"><div class="scr" style="background:linear-gradient(135deg,#20e3c2,#b69cff)"></div><div style="position:relative;z-index:2;font-size:4rem">📺</div></div>
+  <h2 style="font-size:2.4rem;margin-top:1.2rem">Signal restored!</h2>
+  <div class="stars" id="stars"></div>
+  <p class="tag" id="fsum"></p>
+  <button class="btn" id="bAgain">🔁 Play again</button>
+</section>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let soundOn=true, AC=null;
+function tone(f,t,d,type,v){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,AC.currentTime+t);g.gain.linearRampToValueAtTime(v||.12,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.05);}catch(e){}}
+function noise(d){if(!soundOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*.25;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.25;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start();}catch(e){}}
+const SFX={ok:()=>{tone(660,0,.12,'triangle');tone(990,.09,.18,'triangle')},bad:()=>{noise(.25);tone(140,0,.25,'sawtooth',.06)},pop:()=>tone(1200,0,.05,'square',.03),win:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,i*.12,.3,'triangle'))},click:()=>tone(500,0,.06,'square',.05)};
+$('#bSound').onclick=()=>{soundOn=!soundOn;$('#bSound').textContent=soundOn?'🔊':'🔇'};
+function toast(t){const e=$('#toast');e.innerHTML=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1100)}
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('#score').style.display=(id==='title')?'none':'block'}
+const G={score:0,r1i:0,r1ok:0,r1miss:0,r2i:0,r2miss:0,combo:0,timers:[],pick:null,slots:[null,null,null]};
+window.G=G;
+function addScore(n){G.score+=n;$('#sc').textContent=G.score}
+function clearTimers(){G.timers.forEach(clearTimeout);G.timers=[];clearInterval(G.iv)}
+// gremlin svg
+$('#gremlin').innerHTML='<rect x="22" y="26" width="56" height="50" rx="10" fill="#b6f24a" stroke="#1d1140" stroke-width="4"/><rect x="14" y="14" width="12" height="20" rx="4" fill="#b6f24a" stroke="#1d1140" stroke-width="4" transform="rotate(-20 20 24)"/><rect x="74" y="14" width="12" height="20" rx="4" fill="#b6f24a" stroke="#1d1140" stroke-width="4" transform="rotate(20 80 24)"/><rect x="33" y="40" width="12" height="12" fill="#fff" stroke="#1d1140" stroke-width="3"/><rect x="56" y="40" width="12" height="12" fill="#fff" stroke="#1d1140" stroke-width="3"/><rect x="38" y="45" width="5" height="5" fill="#1d1140"/><rect x="61" y="45" width="5" height="5" fill="#1d1140"/><path d="M38 62 h6 v4 h6 v-4 h6 v4 h6" fill="none" stroke="#1d1140" stroke-width="3"/><rect x="28" y="76" width="10" height="10" fill="#ff5fa2" stroke="#1d1140" stroke-width="3"/><rect x="62" y="76" width="10" height="10" fill="#ff5fa2" stroke="#1d1140" stroke-width="3"/>';
+/* ===== ROUND 1 ===== */
+const ALL=['blog','current affairs','documentary','film review','game show','message board','news headline','phone-in','reality show','soap opera','sports page','talent show','talk show','video clip','vlog','weather forecast'];
+const R1=[
+ {c:'Listeners call the radio station and talk on air.',a:'phone-in'},
+ {c:'A person films their day and posts the video online.',a:'vlog'},
+ {c:'Fans write and answer messages about their favourite band on this website.',a:'message board'},
+ {c:'Open the newspaper here to read the football results.',a:'sports page'},
+ {c:'The big title at the top of a news story.',a:'news headline'},
+ {c:'It tells you if it will be sunny or rainy tomorrow.',a:'weather forecast'}];
+G.R1=R1;
+function buildWall(){const w=$('#wall');w.innerHTML='';for(let i=0;i<9;i++){const t=document.createElement('div');t.className='tv';t.dataset.i=i;t.innerHTML='<div class="sn static"></div><div class="lab"></div>';t.onclick=()=>tapTV(t);w.appendChild(t)}}
+function startR1(){show('r1');buildWall();G.r1i=0;G.r1ok=0;G.combo=0;$('#r1prog').innerHTML=R1.map(()=>'<i></i>').join('');nextClue()}
+function nextClue(){clearTimers();$$('.tv').forEach(t=>{t.classList.remove('live','hit','miss');t.dataset.w=''});
+ if(G.r1i>=R1.length){toast('Round 1 done! 📡');G.timers.push(setTimeout(startR2,1300));return}
+ const it=R1[G.r1i];$('#r1n').textContent=G.r1i+1;$('#r1clue').textContent=it.c;$('#r1fb').textContent='';
+ $$('#r1prog i').forEach((e,k)=>{e.className=k<G.r1i?'ok':(k===G.r1i?'cur':'')});
+ G.sinceRight=0;G.locked=false;
+ G.iv=setInterval(popOne,850);G.timers.push(setTimeout(popOne,300));}
+function popOne(){if(G.locked)return;const free=$$('.tv').filter(t=>!t.classList.contains('live'));if(!free.length)return;
+ const t=free[Math.floor(Math.random()*free.length)];const it=R1[G.r1i];
+ const liveRight=$$('.tv.live').some(x=>x.dataset.w===it.a);
+ let w; if(!liveRight&&(G.sinceRight>=2||Math.random()<.34)){w=it.a;G.sinceRight=0}else{const pool=ALL.filter(x=>x!==it.a);w=pool[Math.floor(Math.random()*pool.length)];G.sinceRight++}
+ t.dataset.w=w;t.querySelector('.lab').textContent=w;t.classList.add('live');SFX.pop();
+ const myI=G.r1i;G.timers.push(setTimeout(()=>{if(G.r1i===myI&&!t.classList.contains('hit')){t.classList.remove('live','miss');t.dataset.w=''}},2600));}
+function tapTV(t){if(G.locked||!t.classList.contains('live'))return;const it=R1[G.r1i];
+ if(t.dataset.w===it.a){G.locked=true;t.classList.add('hit');G.combo++;G.r1ok++;const pts=10+(G.combo>1?5*(G.combo-1):0);addScore(pts);SFX.ok();
+  $('#r1fb').innerHTML='✅ Yes! <b>'+it.a+'</b> +'+pts+(G.combo>1?' <span class="combo">· combo x'+G.combo+'!</span>':'');
+  G.r1i++;clearInterval(G.iv);G.timers.push(setTimeout(nextClue,1300));}
+ else{G.combo=0;G.r1miss++;t.classList.add('miss');SFX.bad();$('#r1fb').innerHTML='📺 Glitch! That\'s <b>'+t.dataset.w+'</b>. Try again!';setTimeout(()=>t.classList.remove('miss'),650)}}
+/* ===== ROUND 2 ===== */
+const R2=[
+ {t:'18:00',n:'Win It Big!',d:'Answer ten questions and win a car!',a:'game show'},
+ {t:'18:30',n:'Planet Ocean',d:'Real facts about sharks and sea turtles.',a:'documentary'},
+ {t:'19:00',n:'Sunny Street',d:'Will Anna and Tom be friends again? The story continues…',a:'soap opera'},
+ {t:'19:30',n:'Tonight with Max',d:'Max chats with a famous actor and a pop star.',a:'talk show'},
+ {t:'20:00',n:'Island Life',d:'Ten teenagers live on an island. Cameras film them all day.',a:'reality show'},
+ {t:'20:30',n:'Stars of Tomorrow',d:'Young singers and dancers. The judges choose the winner!',a:'talent show'},
+ {t:'21:00',n:'World Today',d:'Important news and politics from around the world.',a:'current affairs'}];
+const KEYS=['game show','documentary','soap opera','talk show','reality show','talent show','current affairs','video clip'];
+G.R2=R2;
+function startR2(){clearTimers();show('r2');G.r2i=0;G.r2miss=0;
+ $('#list').innerHTML=R2.map((r,i)=>'<div class="li" id="li'+i+'"><span class="t">'+r.t+'</span><span><span class="nm">'+r.n+'</span><br>'+r.d+'</span><span class="tagx">???</span></div>').join('');
+ $('#keys').innerHTML=KEYS.map((k,i)=>'<button class="key" data-k="'+k+'"><small>CH '+(i+1)+'</small>'+k+'</button>').join('');
+ $$('.key').forEach(b=>b.onclick=()=>pressKey(b));cur2()}
+function cur2(){$$('.li').forEach((e,i)=>{e.classList.toggle('cur',i===G.r2i)});$('#r2n').textContent=Math.min(G.r2i+1,R2.length)+'/'+R2.length;$('#led').classList.remove('on')}
+function pressKey(b){if(G.r2lock||G.r2i>=R2.length)return;const r=R2[G.r2i];
+ if(b.dataset.k===r.a){G.r2lock=true;b.classList.add('good');SFX.ok();addScore(10);$('#led').classList.add('on');const li=$('#li'+G.r2i);li.classList.remove('cur');li.classList.add('done');li.querySelector('.tagx').textContent=r.a;$('#r2fb').innerHTML='✅ <b>'+r.n+'</b> is a '+r.a+'.';
+  setTimeout(()=>{b.classList.remove('good');G.r2i++;G.r2lock=false;if(G.r2i>=R2.length){toast('TV guide fixed! 📰');setTimeout(startR3,1300)}else cur2()},900)}
+ else{G.r2miss++;b.classList.add('bad');SFX.bad();$('#guide').classList.add('glitchy');$('#r2fb').innerHTML='📺 Bzzzt! Not a '+b.dataset.k+'. Read the show again.';setTimeout(()=>{b.classList.remove('bad');$('#guide').classList.remove('glitchy')},700)}}
+/* ===== ROUND 3 ===== */
+const PROGS=[['🎤','talent show'],['🏆','game show'],['🐢','documentary'],['💔','soap opera'],['🛋️','talk show'],['🏝️','reality show'],['⛅','weather forecast'],['🌍','current affairs']];
+const TIMES=['7 pm','8 pm','9 pm'];
+function startR3(){clearTimers();show('r3');G.pick=null;G.slots=[null,null,null];$('#onair').style.display='none';$('#r3build').style.display='flex';$('#bAir').style.display='';$('#r3instr').textContent='You are the boss of MovaLand TV now! Tap a programme, then tap a time. Fill all three times.';
+ $('#cards').innerHTML=PROGS.map((p,i)=>'<div class="pc" data-i="'+i+'"><span class="em">'+p[0]+'</span>'+p[1]+'</div>').join('');
+ $$('.pc').forEach(c=>c.onclick=()=>{SFX.click();$$('.pc').forEach(x=>x.style.outline='');G.pick=+c.dataset.i;c.style.outline='.25rem solid var(--yel)';const f=G.slots.indexOf(null);if(f>-1&&!G.slotMode)fillSlot(f)});
+ drawSlots()}
+function drawSlots(){$('#slots').innerHTML=TIMES.map((t,i)=>{const p=G.slots[i];return '<div class="slot'+(p!==null?' full':'')+'" data-i="'+i+'"><span class="tm">'+t+'</span><span class="pg">'+(p!==null?PROGS[p][0]+' '+PROGS[p][1]:'tap a programme')+'</span></div>'}).join('');
+ $$('.slot').forEach(s=>s.onclick=()=>{const i=+s.dataset.i;if(G.slots[i]!==null){G.slots[i]=null;SFX.click();refreshCards();drawSlots();return}if(G.pick!==null)fillSlot(i)});
+ $('#bAir').disabled=G.slots.includes(null)}
+function refreshCards(){$$('.pc').forEach(c=>{c.classList.toggle('used',G.slots.includes(+c.dataset.i));c.style.outline=''})}
+function fillSlot(i){if(G.pick===null||G.slots.includes(G.pick))return;G.slots[i]=G.pick;G.pick=null;SFX.pop();refreshCards();drawSlots()}
+$('#bAir').onclick=()=>{SFX.win();$('#r3build').style.display='none';$('#bAir').style.display='none';$('#onair').style.display='flex';
+ $('#r3instr').textContent='You are ON AIR! Tell your teacher about your evening on MovaLand TV.';
+ $('#sched').innerHTML='<div class="hd"><i></i>ON AIR · MOVALAND TV TONIGHT</div>'+G.slots.map((p,i)=>'<div class="ln"><b>'+TIMES[i]+'</b> &nbsp;'+PROGS[p][0]+' '+PROGS[p][1]+'</div>').join('');
+ $('#say').innerHTML=['At 7 pm there\'s a …','I chose it because …','How often do you watch …?','What do you think of …?'].map(s=>'<span>'+s+'</span>').join('')+['brilliant','great','funny','all right','boring','awful'].map(s=>'<span class="op">'+s+'</span>').join('');}
+$('#bDone').onclick=()=>{addScore(20);finish()};
+/* ===== FINAL ===== */
+function finish(){show('final');const miss=G.r1miss+G.r2miss;const st=miss<=2?3:(miss<=6?2:1);$('#stars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
+ $('#fsum').innerHTML='You caught <b>'+G.r1ok+'</b> signals, fixed <b>'+R2.length+'</b> shows and planned your own prime time. Score: <b>'+G.score+'</b>';SFX.win();confetti()}
+function confetti(){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=[...Array(120)].map(()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*3,s:5+Math.random()*7,c:['#ff5fa2','#ffd23f','#20e3c2','#b69cff','#b6f24a'][Math.floor(Math.random()*5)],r:Math.random()*6}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.r+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++n<220)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+function reset(){clearTimers();G.score=0;G.r1miss=0;G.r2miss=0;G.r2lock=false;$('#sc').textContent=0;show('title')}
+$('#bStart').onclick=()=>{SFX.click();startR1()};
+$('#bAgain').onclick=reset;$('#bHome').onclick=reset;
+</script></body></html>
