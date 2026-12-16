@@ -34,7 +34,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#bfe6a8;font-family:
 .road.v{width:40px}
 .road.h::after{content:'';position:absolute;left:0;right:0;top:18px;height:4px;background:repeating-linear-gradient(90deg,#fff4c2 0 34px,transparent 34px 64px)}
 .road.v::after{content:'';position:absolute;top:0;bottom:0;left:18px;width:4px;background:repeating-linear-gradient(180deg,#fff4c2 0 34px,transparent 34px 64px)}
-#plots{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:3}
+#plots{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:3;pointer-events:none}
+#plots *{pointer-events:none}
 .plot{position:absolute;width:240px;height:262px}
 .lot{position:absolute;left:0;top:0;width:240px;height:222px;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 6px 0 rgba(60,90,40,.25);background:#d9c08a}
 .lot img{width:100%;height:100%;object-fit:cover;display:block}
