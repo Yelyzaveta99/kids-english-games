@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MovaLand · Midnight & Mistletoe — Christmas & New Year Lesson</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e9c46a;--gold2:#f6dd9a;--champ:#f3e3c3;--cran:#b3243b;--cran2:#e0485f;--pine:#123d33;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.11);--line:rgba(243,227,195,.18);--txt:#f7f0e3;--muted:#c2c9d4;--ok:#47c78f;--bad:#ec5a6f;--side:290px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scrollbar-color:rgba(233,196,106,.35) #07131f}
+aside{scrollbar-width:thin;scrollbar-color:rgba(233,196,106,.35) transparent}
+body{background:radial-gradient(1100px 650px at 85% -10%,rgba(233,196,106,.16),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(179,36,59,.20),transparent 60%),linear-gradient(160deg,#050e1a 0%,#0a1b2b 45%,#08201b 100%);background-attachment:fixed;color:var(--txt);font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:20px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+#snow,#fx{position:fixed;inset:0;pointer-events:none}
+#snow{z-index:1}#fx{z-index:60}
+header{position:fixed;top:0;left:0;right:0;height:78px;z-index:40;display:flex;align-items:center;gap:18px;padding:0 22px;background:linear-gradient(180deg,rgba(5,12,22,.92),rgba(5,12,22,.72));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.garland{position:fixed;top:78px;left:0;right:0;height:14px;z-index:39;display:flex;justify-content:space-around;pointer-events:none}
+.garland::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-bottom:1.5px solid rgba(243,227,195,.25);border-radius:0 0 50% 50%/0 0 100% 100%}
+.garland i{width:7px;height:9px;border-radius:50%;margin-top:3px;background:var(--gold);box-shadow:0 0 10px 3px rgba(233,196,106,.55);animation:twinkle 2.6s infinite ease-in-out}
+.garland i:nth-child(3n){background:var(--cran2);box-shadow:0 0 10px 3px rgba(224,72,95,.5);animation-delay:.8s}
+.garland i:nth-child(3n+1){background:#fff6dc;box-shadow:0 0 10px 3px rgba(255,246,220,.5);animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.logo{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800;font-size:34px;letter-spacing:.5px;background:linear-gradient(100deg,#fff3cf 0%,#e9c46a 40%,#fff8e6 55%,#d9a441 75%,#f6dd9a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;white-space:nowrap;text-shadow:0 0 30px rgba(233,196,106,.15)}
+.logo small{font-style:normal;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;letter-spacing:3px;color:var(--gold);-webkit-text-fill-color:var(--gold);margin-left:8px;vertical-align:middle;opacity:.85}
+@keyframes shine{to{background-position:-200% 0}}
+.htitle{flex:1;min-width:0;font-size:17px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htitle b{color:var(--champ);font-weight:600}
+.prog{width:190px;height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog>div{height:100%;width:0;background:linear-gradient(90deg,var(--cran2),var(--gold));transition:width .6s}
+.hbtn{width:50px;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--glass);font-size:22px;display:grid;place-items:center;transition:.2s}
+.hbtn:hover{background:var(--glass2);transform:translateY(-1px)}
+.hbtn.off{opacity:.55}
+.hbtn.wide{width:auto;padding:0 16px;font-size:17px;gap:8px;display:flex}
+aside{position:fixed;top:92px;left:0;bottom:0;width:var(--side);z-index:30;padding:16px 14px 30px;overflow-y:auto;background:linear-gradient(180deg,rgba(6,16,28,.75),rgba(6,20,22,.75));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-right:1px solid var(--line);transition:transform .35s}
+body.noside aside{transform:translateX(-100%)}
+aside h4{margin:4px 8px 12px;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 10px;margin-bottom:4px;border-radius:12px;border:1px solid transparent;background:transparent;font-size:17px;line-height:1.25;transition:.2s}
+.sitem:hover{background:var(--glass)}
+.sitem.on{background:linear-gradient(90deg,rgba(233,196,106,.18),rgba(233,196,106,.04));border-color:rgba(233,196,106,.35)}
+.sitem .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:rgba(255,255,255,.08);color:var(--champ)}
+.sitem.done .n{background:var(--ok);color:#06261a}
+.sitem .t{flex:1}
+.sitem .m{font-size:13px;color:var(--muted);white-space:nowrap}
+.total{margin:14px 8px 0;font-size:15px;color:var(--muted)}
+main{position:relative;z-index:5;padding:118px 40px 60px calc(var(--side) + 40px);transition:padding .35s}
+body.noside main{padding-left:40px}
+.stage{display:none;max-width:1120px;margin:0 auto;animation:fadeUp .55s ease}
+.stage.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.stage h2{font-size:46px;line-height:1.1;margin:6px 0 10px;font-weight:700}
+.stage h2 em{color:var(--gold2)}
+.lead{font-size:21px;color:#dfe5ee;margin:0 0 22px;max-width:900px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.pad{padding:22px 24px}
+.btn{border:none;border-radius:14px;padding:12px 22px;font-weight:600;font-size:19px;background:linear-gradient(135deg,#f6dd9a,#d9a441);color:#2a1c05;box-shadow:0 6px 20px rgba(233,196,106,.25);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(233,196,106,.35)}
+.btn.ghost{background:var(--glass);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.cran{background:linear-gradient(135deg,#e0485f,#9e1f34);color:#fff;box-shadow:0 6px 20px rgba(224,72,95,.25)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.navrow{display:flex;justify-content:space-between;margin-top:34px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:16px}
+.score{font-size:18px;color:var(--champ)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.pop{animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.06)}}
+/* hero */
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:250px;margin-bottom:24px;display:flex;align-items:flex-end;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;transform:scale(1.04);animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.14) translate(-2%,-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,20,.92) 0%,rgba(4,10,20,.55) 55%,rgba(4,10,20,.1))}
+.hero .in{position:relative;z-index:2;padding:30px 34px}
+.hero h1{font-size:58px;line-height:1.02;margin:6px 0 8px}
+.hero h1 span{background:linear-gradient(100deg,#fff3cf,#e9c46a,#e0485f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;font-size:21px;color:#e8ecf2;max-width:620px}
+/* vibe */
+.vibe{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px}
+.vs{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:20px}
+.opt{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:16px;padding:14px 10px;text-align:center;font-size:19px;font-weight:500;transition:.2s;line-height:1.25}
+.opt .e{display:block;font-size:34px;margin-bottom:4px}
+.opt:hover{background:rgba(255,255,255,.1)}
+.opt.pick{background:linear-gradient(135deg,rgba(233,196,106,.32),rgba(224,72,95,.25));border-color:var(--gold);box-shadow:0 0 0 2px rgba(233,196,106,.4),0 0 24px rgba(233,196,106,.25)}
+.opt.dim{opacity:.45}
+.why{grid-column:1/-1;font-size:16px;color:var(--gold2);text-align:center;min-height:22px}
+.qs{margin-top:22px}
+.qs li{margin:8px 0;font-size:21px}
+/* vocab */
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{border:none;background:transparent;padding:10px 18px;font-size:17px}
+.seg button.on{background:var(--gold);color:#2a1c05;font-weight:600}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.vcard{perspective:1200px;height:345px;cursor:pointer}
+.vin{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.vcard.flip .vin{transform:rotateY(180deg)}
+.vf,.vb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:0 14px 36px rgba(0,0,0,.3)}
+.vb{transform:rotateY(180deg);padding:16px 16px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#1b2a3d,#132a26)}
+.vf .ph{height:205px;background:#0b1522 center/cover no-repeat;display:grid;place-items:center;font-size:84px}
+.ph.emo{background:radial-gradient(circle at 50% 40%,rgba(233,196,106,.35),transparent 60%),linear-gradient(135deg,#3a1220,#0f2a3a)}
+.vf .w{padding:12px 14px 0;font-family:'Playfair Display',serif;font-size:27px;font-weight:700;line-height:1.1}
+.vf .s{padding:4px 14px;font-size:15px;color:var(--gold2);letter-spacing:1px}
+.vcard.known .vf{box-shadow:0 0 0 3px var(--ok),0 14px 36px rgba(0,0,0,.3)}
+.vb .w2{font-family:'Playfair Display',serif;font-size:23px;font-weight:700;color:var(--gold2)}
+.vb .ipa{font-size:15px;color:var(--muted)}
+.vb .d{font-size:17px;line-height:1.35}
+.vb .x{font-size:16px;font-style:italic;color:#ffe3e8;line-height:1.35;border-left:3px solid var(--cran2);padding-left:9px}
+.vb .acts{margin-top:auto;display:flex;gap:8px}
+.mini{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:15px;white-space:nowrap;flex:1}
+.mini.on{background:var(--ok);color:#06261a;border-color:var(--ok);font-weight:600}
+.testmode .vf .w{filter:blur(9px);opacity:.7}
+.testmode .vf .s{visibility:hidden}
+/* polaroid */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:24px}
+.pol{background:#f9f4ea;padding:10px 10px 0;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));transition:.25s;border:none;color:#2b2420;position:relative}
+.pol:hover{transform:rotate(0) translateY(-4px) scale(1.02)}
+.pol img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
+.pol .cap{font-family:'Caveat','Playfair Display',cursive;font-size:26px;height:48px;display:grid;place-items:center;color:#7a1f2e;font-weight:700}
+.pol .num{position:absolute;top:16px;left:16px;width:32px;height:32px;border-radius:50%;background:rgba(5,12,22,.8);color:var(--gold2);display:grid;place-items:center;font-size:16px;font-weight:700}
+.pol.sel{box-shadow:0 0 0 4px var(--gold),0 14px 30px rgba(0,0,0,.45);transform:scale(1.03)}
+.pol.ok{box-shadow:0 0 0 4px var(--ok),0 14px 30px rgba(0,0,0,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:99px;padding:10px 20px;font-size:20px;font-weight:500;transition:.2s}
+.chip:hover{background:rgba(255,255,255,.14)}
+.chip.sel{background:var(--gold);color:#2a1c05;border-color:var(--gold)}
+.chip.used{opacity:.3;pointer-events:none}
+/* sort */
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.bin{min-height:250px;padding:16px;border-radius:22px;border:2px dashed rgba(243,227,195,.3);background:rgba(255,255,255,.04);text-align:left;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.bin:hover{border-color:var(--gold);background:rgba(233,196,106,.08)}
+.bin h3{margin:0 0 4px;font-size:24px}
+.bin .ic{font-size:30px}
+.bin .chip{pointer-events:none;background:rgba(71,199,143,.18);border-color:rgba(71,199,143,.6);align-self:flex-start}
+/* gap */
+.gaps{display:flex;flex-direction:column;gap:14px}
+.gap{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 20px}
+.gap .no{width:40px;height:40px;border-radius:12px;background:rgba(233,196,106,.15);color:var(--gold2);display:grid;place-items:center;font-weight:700}
+.gap .sent{font-size:22px;line-height:1.8}
+.gap input{font:inherit;font-size:21px;font-weight:600;color:#fff;background:rgba(0,0,0,.3);border:none;border-bottom:2px solid var(--gold);border-radius:8px 8px 0 0;padding:2px 10px;min-width:220px;outline:none;transition:.2s}
+.gap input:focus{background:rgba(233,196,106,.12)}
+.gap input.ok{border-color:var(--ok);background:rgba(71,199,143,.15)}
+.gap input.bad{border-color:var(--bad);background:rgba(236,90,111,.12)}
+.gap .hint{font-size:16px;color:var(--muted)}
+.gap .hint b{color:var(--gold2);letter-spacing:2px}
+/* caption */
+.post{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+.ig{background:#0d0f14;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.ig .top{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:16px;font-weight:600}
+.ig .av{width:34px;height:34px;border-radius:50%;background:conic-gradient(#e9c46a,#e0485f,#8a3ffc,#e9c46a);padding:2px}
+.ig .av i{display:block;width:100%;height:100%;border-radius:50%;background:#123d33}
+.ig img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.ig .bar{padding:10px 14px 0;font-size:24px;display:flex;gap:14px}
+.ig .likes{padding:4px 14px 0;font-size:15px;font-weight:600}
+.ig .ctext{padding:4px 14px 16px;font-size:17px;min-height:54px;word-wrap:break-word}
+.ig .ctext b{margin-right:6px}
+.copt{display:block;width:100%;text-align:left;margin-bottom:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:14px;padding:12px 16px;font-size:19px;transition:.2s}
+.copt:hover{background:rgba(255,255,255,.1)}
+.copt.ok{border-color:var(--ok);background:rgba(71,199,143,.16)}
+.copt.bad{border-color:var(--bad);background:rgba(236,90,111,.13)}
+.fb{min-height:28px;font-size:17px;color:var(--gold2);margin:4px 0 12px}
+textarea,.tin{width:100%;font:inherit;font-size:20px;color:var(--txt);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;resize:vertical}
+textarea:focus,.tin:focus{border-color:var(--gold)}
+textarea:disabled{opacity:.45}
+.detect{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;min-height:38px}
+.meter{padding:7px 16px;border-radius:99px;font-weight:700;font-size:16px;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:.3s}
+.meter.l1{background:rgba(233,196,106,.25);border-color:var(--gold);box-shadow:0 0 18px rgba(233,196,106,.4)}
+.meter.l2{background:linear-gradient(135deg,#e9c46a,#e0485f);color:#fff;border-color:transparent;box-shadow:0 0 26px rgba(224,72,95,.55)}
+.tw{background:rgba(233,196,106,.18);color:var(--gold2);border-radius:6px;padding:0 5px;font-weight:600}
+.dots{display:flex;gap:10px;margin-bottom:16px}
+.dots button{border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:8px 16px;font-size:16px}
+.dots button.on{background:var(--gold);color:#2a1c05;font-weight:600}
+.dots button.done::after{content:" ✓";color:var(--ok)}
+/* reading */
+.mag{display:grid;grid-template-columns:260px 1fr;gap:22px}
+.tabs{display:flex;flex-direction:column;gap:12px}
+.tab{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--glass);transition:.2s}
+.tab:hover{background:var(--glass2)}
+.tab.on{background:linear-gradient(135deg,rgba(233,196,106,.28),rgba(224,72,95,.18));border-color:var(--gold)}
+.tab .cc{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;letter-spacing:1px;background:#f9f4ea;color:#7a1f2e;font-family:'Playfair Display',serif}
+.tab .tt{font-size:19px;font-weight:600;line-height:1.2}
+.tab .ts{font-size:14px;color:var(--muted)}
+.tab.seen .ts::after{content:"  ✓ read";color:var(--ok)}
+.article{padding:0;overflow:hidden}
+.article .cover{height:250px;background:#000 center/cover no-repeat;position:relative}
+.article .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,20,30,.95))}
+.article .cover .emo{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;background:radial-gradient(circle at 50% 50%,rgba(233,196,106,.3),transparent 60%),linear-gradient(135deg,#4a1322,#0f2a3a)}
+.article .cover h3{position:absolute;left:28px;bottom:14px;z-index:2;margin:0;font-size:38px}
+.article .body{padding:18px 30px 26px;font-size:21px;line-height:1.65}
+.article .body p{margin:0 0 14px}
+.article .body p:first-child::first-letter{font-family:'Playfair Display',serif;font-size:62px;float:left;line-height:.9;padding:6px 10px 0 0;color:var(--gold)}
+.tw{cursor:help;position:relative}
+.tip{position:fixed;z-index:70;max-width:320px;background:#f9f4ea;color:#2b2420;border-radius:14px;padding:10px 14px;font-size:17px;box-shadow:0 14px 30px rgba(0,0,0,.4);display:none}
+.intro{font-size:21px;margin-bottom:18px;color:#e5e9ef}
+/* check */
+.tf{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 20px;margin-bottom:12px}
+.tf .q{font-size:20px}
+.tfb{display:flex;gap:8px}
+.tfb button,.mcb button{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:12px;padding:8px 14px;font-size:17px;transition:.2s}
+.tfb button:hover,.mcb button:hover{background:rgba(255,255,255,.13)}
+.tfb button.ok,.mcb button.ok{background:rgba(71,199,143,.25);border-color:var(--ok)}
+.tfb button.bad,.mcb button.bad{background:rgba(236,90,111,.2);border-color:var(--bad)}
+.ex{grid-column:1/-1;font-size:16px;color:var(--gold2);display:none}
+.ex.on{display:block}
+.mcq{padding:16px 20px;margin-bottom:12px}
+.mcq .q{font-size:20px;margin-bottom:10px}
+.mcb{display:flex;gap:10px;flex-wrap:wrap}
+.sub{font-family:'Playfair Display',serif;font-size:28px;margin:26px 0 12px}
+/* card builder */
+.builder{display:grid;grid-template-columns:1fr 430px;gap:24px;align-items:start}
+.grp{margin-bottom:16px}
+.grp .gl{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:99px;padding:8px 16px;font-size:17px;transition:.2s}
+.pill.on{background:linear-gradient(135deg,#f6dd9a,#d9a441);color:#2a1c05;border-color:transparent;font-weight:600}
+.hcard{position:sticky;top:110px;border-radius:24px;overflow:hidden;min-height:560px;background:#000;box-shadow:0 26px 60px rgba(0,0,0,.55);border:1px solid rgba(233,196,106,.45)}
+.hcard .bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.5;transition:background-image .5s}
+.hcard .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,22,.35),rgba(5,12,22,.92) 60%)}
+.hcard .cnt{position:relative;z-index:2;padding:26px 26px 20px;display:flex;flex-direction:column;min-height:560px}
+.hcard .ck{font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.hcard h3{font-size:34px;margin:6px 0 14px;line-height:1.1}
+.hcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.hcard .tags span{font-size:14px;padding:5px 11px;border-radius:99px;background:rgba(233,196,106,.2);border:1px solid rgba(233,196,106,.4)}
+.hcard .txt{font-size:18px;line-height:1.5;flex:1;white-space:pre-wrap;word-wrap:break-word}
+.hcard .res{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(179,36,59,.35);border:1px solid rgba(224,72,95,.5);font-size:17px}
+.hcard .sig{margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;color:var(--gold2);font-size:18px;text-align:right}
+.hcard.sealed{animation:pop .6s;box-shadow:0 0 0 3px var(--gold),0 0 60px rgba(233,196,106,.45)}
+.stats{font-size:16px;color:var(--muted);margin-top:8px}
+/* deck */
+.deckwrap{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+.deck{position:relative;height:430px;perspective:1400px;cursor:pointer}
+.deck .shadow{position:absolute;inset:14px -10px -14px 10px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid var(--line);transform:rotate(2.5deg)}
+.deck .shadow.s2{transform:rotate(-2deg);inset:8px 6px -8px -6px}
+.dcard{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.deck.flip .dcard{transform:rotateY(180deg)}
+.dface{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:34px 40px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(233,196,106,.45);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.dface.front{background:radial-gradient(600px 300px at 100% 0%,rgba(233,196,106,.25),transparent 60%),linear-gradient(145deg,#5c1325,#1a0f2a 55%,#0b2a33)}
+.dface.back{transform:rotateY(180deg);background:linear-gradient(145deg,#103a31,#0b1f33)}
+.dtype{font-size:15px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+.dq{font-family:'Playfair Display',serif;font-size:38px;line-height:1.2;font-weight:700}
+.dhint{margin-top:22px;font-size:16px;color:var(--muted)}
+.dface.back h4{margin:0 0 10px;color:var(--gold2);font-size:20px}
+.dface.back ul{margin:0 0 16px;padding-left:22px;font-size:20px}
+.takes{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.phr li{margin:6px 0;font-size:18px}
+/* finale */
+.qz{padding:28px 32px;text-align:center}
+.qz .timer{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:18px}
+.qz .timer div{height:100%;background:linear-gradient(90deg,var(--gold),var(--cran2));width:100%}
+.qz .qq{font-family:'Playfair Display',serif;font-size:34px;margin:10px 0 18px;line-height:1.25}
+.qz img{width:420px;max-width:100%;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.4);margin-bottom:16px;aspect-ratio:4/3;object-fit:cover}
+.qopts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;margin:0 auto}
+.qopts button{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:16px;padding:16px;font-size:22px;font-weight:600;transition:.2s}
+.qopts button:hover{background:rgba(255,255,255,.14)}
+.qopts button.ok{background:rgba(71,199,143,.3);border-color:var(--ok)}
+.qopts button.bad{background:rgba(236,90,111,.25);border-color:var(--bad)}
+.complete{text-align:center;padding:40px 30px;display:none}
+.complete.on{display:block;animation:fadeUp .7s}
+.complete h2{font-size:56px;margin:8px 0}
+.big{font-size:64px;font-family:'Playfair Display',serif;color:var(--gold2);font-weight:800}
+.badges{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:24px 0}
+.bdg{width:150px;padding:16px 10px;border-radius:20px;background:var(--glass);border:1px solid var(--line);font-size:15px;opacity:.35;filter:grayscale(1);transition:.4s}
+.bdg.on{opacity:1;filter:none;border-color:var(--gold);box-shadow:0 0 22px rgba(233,196,106,.25)}
+.bdg i{display:block;font-style:normal;font-size:40px;margin-bottom:6px}
+@media (max-width:1180px){.vgrid{grid-template-columns:repeat(3,1fr)}.pgrid{grid-template-columns:repeat(3,1fr)}.builder,.deckwrap{grid-template-columns:1fr}.hcard{position:relative;top:0}}
+@media (max-width:900px){aside{transform:translateX(-100%)}body.side-open aside{transform:none}main{padding-left:22px!important;padding-right:22px}.vibe,.post,.mag,.bins{grid-template-columns:1fr}.vgrid,.pgrid{grid-template-columns:repeat(2,1fr)}.htitle,.prog{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="fx"></canvas>
+<header>
+  <button class="hbtn" id="menuBtn" title="Show or hide the stage menu" aria-label="Stage menu">☰</button>
+  <div class="logo">MovaLand<small>ENGLISH</small></div>
+  <div class="htitle"><b>Midnight &amp; Mistletoe</b> · <span id="hStage">Stage 1 of 11</span></div>
+  <div class="prog" title="Lesson progress"><div id="progBar"></div></div>
+  <span class="badge" id="hTime">⏱ 50 min</span>
+  <button class="hbtn" id="snowBtn" title="Snow on (click to turn off)" aria-label="Snow">❄️</button>
+  <button class="hbtn" id="muteBtn" title="Sound on (click to turn off)" aria-label="Sound">🔊</button>
+</header>
+<div class="garland" id="garland"></div>
+<aside id="side">
+  <h4>Lesson stages</h4>
+  <div id="stageList"></div>
+  <div class="total">Total: about 50 minutes · 1-to-1</div>
+</aside>
+<main id="main"></main>
+<div class="tip" id="tip"></div>
+<script>
+var IMG=function(n){return 'images/'+n+'.svg'};
+var STAGES=[
+ {t:'Vibe Check',s:'Warm-up',m:3,b:'Vibe Checker',i:'🕯️'},
+ {t:'Vocabulary Studio',s:'12 words',m:6,b:'Word Collector',i:'📚'},
+ {t:'Photo Match',s:'click & match',m:3,b:'Photo Detective',i:'📸'},
+ {t:'Click & Sort',s:'categories',m:3,b:'Sort Master',i:'🗂️'},
+ {t:'Mind the Gap',s:'typing',m:6,b:'Gap Hunter',i:'⌨️'},
+ {t:'Caption Studio',s:'photos & writing',m:5,b:'Caption Creator',i:'💬'},
+ {t:'Traditions Around the World',s:'reading',m:7,b:'Culture Explorer',i:'🌍'},
+ {t:'Reading Check',s:'true / false / quiz',m:4,b:'Sharp Reader',i:'🔍'},
+ {t:'Design Your Holiday Card',s:'writing',m:5,b:'Card Designer',i:'💌'},
+ {t:'Hot Takes',s:'speaking',m:5,b:'Hot-Take Hero',i:'🔥'},
+ {t:'Lightning Finale',s:'fast review',m:3,b:'Lightning Champion',i:'⚡'}
+];
+var V=[
+ {id:'fairy',w:'fairy lights',st:'FAI-ry lights',ipa:'/ˈfeəri laɪts/',pos:'noun (plural)',img:'fairy-lights',def:'small electric lights on a long wire that you use to decorate a room, a window or a tree',ex:'I hung fairy lights around my window, and now my room looks so cozy.',re:/fairy[\s-]*lights?/i,cat:0},
+ {id:'wreath',w:'wreath',st:'WREATH (one syllable)',ipa:'/riːθ/',pos:'noun',img:'wreath',def:'a circle of leaves, branches or flowers that people hang on their front door at Christmas',ex:'Our neighbours have a huge wreath with dried oranges on their door.',re:/\bwreaths?\b/i,cat:0},
+ {id:'mist',w:'mistletoe',st:'MIS-tle-toe',ipa:'/ˈmɪsltəʊ/',pos:'noun',img:'mistletoe',def:'a plant with small white berries; by tradition, two people who stand under it should kiss',ex:'Watch out! You are standing right under the mistletoe.',re:/\bmistletoe\b/i,cat:0},
+ {id:'carol',w:'carol',st:'CA-rol',ipa:'/ˈkærəl/',pos:'noun',img:'carols',def:'a traditional song that people sing at Christmas',ex:'A group of students sang carols outside the shopping centre.',re:/\bcarol(s|ing|ling|ers?)?\b/i,cat:0},
+ {id:'stuff',w:'stocking stuffer',st:'STOCK-ing STUFF-er',ipa:'/ˈstɒkɪŋ ˌstʌfə/',pos:'noun',img:'stockings',def:'a small, cheap present that you put in a Christmas stocking',ex:'Lip balm and funny socks are perfect stocking stuffers.',re:/stocking[\s-]*stuffers?/i,cat:1},
+ {id:'santa',w:'Secret Santa',st:'SEC-ret SAN-ta',ipa:'/ˌsiːkrət ˈsæntə/',pos:'noun',emo:'🎭',def:'a game where everyone in a group secretly buys a present for one person whose name they picked',ex:'Our class is doing Secret Santa, and I picked my best friend!',re:/secret[\s-]*santa/i,cat:1},
+ {id:'eleph',w:'white elephant',st:'WHITE EL-e-phant',ipa:'/ˌwaɪt ˈelɪfənt/',pos:'noun',emo:'🐘',def:'a party game where people bring funny or useless presents and can “steal” each other’s gifts',ex:'At the white elephant party, my uncle stole my giant rubber duck.',re:/white[\s-]*elephants?/i,cat:1},
+ {id:'unwrap',w:'unwrap',st:'un-WRAP',ipa:'/ʌnˈræp/',pos:'verb',img:'unwrap',def:'to take the paper off a present',ex:'I can never wait — I always unwrap my presents too early.',re:/\bunwrap(s|ped|ping)?\b/i,cat:1},
+ {id:'ginger',w:'gingerbread',st:'GIN-ger-bread',ipa:'/ˈdʒɪndʒəbred/',pos:'noun',img:'gingerbread',def:'a sweet, spicy cake or biscuit made with ginger, often in the shape of a person or a house',ex:'We tried to build a gingerbread house, but the roof fell in.',re:/\bgingerbread\b/i,cat:2},
+ {id:'boxing',w:'Boxing Day',st:'BOX-ing DAY',ipa:'/ˈbɒksɪŋ deɪ/',pos:'noun',emo:'🛍️',def:'26 December, a holiday in the UK, famous for big sales and leftovers',ex:'On Boxing Day we go for a long walk and eat all the leftovers.',re:/boxing[\s-]*day/i,cat:2},
+ {id:'count',w:'countdown',st:'COUNT-down',ipa:'/ˈkaʊntdaʊn/',pos:'noun',img:'countdown',def:'counting backwards to zero, for example in the last ten seconds before midnight on New Year’s Eve',ex:'We watched the countdown on the rooftop and screamed “Happy New Year!”',re:/count[\s-]*downs?/i,cat:2},
+ {id:'resol',w:'New Year’s resolution',st:'res-o-LU-tion',ipa:'/ˌrezəˈluːʃn/',pos:'noun',emo:'🎯',def:'a promise that you make to yourself to do something better in the new year',ex:'My New Year’s resolution is to spend less time on my phone.',re:/resolutions?/i,cat:2}
+];
+var VBY={};V.forEach(function(v){VBY[v.id]=v});
+var CATS=[{n:'Decorations & Atmosphere',i:'✨'},{n:'Gifts & Games',i:'🎁'},{n:'Food, Days & Traditions',i:'🗓️'}];
+var VIBE=[['Hot chocolate','Mulled cider','☕','🍎'],['Real tree','Fake tree','🌲','🎄'],['Ugly Christmas jumper','Matching pyjamas','🧶','🛌'],['Christmas movies','Christmas songs','🎬','🎧'],['Big party','Cozy night in','🎉','🕯️'],['Fireworks at midnight','Asleep before midnight','🎆','😴']];
+var WHY=['Why? Tell your teacher in one sentence.','Good choice! Explain it in 5+ words.','Interesting… What does your family choose?','Say why — and give an example.','Okay! When did you last do that?','Bold. Convince your teacher in one sentence!'];
+var OPENERS=['When does the festive season start for you — 1 December or the first Christmas song you hear in a shop?','What is the best part of the winter holidays for you, and what is the most overrated?','How does your family usually celebrate New Year’s Eve?'];
+var MATCH=['fairy','wreath','mist','ginger','unwrap','stuff','carol','count'];
+var GAPS=[
+ {s:'Our class is doing ___ this year. I picked Max’s name, so I have to buy him something under 10 euros.',a:['secret santa'],cue:'S_____ S____',h:'a game: you secretly buy a present for one person'},
+ {s:'I decorated my room with ___ , so it looks really cozy at night.',a:['fairy lights','fairy light','fairylights'],cue:'f____ l_____',h:'small electric lights on a long wire'},
+ {s:'My little brother wakes up at 6 a.m. to ___ his presents.',a:['unwrap'],cue:'u_____',h:'take the paper off'},
+ {s:'Mum hung a beautiful ___ of pine branches on our front door.',a:['wreath'],cue:'w_____',h:'a circle of leaves or branches'},
+ {s:'Funny socks and lip balm are perfect ___ .',a:['stocking stuffers','stocking stuffer'],cue:'s_______ s_______',h:'small, cheap presents for a Christmas stocking'},
+ {s:'Ten, nine, eight… We watched the ___ to midnight on the big screen.',a:['countdown','count down','count-down'],cue:'c________',h:'counting backwards to zero'},
+ {s:'In the UK, 26 December is called ___ , and the shops have huge sales.',a:['boxing day'],cue:'B_____ D__',h:'the day after Christmas'},
+ {s:'My ___ is to spend less time on TikTok and more time outside.',a:['new years resolution','new year resolution'],cue:'N__ Y_____ r_________',h:'a promise to yourself for the new year'}
+];
+var POSTS=[
+ {img:'fairy-lights',user:'cozy.club',opts:['Fairy lights on, phone off. Peak cozy season ✨','Summer beach day with the squad 🌊','Ten, nine, eight… countdown on the rooftop 🎆'],a:0,ex:['Yes! The fairy lights and the cozy blanket match perfectly.','No — look at the window. It is winter, not summer!','Not quite. It is a quiet night in, not a New Year’s Eve party.']},
+ {img:'gingerbread',user:'bake.or.break',opts:['Unwrapping presents at 6 a.m. like a little kid 🎁','Gingerbread decorating: 10/10 effort, 4/10 result 😂','Front door glow-up: new wreath just dropped 🌿'],a:1,ex:['No presents here — look at the hands and the icing.','Yes! Icing, cookies and a little gingerbread house.','There is no door in this photo.']},
+ {img:'countdown',user:'midnight.crew',opts:['Boxing Day sales left me with zero money 🛍️','Cozy carols by the fire 🎶','Ten, nine, eight… rooftop countdown with my people 🎆'],a:2,ex:['No shops in this photo — it is midnight on a rooftop.','There is no fire here — those are fireworks!','Yes! Sparklers, fireworks and a city at midnight.']}
+];
+var READ=[
+ {cc:'JP',n:'Japan',s:'Chicken for Christmas',emo:'🍗',title:'Christmas Eve? Order the chicken!',p:['In Japan, Christmas is not a national holiday, so most people go to school or work as usual. But on Christmas Eve, millions of families eat… fried chicken from KFC. It all started with a clever advertising campaign in 1974, and now the tradition is so popular that people order their Christmas chicken weeks in advance.','For dessert, there is a soft Christmas cake with strawberries and cream. Christmas Eve is also a romantic night for couples, a bit like Valentine’s Day. Big cities sparkle with millions of [fairy lights], and young people love taking photos of the light shows.']},
+ {cc:'IS',n:'Iceland',s:'The Christmas Book Flood',img:'fairy-lights',title:'The Christmas Book Flood',p:['Icelanders have one of the cosiest traditions in the world: Jólabókaflóð, or the “Christmas Book Flood”. Lots of new books come out in the autumn, and on Christmas Eve people [unwrap] at least one book as a present. Then they spend the evening in bed or on the sofa, reading and eating chocolate.','Iceland also has thirteen “Yule Lads” — funny, troll-like characters who visit children during the 13 nights before Christmas. Children leave a shoe on the windowsill, and the Yule Lads put a small gift inside, a bit like a [stocking stuffer]. Badly behaved kids might find a rotten potato instead!']},
+ {cc:'ES',n:'Spain',s:'Lottery songs & lucky grapes',img:'countdown',title:'Lottery songs and lucky grapes',p:['In Spain, the holiday season really begins on 22 December with El Gordo (“The Fat One”), one of the biggest lotteries in the world. Schoolchildren sing the winning numbers on live TV, and the whole country listens — it almost sounds like a strange [carol].','On New Year’s Eve, everyone waits for the [countdown] to midnight. When the clock strikes twelve, people eat twelve grapes — one with each chime. Each grape brings good luck for one month of the new year. It is harder than it sounds, so many people buy small grapes without seeds! After that, it is time to make a [New Year’s resolution].']},
+ {cc:'UK',n:'The UK',s:'Boxing Day & crackers',img:'stockings',title:'Boxing Day, crackers and mistletoe',p:['In the UK, the day after Christmas, 26 December, is called [Boxing Day]. It has nothing to do with the sport! In the past, rich families gave “Christmas boxes” with money or food to their servants and workers on this day. Today, Boxing Day means big sales in the shops, long walks, football matches and lots of leftovers.','At Christmas dinner, British families also pull Christmas crackers: colourful paper tubes that go “bang!” when two people pull them. Inside, there is a paper crown, a terrible joke and a tiny gift. And if you stand under the [mistletoe], someone might kiss you — so be careful where you stand!']}
+];
+var TF=[
+ {q:'In Japan, Christmas Day is a national holiday.',a:'F',e:'False — most people go to school or work as usual.'},
+ {q:'Many Japanese families order their Christmas chicken weeks in advance.',a:'T',e:'True — the tradition is so popular that people order weeks before.'},
+ {q:'In Iceland, people usually get a book on Christmas Eve.',a:'T',e:'True — they unwrap at least one book and read all evening.'},
+ {q:'Icelandic teenagers prefer e-books to paper books.',a:'DS',e:'Doesn’t say — the article doesn’t mention e-books at all.'},
+ {q:'In Spain, people eat the twelve grapes before the countdown starts.',a:'F',e:'False — they eat one grape with each chime at midnight.'},
+ {q:'Boxing Day got its name from the sport of boxing.',a:'F',e:'False — it comes from “Christmas boxes” for servants and workers.'},
+ {q:'Most people in the UK go to a football match on Boxing Day.',a:'DS',e:'Doesn’t say — football is mentioned, but not how many people go.'}
+];
+var MC=[
+ {q:'What do schoolchildren do during the El Gordo lottery?',o:['They sell the tickets','They sing the winning numbers','They eat twelve grapes'],a:1,e:'They sing the winning numbers on live TV.'},
+ {q:'Why is Christmas Eve special for couples in Japan?',o:['It is a romantic night, like Valentine’s Day','They give each other books','They go to football matches'],a:0,e:'It is a romantic night, a bit like Valentine’s Day.'},
+ {q:'What is inside a Christmas cracker?',o:['Fried chicken and cake','A shoe and a potato','A paper crown, a joke and a tiny gift'],a:2,e:'A paper crown, a terrible joke and a tiny gift.'},
+ {q:'What might a badly behaved child in Iceland find in their shoe?',o:['A lottery ticket','A rotten potato','A piece of gingerbread'],a:1,e:'The Yule Lads might leave a rotten potato!'}
+];
+var DESIGN=[
+ {k:'vibe',l:'The vibe',o:[['Cozy night in','fairy-lights'],['Rooftop party','countdown'],['Snowy city walk','carols'],['Fireplace & family','stockings']]},
+ {k:'music',l:'The soundtrack',o:[['Classic carols'],['Lo-fi Christmas beats'],['Pop hits'],['Just the fireplace']]},
+ {k:'treat',l:'The treat',o:[['Gingerbread'],['Hot chocolate'],['Mince pies'],['Strawberry Christmas cake']]},
+ {k:'game',l:'The gift game',o:[['Secret Santa'],['White elephant'],['Stocking stuffers only'],['Unwrap everything at midnight']]},
+ {k:'mid',l:'The midnight moment',o:[['Watching the countdown'],['Fireworks'],['Twelve lucky grapes'],['Making a wish']]}
+];
+var DECK=[
+ {t:'Would you rather',q:'Get one expensive present — or ten funny stocking stuffers?',f:['Which is more fun to unwrap?','What is the best cheap present you ever got?']},
+ {t:'Hot take',q:'New Year’s resolutions are pointless. Nobody keeps them.',f:['Have you ever kept a resolution?','What makes a resolution realistic?']},
+ {t:'Would you rather',q:'Spend Christmas Eve at a huge party — or at home with fairy lights and a movie?',f:['Who would you invite?','Which movie would you choose and why?']},
+ {t:'Hot take',q:'Shops should not play Christmas songs before December.',f:['When is “too early” for carols?','Which Christmas song do you secretly love?']},
+ {t:'Would you rather',q:'Organise a Secret Santa for your class — or a white elephant game for your family?',f:['What is the funniest gift you can imagine?','What would your budget be?']},
+ {t:'Hot take',q:'Gingerbread is the most overrated Christmas treat.',f:['What is the best holiday food in your family?','Sweet or savoury — which team are you?']},
+ {t:'Would you rather',q:'Spend the holidays in Iceland for the Book Flood — or in Japan for a KFC Christmas?',f:['Which tradition from the article would you bring to your country?','Which one is the strangest?']},
+ {t:'Hot take',q:'It is totally okay to regift a present you don’t like.',f:['Have you ever regifted something?','How do you react to a present you don’t like?']}
+];
+var PHRASES=['Honestly, I’d rather… because…','For me, it’s a no-brainer:…','I see your point, but…','I partly agree. On the one hand… on the other hand…','No way! I think…'];
+var FIN=[
+ {img:'mistletoe',q:'What is this plant called?',o:['wreath','mistletoe','gingerbread','carol'],a:1},
+ {q:'“A promise you make to yourself for the new year.”',o:['countdown','Boxing Day','New Year’s resolution','Secret Santa'],a:2},
+ {q:'It’s 26 December in London and the shops have huge sales. What day is it?',o:['Boxing Day','Christmas Eve','New Year’s Eve','Secret Santa'],a:0},
+ {img:'stockings',q:'Small, cheap presents for these are called…',o:['white elephants','fairy lights','stocking stuffers','wreaths'],a:2},
+ {q:'Everyone picks a name and secretly buys a present for that person.',o:['white elephant','Secret Santa','countdown','carol'],a:1},
+ {q:'A party game where you can “steal” someone else’s funny gift.',o:['unwrap','mistletoe','white elephant','Boxing Day'],a:2},
+ {img:'carols',q:'What are they singing?',o:['carols','resolutions','wreaths','countdowns'],a:0},
+ {q:'“Ten, nine, eight…” before midnight is the…',o:['gingerbread','countdown','stocking stuffer','wreath'],a:1},
+ {img:'wreath',q:'What is on the door?',o:['mistletoe','fairy lights','a wreath','a carol'],a:2},
+ {q:'You take the paper off a present. You ___ it.',o:['unwrap','unpack','undo','uncover'],a:0}
+];
+
+function $(id){return document.getElementById(id)}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/[’'‘]/g,'').replace(/[^a-z\s-]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim()}
+function bump(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- sound ---------- */
+var SFX=(function(){var AC=null,master=null,muted=false,VOL=0.35;try{muted=localStorage.getItem('ml_teen_xmas_mute')==='1'}catch(e){}
+ function ensure(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();master=AC.createGain();master.gain.value=muted?0:VOL;master.connect(AC.destination)}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+ function tone(f,dur,vol,when,type){var ac=ensure();if(!ac||muted)return;var t=ac.currentTime+(when||0);var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.1,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05)}
+ var S={
+  click:function(){tone(1046.5,0.08,0.06,0,'triangle')},
+  pick:function(){tone(784,0.12,0.06,0,'sine');tone(1175,0.16,0.05,0.05,'sine')},
+  flip:function(){tone(520,0.1,0.05,0,'sine');tone(880,0.14,0.045,0.06,'sine')},
+  chime:function(){[1318.5,1568,2093,2637].forEach(function(f,i){tone(f,1.1,0.045,i*0.08,'sine')})},
+  ok:function(){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,0.8,0.07,i*0.055,'sine')})},
+  no:function(){tone(349,0.22,0.06,0,'triangle');tone(294,0.32,0.055,0.13,'triangle')},
+  fanfare:function(){[523.25,659.25,783.99,1046.5,1318.5,1568].forEach(function(f,i){tone(f,1.3,0.06,i*0.11,'sine')});tone(261.6,2,0.05,0,'triangle');tone(392,2,0.04,0.3,'triangle')}
+ };
+ var last='';
+ function play(n){last=n;if(muted)return;try{S[n]&&S[n]()}catch(e){}}
+ function paint(){var b=$('muteBtn');b.textContent=muted?'🔇':'🔊';b.classList.toggle('off',muted);b.title=muted?'Sound off (click to turn on)':'Sound on (click to turn off)'}
+ function setMuted(m){muted=!!m;try{localStorage.setItem('ml_teen_xmas_mute',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:VOL;paint()}
+ return {play:play,setMuted:setMuted,isMuted:function(){return muted},paint:paint,unlock:ensure,last:function(){return last},ctx:function(){return AC}};
+})();
+document.addEventListener('pointerdown',function(){SFX.unlock()},{once:true});
+function say(t){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.88;var vs=speechSynthesis.getVoices();var v=vs.filter(function(x){return /en[-_]GB/i.test(x.lang)})[0]||vs.filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- snow ---------- */
+var SNOW=(function(){var c=$('snow'),x=c.getContext('2d'),fl=[],on=true,W,H;try{on=localStorage.getItem('ml_teen_xmas_snow')!=='0'}catch(e){}
+ function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+ for(var i=0;i<70;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+0.6,s:Math.random()*0.5+0.25,d:Math.random()*Math.PI*2,o:Math.random()*0.5+0.25});
+ function tick(){x.clearRect(0,0,W,H);if(on){for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.d+=0.01;f.x+=Math.sin(f.d)*0.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.fillStyle='rgba(255,250,240,'+f.o+')';x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}requestAnimationFrame(tick)}
+ tick();
+ function paint(){var b=$('snowBtn');b.classList.toggle('off',!on);b.title=on?'Snow on (click to turn off)':'Snow off (click to turn on)'}
+ paint();
+ return {toggle:function(){on=!on;try{localStorage.setItem('ml_teen_xmas_snow',on?'1':'0')}catch(e){}paint()},isOn:function(){return on}};
+})();
+
+/* ---------- fx ---------- */
+var FX=(function(){var c=$('fx'),x=c.getContext('2d'),P=[],run=false;function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
+ var COL=['#e9c46a','#f6dd9a','#fff6dc','#e0485f','#47c78f'];
+ function burst(px,py,n){n=n||70;for(var i=0;i<n;i++){var a=Math.random()*6.283,sp=Math.random()*6+2;P.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,l:1,c:COL[i%COL.length],r:Math.random()*3+1.5})}if(!run){run=true;requestAnimationFrame(loop)}}
+ function loop(){x.clearRect(0,0,c.width,c.height);for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;p.vx*=0.985;p.l-=0.013;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}x.globalAlpha=1;if(P.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,c.width,c.height)}}
+ function show(){var w=innerWidth,h=innerHeight;burst(w*0.3,h*0.35,90);setTimeout(function(){burst(w*0.7,h*0.3,90)},250);setTimeout(function(){burst(w*0.5,h*0.45,110)},520)}
+ return {burst:burst,show:show};
+})();
+function burstAt(e){var r=e.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height/2,50)}
+
+/* ---------- layout ---------- */
+var cur=0,done={};
+(function(){var g=$('garland');for(var i=0;i<34;i++)g.appendChild(el('i'))})();
+function buildMenu(){var L=$('stageList');L.innerHTML='';STAGES.forEach(function(s,i){var b=el('button','sitem'+(i===cur?' on':'')+(done[i]?' done':''),'<span class="n">'+(done[i]?'✓':(i+1))+'</span><span class="t">'+s.t+'<br><span class="m">'+s.s+'</span></span><span class="m">'+s.m+' min</span>');b.onclick=function(){SFX.play('click');go(i);if(innerWidth<=900)document.body.classList.remove('side-open')};L.appendChild(b)})}
+function markDone(i){if(done[i])return;done[i]=true;buildMenu();prog();SFX.play('chime')}
+function prog(){var n=Object.keys(done).length;$('progBar').style.width=(n/STAGES.length*100)+'%'}
+function go(i){if(i<0||i>=STAGES.length)return;cur=i;qa('.stage').forEach(function(s,j){s.classList.toggle('on',j===i)});buildMenu();$('hStage').textContent='Stage '+(i+1)+' of '+STAGES.length+' · '+STAGES[i].t;var left=0;for(var k=i;k<STAGES.length;k++)left+=STAGES[k].m;$('hTime').textContent='⏱ ~'+left+' min left';window.scrollTo(0,0);hideTip();if(i===10&&!FINAL.started)FINAL.start()}
+function stage(i,title,lead){var s=el('section','stage');s.id='st'+i;var st=STAGES[i];s.innerHTML='<div class="kicker">Stage '+(i+1)+' · '+st.s+' · '+st.m+' min</div><h2>'+title+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'')+'<div class="sbody"></div>';var nav=el('div','navrow');var pb=el('button','btn ghost','← Previous');pb.onclick=function(){SFX.play('click');go(i-1)};if(i===0)pb.style.visibility='hidden';var nb=el('button','btn',i===STAGES.length-1?'Back to start ↺':'Next stage →');nb.onclick=function(){SFX.play('click');go(i===STAGES.length-1?0:i+1)};nav.appendChild(pb);nav.appendChild(nb);s.appendChild(nav);$('main').appendChild(s);return s.querySelector('.sbody')}
+function hideTip(){var t=$('tip');if(t)t.style.display='none'}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.tw'))hideTip()});
+function detect(t){return V.filter(function(v){return v.re.test(t)})}
+
+/* ---------- Stage 1 ---------- */
+(function(){var b=stage(0,'Christmas <em>Vibe Check</em>','Pick one side of each card — fast, no thinking! Then explain your choice to your teacher.');
+ var hero=el('div','hero','<img src="'+IMG('fairy-lights')+'" alt="Cozy room with fairy lights"><div class="in"><div class="kicker">MovaLand · Winter Lesson</div><h1>Midnight <span>&amp; Mistletoe</span></h1><p>Christmas &amp; New Year English — real words, real traditions, real hot takes.</p></div>');b.appendChild(hero);
+ var cnt=el('div','badge','0 / '+VIBE.length+' picked');cnt.style.marginBottom='14px';cnt.id='vibeCount';b.appendChild(cnt);
+ var g=el('div','vibe');g.id='vibe';var picked=0;
+ VIBE.forEach(function(p,i){var c=el('div','pair glass');var A=el('button','opt','<span class="e">'+p[2]+'</span>'+p[0]);var vs=el('span','vs','or');var B=el('button','opt','<span class="e">'+p[3]+'</span>'+p[1]);var w=el('div','why','');
+  [A,B].forEach(function(btn,k){btn.onclick=function(){var first=!A.classList.contains('pick')&&!B.classList.contains('pick');A.classList.toggle('pick',k===0);B.classList.toggle('pick',k===1);A.classList.toggle('dim',k===1);B.classList.toggle('dim',k===0);bump(btn,'pop');w.textContent=WHY[i];SFX.play('pick');if(first){picked++;cnt.textContent=picked+' / '+VIBE.length+' picked';if(picked===VIBE.length){markDone(0);burstAt(btn)}}}});
+  c.appendChild(A);c.appendChild(vs);c.appendChild(B);c.appendChild(w);g.appendChild(c)});
+ b.appendChild(g);
+ b.appendChild(el('div','glass pad qs','<div class="kicker">Quick chat with your teacher</div><ol>'+OPENERS.map(function(o){return '<li>'+o+'</li>'}).join('')+'</ol>'));
+})();
+
+/* ---------- Stage 2 ---------- */
+(function(){var b=stage(1,'Vocabulary <em>Studio</em>','Twelve words people really use in December. Click a card to flip it, listen and read the example. Then switch to <b>Test myself</b>: look at the picture and say the word before you flip.');
+ var tb=el('div','toolbar');var seg=el('div','seg');var m1=el('button','on','Learn');var m2=el('button','','Test myself');m2.id='testBtn';seg.appendChild(m1);seg.appendChild(m2);var kn=el('span','badge','✓ I know: 0 / 12');kn.id='knownCount';tb.appendChild(seg);tb.appendChild(kn);b.appendChild(tb);
+ var grid=el('div','vgrid');grid.id='vgrid';b.appendChild(grid);var known={};
+ function setMode(t){grid.classList.toggle('testmode',t);m1.classList.toggle('on',!t);m2.classList.toggle('on',t);qa('.vcard',grid).forEach(function(c){c.classList.remove('flip')});SFX.play('click')}
+ m1.onclick=function(){setMode(false)};m2.onclick=function(){setMode(true)};
+ V.forEach(function(v){var c=el('div','vcard');c.dataset.id=v.id;var ph=v.img?'<div class="ph" style="background-image:url('+IMG(v.img)+')"></div>':'<div class="ph emo">'+v.emo+'</div>';
+  c.innerHTML='<div class="vin"><div class="vf">'+ph+'<div class="w">'+v.w+'</div><div class="s">'+v.st+'</div></div><div class="vb"><div class="w2">'+v.w+'</div><div class="ipa">'+v.ipa+' · '+v.pos+'</div><div class="d">'+v.def+'</div><div class="x">'+v.ex+'</div><div class="acts"><button class="mini say">🔈 Listen</button><button class="mini kn">✓ I know</button></div></div></div>';
+  c.onclick=function(){c.classList.toggle('flip');SFX.play('flip')};
+  c.querySelector('.say').onclick=function(e){e.stopPropagation();say(v.w.replace('’',"'")+'. '+v.ex)};
+  var k=c.querySelector('.kn');k.onclick=function(e){e.stopPropagation();known[v.id]=!known[v.id];k.classList.toggle('on',!!known[v.id]);c.classList.toggle('known',!!known[v.id]);var n=Object.keys(known).filter(function(x){return known[x]}).length;kn.textContent='✓ I know: '+n+' / 12';SFX.play(known[v.id]?'pick':'click');if(n===12){markDone(1);burstAt(kn)}};
+  grid.appendChild(c)});
+})();
+
+/* ---------- Stage 3 ---------- */
+(function(){var b=stage(2,'Photo <em>Match</em>','Click a photo, then click the word that matches it. Can you get all eight without a mistake?');
+ var sc=el('div','score','Matched: 0 / 8 · Mistakes: 0');sc.id='pmScore';sc.style.marginBottom='16px';b.appendChild(sc);
+ var g=el('div','pgrid');g.id='pgrid';b.appendChild(g);var chips=el('div','chips');chips.id='pchips';b.appendChild(chips);
+ var sp=null,sw=null,ok=0,bad=0,rot=[-2.5,1.8,-1.2,2.4,1.5,-2,2.2,-1.6];
+ shuffle(MATCH).forEach(function(id,i){var v=VBY[id];var p=el('button','pol','<span class="num">'+(i+1)+'</span><img src="'+IMG(v.img)+'" alt="Photo '+(i+1)+'"><div class="cap">?</div>');p.style.setProperty('--r',rot[i]+'deg');p.dataset.id=id;p.onclick=function(){if(p.classList.contains('ok'))return;qa('.pol',g).forEach(function(x){x.classList.remove('sel')});p.classList.add('sel');sp=p;SFX.play('click');check()};g.appendChild(p)});
+ shuffle(MATCH).forEach(function(id){var c=el('button','chip',VBY[id].w);c.dataset.id=id;c.onclick=function(){qa('.chip',chips).forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');sw=c;SFX.play('click');check()};chips.appendChild(c)});
+ function check(){if(!sp||!sw)return;if(sp.dataset.id===sw.dataset.id){sp.classList.remove('sel');sp.classList.add('ok');sp.querySelector('.cap').textContent=VBY[sp.dataset.id].w;sw.classList.add('used');sw.classList.remove('sel');ok++;SFX.play('ok');burstAt(sp);if(ok===8)markDone(2)}else{bad++;bump(sp,'shake');bump(sw,'shake');SFX.play('no');sw.classList.remove('sel');sp.classList.remove('sel')}sp=null;sw=null;sc.textContent='Matched: '+ok+' / 8 · Mistakes: '+bad}
+})();
+
+/* ---------- Stage 4 ---------- */
+(function(){var b=stage(3,'Click &amp; <em>Sort</em>','Click a word, then click the right category. Say why it belongs there.');
+ var sc=el('div','score','Sorted: 0 / 12');sc.id='sortScore';sc.style.marginBottom='14px';b.appendChild(sc);
+ var pool=el('div','chips glass pad');pool.id='sortPool';b.appendChild(pool);var bins=el('div','bins');bins.id='bins';b.appendChild(bins);var sel=null,n=0;
+ shuffle(V).forEach(function(v){var c=el('button','chip',v.w);c.dataset.cat=v.cat;c.onclick=function(){qa('.chip',pool).forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');sel=c;SFX.play('click')};pool.appendChild(c)});
+ CATS.forEach(function(ct,i){var bn=el('button','bin','<div class="ic">'+ct.i+'</div><h3>'+ct.n+'</h3>');bn.dataset.cat=i;bn.onclick=function(){if(!sel){bump(bn,'shake');return}if(+sel.dataset.cat===i){var c=el('span','chip',sel.textContent);bn.appendChild(c);sel.remove();sel=null;n++;sc.textContent='Sorted: '+n+' / 12';SFX.play('ok');bump(bn,'pop');if(n===12){markDone(3);burstAt(bn)}}else{bump(sel,'shake');bump(bn,'shake');SFX.play('no')}};bins.appendChild(bn)});
+})();
+
+/* ---------- Stage 5 ---------- */
+(function(){var b=stage(4,'Mind the <em>Gap</em>','No word bank! Type the missing word or phrase from memory. Use the first letters and the meaning to help you. Press Enter to check one sentence.');
+ var box=el('div','gaps');b.appendChild(box);var inputs=[];
+ function cap(i,a){return GAPS[i].cue.charAt(0)===GAPS[i].cue.charAt(0).toUpperCase()?a.replace(/(^|\s)([a-z])/g,function(m,s,c){return s+c.toUpperCase()}):a}
+ GAPS.forEach(function(g,i){var parts=g.s.split('___');var after=parts[1].replace(/^\s+([,.])/,'$1');var r=el('div','gap glass');r.innerHTML='<div class="no">'+(i+1)+'</div><div><div class="sent">'+parts[0]+'<input type="text" autocomplete="off" spellcheck="false" placeholder="'+g.cue+'" data-i="'+i+'" aria-label="Gap '+(i+1)+'">'+after+'</div><div class="hint">💡 '+g.h+'</div></div>';box.appendChild(r);var inp=r.querySelector('input');inp.style.width=Math.max(230,g.cue.length*17)+'px';inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var o=checkOne(i);SFX.play(o?'ok':'no');var nx=inputs[i+1];if(o&&nx)nx.focus()}});inp.addEventListener('input',function(){inp.classList.remove('ok','bad')});inputs.push(inp)});
+ var res=el('div','score','');res.id='gapScore';var lastFocus=0;inputs.forEach(function(x,i){x.addEventListener('focus',function(){lastFocus=i})});
+ function isOk(i){var v=norm(inputs[i].value);return GAPS[i].a.some(function(a){return norm(a)===v})}
+ function checkOne(i){var o=isOk(i);inputs[i].classList.toggle('ok',o);inputs[i].classList.toggle('bad',!o);return o}
+ var row=el('div','row');row.style.marginTop='20px';var cb=el('button','btn','Check my answers');cb.id='gapCheck';var hb=el('button','btn ghost','💡 Give me a letter');var sb=el('button','btn ghost','Show answers (teacher)');row.appendChild(cb);row.appendChild(hb);row.appendChild(sb);row.appendChild(res);b.appendChild(row);
+ cb.onclick=function(){var n=0;inputs.forEach(function(x,i){if(checkOne(i))n++});res.textContent='Correct: '+n+' / '+GAPS.length;SFX.play(n===GAPS.length?'ok':(n>0?'pick':'no'));if(n===GAPS.length){markDone(4);burstAt(cb)}};
+ hb.onclick=function(){var i=lastFocus;if(isOk(i)){i=inputs.findIndex(function(x,k){return !isOk(k)})}if(i<0)return;var ans=cap(i,GAPS[i].a[0]);var v=inputs[i].value;var k=0;while(k<v.length&&k<ans.length&&v[k].toLowerCase()===ans[k].toLowerCase())k++;inputs[i].value=ans.slice(0,k+1);inputs[i].classList.remove('ok','bad');inputs[i].focus();SFX.play('click')};
+ sb.onclick=function(){inputs.forEach(function(x,i){x.value=cap(i,GAPS[i].a[0]).replace('Years','Year’s');x.classList.add('ok');x.classList.remove('bad')});SFX.play('click')};
+ window.GAPI=inputs;
+})();
+
+/* ---------- Stage 6 ---------- */
+(function(){var b=stage(5,'Caption <em>Studio</em>','You run the account! First pick the best caption for each post. Then write your own short caption with one or two of our words — the detector will light up.');
+ var dots=el('div','dots');dots.id='postDots';b.appendChild(dots);var wrap=el('div','');b.appendChild(wrap);var st=POSTS.map(function(){return {ch:false,txt:'',ok:false}});var cp=0;
+ POSTS.forEach(function(p,i){var d=el('button',i===0?'on':'','Post '+(i+1));d.onclick=function(){cp=i;SFX.play('click');render()};dots.appendChild(d)});
+ function render(){qa('button',dots).forEach(function(d,i){d.classList.toggle('on',i===cp);d.classList.toggle('done',st[i].ok)});var p=POSTS[cp],s=st[cp];wrap.innerHTML='';
+  var post=el('div','post');var ig=el('div','ig','<div class="top"><span class="av"><i></i></span>'+p.user+'</div><img src="'+IMG(p.img)+'" alt="Post photo"><div class="bar">♡ 💬 ↗</div><div class="likes">'+(1200+cp*347)+' likes</div><div class="ctext"><b>'+p.user+'</b><span class="ct"></span></div>');post.appendChild(ig);
+  var r=el('div','');r.appendChild(el('div','kicker','Step 1 · Pick the best caption'));var fb=el('div','fb',s.ch?p.ex[p.a]:'');
+  var ta=el('textarea','');ta.rows=3;ta.disabled=!s.ch;ta.value=s.txt;ta.id='capText';ta.placeholder=s.ch?'Write your caption here…':'Pick the best caption first…';
+  p.opts.forEach(function(o,k){var c=el('button','copt'+(s.ch&&k===p.a?' ok':''),o);c.onclick=function(){qa('.copt',r).forEach(function(x){x.classList.remove('bad')});fb.textContent=p.ex[k];if(k===p.a){c.classList.add('ok');if(!s.ch){s.ch=true;SFX.play('ok');burstAt(c)}ta.disabled=false;ta.placeholder='Write your caption here…';ta.focus();upd()}else{c.classList.add('bad');bump(c,'shake');SFX.play('no')}};r.appendChild(c)});
+  r.appendChild(fb);var k2=el('div','kicker','Step 2 · Write your own caption');k2.style.marginTop='6px';r.appendChild(k2);r.appendChild(ta);
+  var dt=el('div','detect');dt.id='detector';r.appendChild(dt);
+  function upd(){s.txt=ta.value;var f=detect(ta.value);var cls=f.length>=2?'meter l2':(f.length===1?'meter l1':'meter');var lab=f.length>=2?'🌟 '+f.length+' target words — Story-ready!':(f.length===1?'🔥 1 target word — add one more?':'Target words: 0');dt.innerHTML='<span class="'+cls+'">'+lab+'</span>'+f.map(function(v){return '<span class="tw">'+v.w+'</span>'}).join(' ');ig.querySelector('.ct').textContent=ta.value||(s.ch?p.opts[p.a]:'…');ig.querySelector('.likes').textContent=(1200+cp*347+ta.value.length*7)+' likes';var was=s.ok;s.ok=f.length>=1&&ta.value.trim().split(/\s+/).length>=3;if(s.ok&&!was){SFX.play('ok');burstAt(dt);qa('button',dots)[cp].classList.add('done');if(st.every(function(x){return x.ok}))markDone(5)}if(f.length>=2&&!s.l2){s.l2=true;SFX.play('chime')}}
+  ta.addEventListener('input',upd);upd();
+  var nx=el('button','btn ghost',cp<POSTS.length-1?'Next post →':'Back to post 1');nx.style.marginTop='14px';nx.onclick=function(){cp=(cp+1)%POSTS.length;SFX.play('click');render()};r.appendChild(nx);
+  post.appendChild(r);wrap.appendChild(post)}
+ render();
+})();
+
+/* ---------- Stage 7 ---------- */
+(function(){var b=stage(6,'Unusual Holiday Traditions <em>Around the World</em>','Before you read, guess: in which country do families eat fried chicken for Christmas? Then click each country and read. Click the <span class="tw">gold words</span> to check their meaning.');
+ b.appendChild(el('p','intro','Think every country celebrates Christmas and New Year in the same way? Think again. From fried chicken to lucky grapes, here are four traditions that might surprise you.'));
+ var mag=el('div','mag');var tabs=el('div','tabs');tabs.id='rtabs';var art=el('div','article glass');art.id='article';mag.appendChild(tabs);mag.appendChild(art);b.appendChild(mag);var seen={};
+ function findV(w){var k=norm(w);return V.filter(function(x){var n=norm(x.w);return n===k||k.indexOf(n)===0||n.indexOf(k)===0})[0]}
+ function show(i){var a=READ[i];qa('.tab',tabs).forEach(function(t,k){t.classList.toggle('on',k===i)});seen[i]=true;qa('.tab',tabs)[i].classList.add('seen');
+  var cover=a.img?'<div class="cover" style="background-image:url('+IMG(a.img)+')"><h3>'+a.title+'</h3></div>':'<div class="cover"><div class="emo">'+a.emo+'🍰</div><h3>'+a.title+'</h3></div>';
+  var body=a.p.map(function(p){return '<p>'+p.replace(/\[([^\]]+)\]/g,function(m,w){return '<span class="tw" data-w="'+w+'">'+w+'</span>'})+'</p>'}).join('');
+  art.innerHTML=cover+'<div class="body">'+body+'</div>';
+  qa('.tw',art).forEach(function(t){t.onclick=function(e){e.stopPropagation();var v=findV(t.dataset.w);if(!v)return;var tp=$('tip');tp.innerHTML='<b>'+v.w+'</b> '+v.ipa+'<br>'+v.def;tp.style.display='block';var r=t.getBoundingClientRect();tp.style.left=Math.max(10,Math.min(r.left,innerWidth-340))+'px';tp.style.top=(r.bottom+8)+'px';SFX.play('click')}});
+  if(Object.keys(seen).length===4)markDone(6)}
+ READ.forEach(function(a,i){var t=el('button','tab','<span class="cc">'+a.cc+'</span><span><span class="tt">'+a.n+'</span><br><span class="ts">'+a.s+'</span></span>');t.onclick=function(){SFX.play('flip');show(i)};tabs.appendChild(t)});
+ b.appendChild(el('div','glass pad qs','<div class="kicker">Talk about it</div><ol><li>Which tradition is the strangest? Which one would you like to try?</li><li>Does your family have an unusual holiday tradition?</li></ol>'));
+ show(0);
+})();
+
+/* ---------- Stage 8 ---------- */
+(function(){var b=stage(7,'Reading <em>Check</em>','True, False or Doesn’t Say? Then answer the quiz questions. Not sure? Go back to the article.');
+ var tot=TF.length+MC.length;var sc=el('div','score','Score: 0 / '+tot);sc.id='rcScore';sc.style.marginBottom='14px';b.appendChild(sc);var answered=0,right=0;
+ function upd(){sc.textContent='Score: '+right+' / '+tot+(answered===tot?'  ·  Finished!':'');if(answered===tot)markDone(7)}
+ TF.forEach(function(t){var r=el('div','tf glass');r.innerHTML='<div class="q">'+t.q+'</div>';var bb=el('div','tfb');var ex=el('div','ex',t.e);var got=false;[['T','True'],['F','False'],['DS','Doesn’t say']].forEach(function(o){var bt=el('button','',o[1]);bt.dataset.v=o[0];bt.onclick=function(){if(got)return;got=true;answered++;if(o[0]===t.a){right++;bt.classList.add('ok');SFX.play('ok')}else{bt.classList.add('bad');bump(bt,'shake');SFX.play('no');qa('button',bb).forEach(function(x){if(x.dataset.v===t.a)x.classList.add('ok')})}ex.classList.add('on');upd()};bb.appendChild(bt)});r.appendChild(bb);r.appendChild(ex);b.appendChild(r)});
+ b.appendChild(el('div','sub','Quick quiz'));
+ MC.forEach(function(m){var r=el('div','mcq glass','<div class="q">'+m.q+'</div>');var bb=el('div','mcb');var ex=el('div','ex',m.e);ex.style.marginTop='8px';var got=false;m.o.forEach(function(o,k){var bt=el('button','',o);bt.dataset.k=k;bt.onclick=function(){if(got)return;got=true;answered++;if(k===m.a){right++;bt.classList.add('ok');SFX.play('ok')}else{bt.classList.add('bad');SFX.play('no');qa('button',bb)[m.a].classList.add('ok')}ex.classList.add('on');upd()};bb.appendChild(bt)});r.appendChild(bb);r.appendChild(ex);b.appendChild(r)});
+})();
+
+/* ---------- Stage 9 ---------- */
+(function(){var b=stage(8,'Design Your <em>Ultimate Christmas Eve</em>','Click your choices to build the perfect night. Then write 3–4 sentences about it and add your New Year’s resolution. Watch your card come to life!');
+ var wrap=el('div','builder');var L=el('div','glass pad');L.id='builderL';var R=el('div','');wrap.appendChild(L);wrap.appendChild(R);b.appendChild(wrap);var ch={};
+ DESIGN.forEach(function(g){var gr=el('div','grp','<div class="gl">'+g.l+'</div>');var ps=el('div','pills');g.o.forEach(function(o){var p=el('button','pill',o[0]);p.onclick=function(){qa('.pill',ps).forEach(function(x){x.classList.remove('on')});p.classList.add('on');ch[g.k]=o;SFX.play('pick');paint()};ps.appendChild(p)});gr.appendChild(ps);L.appendChild(gr)});
+ L.appendChild(el('div','kicker','Your text (3–4 sentences)'));var ta=el('textarea','');ta.id='cardText';ta.rows=5;ta.placeholder='On my perfect Christmas Eve, I would… I’d listen to… At midnight, we would…';L.appendChild(ta);
+ var lab=el('div','kicker','My New Year’s resolution is to…');lab.style.marginTop='14px';L.appendChild(lab);var ri=el('input','tin');ri.id='cardRes';ri.placeholder='…learn to cook something amazing.';L.appendChild(ri);
+ var stt=el('div','stats','');L.appendChild(stt);var fin=el('button','btn cran','✨ Wrap it up!');fin.id='wrapBtn';fin.style.marginTop='14px';L.appendChild(fin);
+ var card=el('div','hcard','<div class="bg"></div><div class="ov"></div><div class="cnt"><div class="ck">MovaLand · Holiday Card</div><h3>My Ultimate Christmas Eve</h3><div class="tags"></div><div class="txt"></div><div class="res"></div><div class="sig">— Merry Christmas &amp; Happy New Year!</div></div>');card.id='hcard';R.appendChild(card);
+ function sc(){return (ta.value.match(/[^.!?]+[.!?]+/g)||[]).filter(function(s){return s.trim().split(/\s+/).length>=3}).length}
+ function paint(){var v=ch.vibe;card.querySelector('.bg').style.backgroundImage='url('+IMG(v?v[1]:'stockings')+')';card.querySelector('.tags').innerHTML=DESIGN.map(function(g){return ch[g.k]?'<span>'+ch[g.k][0]+'</span>':''}).join('')||'<span>Choose your vibe ←</span>';card.querySelector('.txt').textContent=ta.value||'Your story will appear here…';card.querySelector('.res').innerHTML='🎯 <b>My New Year’s resolution:</b> '+(ri.value?esc(ri.value):'…');var f=detect(ta.value+' '+ri.value);stt.innerHTML='Sentences: <b>'+sc()+'</b> / 3–4 · Words: <b>'+(ta.value.trim()?ta.value.trim().split(/\s+/).length:0)+'</b> · Target words: '+(f.length?f.map(function(x){return '<span class="tw">'+x.w+'</span>'}).join(' '):'0')}
+ ta.addEventListener('input',paint);ri.addEventListener('input',paint);
+ fin.onclick=function(){if(Object.keys(ch).length<5||sc()<3||!ri.value.trim()){bump(fin,'shake');SFX.play('no');paint();stt.innerHTML+='<br><span style="color:var(--gold2)">Almost! Choose all 5 options, write at least 3 sentences and add your resolution.</span>';return}card.classList.remove('sealed');void card.offsetWidth;card.classList.add('sealed');SFX.play('fanfare');FX.show();markDone(8)};
+ paint();
+})();
+
+/* ---------- Stage 10 ---------- */
+(function(){var b=stage(9,'Festive Dilemmas &amp; <em>Hot Takes</em>','Read the card and give your opinion. Click the card for follow-up questions. Then ask your teacher the same question and compare!');
+ var wrap=el('div','deckwrap');var left=el('div','');var deck=el('div','deck','<div class="shadow"></div><div class="shadow s2"></div><div class="dcard"><div class="dface front"></div><div class="dface back"></div></div>');deck.id='deck';left.appendChild(deck);
+ var ctr=el('div','row');ctr.style.marginTop='22px';var pv=el('button','btn ghost','← Back');var nx=el('button','btn','Next card →');nx.id='deckNext';var sh=el('button','btn ghost','🔀 Shuffle');var cnt=el('span','badge','');cnt.id='deckCount';ctr.appendChild(pv);ctr.appendChild(nx);ctr.appendChild(sh);ctr.appendChild(cnt);left.appendChild(ctr);
+ var mk=el('div','kicker','My take');mk.style.marginTop='18px';left.appendChild(mk);var tk=el('div','takes');[['🔥','Agree / Option A'],['🤔','It depends'],['❄️','Disagree / Option B']].forEach(function(t){var bt=el('button','pill',t[0]+' '+t[1]);bt.onclick=function(){qa('.pill',tk).forEach(function(x){x.classList.remove('on')});bt.classList.add('on');SFX.play('pick')};tk.appendChild(bt)});left.appendChild(tk);
+ var R=el('div','glass pad phr','<div class="kicker">Useful phrases</div><ul>'+PHRASES.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>');wrap.appendChild(left);wrap.appendChild(R);b.appendChild(wrap);
+ var order=DECK.map(function(_,i){return i}),k=0,seenC={};
+ function show(){var d=DECK[order[k]];deck.classList.remove('flip');deck.querySelector('.front').innerHTML='<div class="dtype">'+(d.t==='Hot take'?'🔥 ':'⚖️ ')+d.t+'</div><div class="dq">'+d.q+'</div><div class="dhint">Click the card for follow-up questions</div>';deck.querySelector('.back').innerHTML='<h4>Follow-up questions</h4><ul>'+d.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><h4>Your turn</h4><ul><li>Now ask your teacher the same question!</li></ul>';cnt.textContent='Card '+(k+1)+' / '+DECK.length;qa('.pill',tk).forEach(function(x){x.classList.remove('on')});seenC[order[k]]=true;if(Object.keys(seenC).length>=6)markDone(9)}
+ deck.onclick=function(){deck.classList.toggle('flip');SFX.play('flip')};
+ nx.onclick=function(){k=(k+1)%DECK.length;SFX.play('flip');show()};pv.onclick=function(){k=(k-1+DECK.length)%DECK.length;SFX.play('flip');show()};sh.onclick=function(){order=shuffle(order);k=0;SFX.play('chime');show()};
+ show();
+})();
+
+/* ---------- Stage 11 ---------- */
+var FINAL=(function(){var b=stage(10,'Lightning <em>Finale</em>','Ten fast questions, 20 seconds each. Go, go, go!');
+ var qz=el('div','qz glass');qz.id='quiz';b.appendChild(qz);var cp=el('div','complete glass');cp.id='complete';b.appendChild(cp);var order,i,score,tmr,t0,locked;
+ var api={started:false};
+ function start(){api.started=true;order=shuffle(FIN);i=0;score=0;cp.classList.remove('on');qz.style.display='';ask()}
+ function ask(){locked=false;var q=order[i];qz.innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="badge">Question '+(i+1)+' / '+order.length+'</span><span class="badge" id="fScore">⭐ '+score+'</span></div><div class="timer"><div id="fTimer"></div></div>'+(q.img?'<img src="'+IMG(q.img)+'" alt="Quiz photo">':'')+'<div class="qq">'+q.q+'</div>';var g=el('div','qopts');shuffle(q.o.map(function(o,k){return {o:o,k:k}})).forEach(function(x){var bt=el('button','',x.o);bt.dataset.k=x.k;bt.onclick=function(){answer(x.k,bt)};g.appendChild(bt)});qz.appendChild(g);t0=performance.now();clearInterval(tmr);tmr=setInterval(function(){if(!document.getElementById('st10').classList.contains('on'))return;var p=1-(performance.now()-t0)/20000;var tb=$('fTimer');if(tb)tb.style.width=Math.max(0,p*100)+'%';if(p<=0){clearInterval(tmr);answer(-1,null)}},100)}
+ function answer(k,bt){if(locked)return;locked=true;clearInterval(tmr);var q=order[i];qa('.qopts button',qz).forEach(function(x){if(+x.dataset.k===q.a)x.classList.add('ok')});if(k===q.a){score++;SFX.play('ok');if(bt)burstAt(bt)}else{if(bt){bt.classList.add('bad');bump(bt,'shake')}SFX.play('no')}var fs=$('fScore');if(fs)fs.textContent='⭐ '+score;setTimeout(function(){i++;if(i<order.length)ask();else finish()},1100)}
+ function finish(){markDone(10);qz.style.display='none';var tot=order.length;var msg=score>=9?'Absolute legend!':(score>=7?'Seriously impressive!':(score>=5?'Nice work — the holidays suit you!':'Good effort — let’s review and try again!'));cp.innerHTML='<div class="kicker">Festive Completion</div><h2 class="serif">'+msg+'</h2><div class="big">'+score+' / '+tot+'</div><p class="lead" style="margin:10px auto">You finished the Midnight &amp; Mistletoe lesson. Merry Christmas and a very Happy New Year! ✨</p><div class="badges">'+STAGES.map(function(s,j){return '<div class="bdg'+(done[j]?' on':'')+'"><i>'+s.i+'</i>'+s.b+'</div>'}).join('')+'</div>';var again=el('button','btn','↺ Play the finale again');again.onclick=function(){SFX.play('click');start()};cp.appendChild(again);cp.classList.add('on');SFX.play('fanfare');FX.show()}
+ api.start=start;api.finish=finish;api.state=function(){return {i:i,score:score,order:order,locked:locked}};return api;
+})();
+
+/* ---------- header ---------- */
+$('menuBtn').onclick=function(){SFX.play('click');if(innerWidth<=900)document.body.classList.toggle('side-open');else document.body.classList.toggle('noside')};
+$('snowBtn').onclick=function(){SFX.play('click');SNOW.toggle()};
+$('muteBtn').onclick=function(){var m=SFX.isMuted();SFX.setMuted(!m);if(m)SFX.play('chime')};
+SFX.paint();
+document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(0);
+window.APP={go:go,done:done,SFX:SFX,SNOW:SNOW,FINAL:FINAL,cur:function(){return cur}};
+</script>
+</body>
+</html>
