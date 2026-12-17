@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broadboard Radio: Word Friends On Air</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Fredoka',system-ui,sans-serif;background:radial-gradient(circle at 20% 10%,#d1fae5 0%,#a7f3d0 35%,#0e9f6e 100%);color:#064e3b;user-select:none}
+#app{position:relative;width:100vw;height:100vh;overflow:hidden}
+.bar{position:absolute;top:0;left:0;right:0;height:11vh;min-height:48px;display:flex;align-items:center;gap:1.2vw;padding:0 1.6vw;z-index:45}
+.ib{width:7vh;height:7vh;min-width:40px;min-height:40px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 0 #047857;font-size:3.4vh;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 #047857}
+.ib.off{opacity:.45}
+.ttl{font-weight:700;font-size:3.6vh;color:#065f46;flex:1;text-align:center;text-shadow:0 2px 0 #fff}
+.score{background:#fff;border-radius:30px;padding:.6vh 1.6vw;font-weight:700;font-size:3vh;box-shadow:0 4px 0 #047857;white-space:nowrap;color:#047857}
+.wm{position:absolute;right:1.4vw;bottom:1vh;font-size:2vh;font-weight:700;color:#ecfdf5;opacity:.85;z-index:30;letter-spacing:.6px}
+#lamp{position:absolute;left:50%;top:12.5vh;transform:translateX(-50%);padding:.8vh 2.4vw;border-radius:2vh;font-weight:700;font-size:3.2vh;letter-spacing:2px;background:#374151;color:#9ca3af;border:.5vh solid #1f2937;transition:all .25s}
+#lamp.on{background:#ef4444;color:#fff;box-shadow:0 0 3vh #f87171,0 0 6vh #fecaca}
+#dots{position:absolute;left:3vw;top:13.5vh;display:flex;gap:.8vw}
+.dot{width:3.6vh;height:3.6vh;border-radius:50%;background:#ecfdf5;border:.4vh solid #047857;display:flex;align-items:center;justify-content:center;font-size:2vh}
+.dot.done{background:#fbbf24}
+.dot.cur{box-shadow:0 0 0 .5vh #fff}
+#tmb{position:absolute;right:3vw;top:13vh}
+/* ticker */
+#tape{position:absolute;left:4vw;right:4vw;top:22vh;height:17vh;background:#064e3b;border-radius:3vh;overflow:hidden;box-shadow:inset 0 0 0 .7vh #047857,0 8px 0 #03392b}
+#tape .lab{position:absolute;left:2vw;top:1vh;color:#6ee7b7;font-size:2.2vh;font-weight:600;letter-spacing:1px}
+#tick{position:absolute;top:50%;transform:translateY(-38%);width:90%;text-align:center;line-height:1.25;font-size:min(5vh,3.2vw);font-weight:700;color:#ecfdf5}
+#tick .gap{display:inline-block;min-width:12vw;border-bottom:.7vh dashed #fbbf24;color:#fbbf24;text-align:center}
+#tick.fill .gap{border-bottom-style:solid}
+#tbar{position:absolute;left:4vw;right:4vw;top:40.5vh;height:1.4vh;background:#ffffff66;border-radius:1vh;overflow:hidden}
+#tfill{height:100%;width:100%;background:#fbbf24}
+#scene{position:absolute;left:50%;top:43vh;transform:translateX(-50%);font-size:2.8vh;font-weight:600;color:#fff;text-shadow:0 2px 0 #047857;white-space:nowrap}
+/* studio & mics */
+#studio{position:absolute;left:3vw;right:3vw;top:48vh;bottom:5vh;border-radius:3vh;background:repeating-linear-gradient(90deg,#ecfdf5 0 3vw,#d1fae5 3vw 6vw);box-shadow:inset 0 -1vh 0 #a7f3d0}
+.mic{position:absolute;width:20vh;height:24vh;border:0;background:none;cursor:pointer;font-family:inherit;transition:left .6s ease-in-out,top .6s ease-in-out}
+.mic .head{width:13vh;height:15vh;margin:0 auto;border-radius:6.5vh 6.5vh 5vh 5vh;background:radial-gradient(circle at 35% 30%,#6ee7b7,#0e9f6e 60%,#047857);border:.6vh solid #064e3b;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.2vh #ffffff22}
+.mic .head span{background:#fff;color:#064e3b;border-radius:1.4vh;padding:.4vh 1vw;font-size:3.3vh;font-weight:700;box-shadow:0 3px 0 #047857}
+.mic .stand{width:1.4vh;height:5vh;margin:0 auto;background:#064e3b}
+.mic .base{width:10vh;height:1.8vh;margin:0 auto;border-radius:1vh;background:#064e3b}
+.mic.bad{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.8vw) rotate(-8deg)}75%{transform:translateX(1.8vw) rotate(8deg)}}
+.mic.good .head{background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 65%);}
+.mic.good{transform:scale(1.15)}
+#hint{position:absolute;left:50%;top:44vh;transform:translateX(-50%);background:#fff7d6;border:.4vh solid #fbbf24;border-radius:2vh;padding:.8vh 2vw;font-size:2.8vh;font-weight:600;display:none;z-index:6;white-space:nowrap;color:#78350f}
+.wave{position:absolute;font-size:4vh;animation:wv 1s ease-out forwards;pointer-events:none;z-index:9}
+@keyframes wv{to{transform:translateY(-10vh) scale(1.6);opacity:0}}
+/* overlays */
+.ov{position:absolute;inset:0;background:#064e3bcc;display:none;align-items:center;justify-content:center;z-index:60}
+.panel{background:#fff;border-radius:3vh;padding:4vh 4vw;text-align:center;max-width:80vw;box-shadow:0 10px 0 #047857}
+.panel h1{font-size:6vh;color:#047857;margin-bottom:1.5vh}
+.panel p{font-size:3vh;margin-bottom:2.5vh;color:#065f46}
+.big{border:0;border-radius:3vh;padding:1.6vh 3vw;font-family:inherit;font-weight:700;font-size:3.4vh;background:#0e9f6e;color:#fff;box-shadow:0 6px 0 #047857;cursor:pointer;margin:.6vh}
+.big.alt{background:#f59e0b;box-shadow:0 6px 0 #b45309}
+.mv{border:0;border-radius:2vh;padding:1.4vh 1.4vw;font-family:inherit;font-weight:600;font-size:2.6vh;background:#ecfdf5;color:#065f46;box-shadow:0 4px 0 #a7f3d0;cursor:pointer;margin:.5vh;min-width:14vw}
+.mv.ok::after{content:' ✓';color:#0e9f6e}
+.radio{font-size:12vh;line-height:1;margin-bottom:1vh}
+/* final */
+#final{position:absolute;left:5vw;right:5vw;top:22vh;bottom:5vh;background:#fff;border-radius:3vh;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;box-shadow:0 8px 0 #047857;z-index:8;text-align:center;padding:2vh 3vw}
+#final .q{font-size:4.6vh;font-weight:700;color:#064e3b}
+#final .tag{font-size:2.6vh;color:#b45309;font-weight:700;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:1vh 1vw;justify-content:center}
+.chip{background:#ecfdf5;border:.35vh solid #0e9f6e;border-radius:2vh;padding:.8vh 1.4vw;font-size:2.6vh;font-weight:600;color:#065f46}
+.conf{position:absolute;top:-6vh;font-size:4.4vh;animation:fall 2.8s linear forwards;z-index:70}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+</style></head><body><div id="app">
+<div class="bar"><button class="ib" id="menuB" title="Menu">☰</button><button class="ib" id="snd" title="Sound">🔊</button><div class="ttl">📻 Broadboard Radio · Word Friends On Air</div><div class="score">⭐ <span id="pts">0</span></div></div>
+<div id="dots"></div><div id="lamp">ON AIR</div><button class="ib" id="tmb" title="Timer on/off">⏱</button>
+<div id="tape"><div class="lab">📡 LIVE FROM BROADBOARD SCHOOL</div><div id="tick"></div></div>
+<div id="tbar"><div id="tfill"></div></div><div id="scene"></div><div id="hint"></div>
+<div id="studio"></div>
+<div id="final"><div class="tag">📞 SURPRISE! A LISTENER IS CALLING…</div><div class="q">“Would you like to live at school seven days a week?”</div>
+ <div id="fa"><button class="big" data-v="yes">👍 Yes!</button><button class="big alt" data-v="no">👎 No!</button></div>
+ <div id="fb" style="display:none"><div style="font-size:3vh;font-weight:600;color:#065f46;margin-bottom:1.2vh">Say why on air! 🎙️</div><div class="chips" id="chips"></div><div style="margin-top:2vh"><button class="big" id="fdone">✅ Finished speaking</button></div></div></div>
+<div class="wm">MovaLand</div>
+<div class="ov" id="start" style="display:flex"><div class="panel"><div class="radio">📻</div><h1>Broadboard Radio</h1><p>You are the radio host! Catch the right <b>word friend</b> microphone<br>before the news tape ends. 5 stories + 1 surprise call.</p><button class="big" id="play">▶ Go on air</button><button class="big alt" id="menuS">☰ Menu</button></div></div>
+<div class="ov" id="menu" style="z-index:65"><div class="panel"><h1>☰ Menu</h1><p>Choose a story or restart.</p><div id="mlist"></div><div style="margin-top:2vh"><button class="big alt" id="restart">↺ Restart</button><button class="big" id="closeM">✖ Close</button></div></div></div>
+<div class="ov" id="end"><div class="panel"><div class="radio">🎙️</div><h1>That’s a wrap!</h1><p id="endtxt"></p><button class="big" id="again">↺ Play again</button><button class="big alt" id="menuE">☰ Menu</button></div></div>
+</div>
+<script>
+const R=[
+ {s:'At Broadboard School, students [___] school at nine o’clock.',a:'start',o:['start','do','revise'],sc:'🏫 9:00 · The school day begins',h:'<b>start</b> school'},
+ {s:'They [___] classes until four o’clock from Monday to Friday.',a:'have',o:['have','go','revise'],sc:'📚 9:00–4:00 · Lessons',h:'<b>have</b> classes'},
+ {s:'They also [___] to school on Saturday mornings!',a:'go',o:['go','have','start'],sc:'🗓️ Saturday morning',h:'<b>go</b> to school'},
+ {s:'In the library, some students [___] for exams.',a:'revise',o:['revise','do','have'],sc:'📖 Study time in the library',h:'<b>revise</b> for exams'},
+ {s:'Other students [___] their homework.',a:'do',o:['do','go','start'],sc:'✏️ Evening study time',h:'<b>do</b> homework'}
+];
+const REASONS=['You live at school seven days a week.','You do lots of sport and activities.','It’s very expensive.','You get to know your teachers and your classmates well.','There’s a lot of time to study.','You spend the whole day with your school friends.','You become more independent.'];
+const $=id=>document.getElementById(id);
+const S={m:0,pts:0,miss:0,lock:false,done:new Set(),sound:true,timer:true,t0:0,dur:12000};
+let AC=null,raf=0,moveT=0;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function tone(f,d,type,v,delay){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.12;o.connect(g);g.connect(a.destination);const t=a.currentTime+(delay||0);o.start(t);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02)}
+function noise(d){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*.25;const s=a.createBufferSource(),g=a.createGain();g.gain.value=.25;s.buffer=b;s.connect(g);g.connect(a.destination);s.start()}
+function snd(k){if(!S.sound)return;if(k==='good'){tone(660,.15,'triangle');tone(880,.2,'triangle',.12,.12);tone(1175,.3,'triangle',.12,.24)}else if(k==='bad'){noise(.45)}else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.13,i*.14))}else if(k==='click'){tone(500,.06,'square',.05)}else if(k==='ring'){tone(880,.12,'sine',.1);tone(880,.12,'sine',.1,.25)}}
+function show(id,v){$(id).style.display=v?'flex':'none'}
+function dots(){$('dots').innerHTML=R.map((r,i)=>'<div class="dot'+(S.done.has(i)?' done':'')+(i===S.m?' cur':'')+'">'+(S.done.has(i)?'⭐':i+1)+'</div>').join('')+'<div class="dot'+(S.done.has(5)?' done':'')+(S.m===5?' cur':'')+'">📞</div>'}
+function menuList(){$('mlist').innerHTML=R.map((r,i)=>'<button class="mv'+(S.done.has(i)?' ok':'')+'" data-i="'+i+'">Story '+(i+1)+'</button>').join('')+'<button class="mv'+(S.done.has(5)?' ok':'')+'" data-i="5">📞 Surprise call</button>';[...document.querySelectorAll('.mv')].forEach(b=>b.onclick=()=>{snd('click');show('menu',0);show('start',0);show('end',0);go(+b.dataset.i)})}
+function stopAll(){cancelAnimationFrame(raf);clearInterval(moveT)}
+function moveMics(first){const st=$('studio').getBoundingClientRect();const mics=[...document.querySelectorAll('.mic')];const cols=[0,1,2].sort(()=>Math.random()-.5);
+ mics.forEach((m,i)=>{const mw=m.offsetWidth,mh=m.offsetHeight;const cw=(st.width-mw)/3;const x=cols[i]*cw+Math.random()*(cw*0.9)+cw*0.05;const y=Math.random()*Math.max(0,st.height-mh-10)+5;m.style.left=x+'px';m.style.top=y+'px'})}
+function go(i){stopAll();S.m=i;S.lock=false;$('hint').style.display='none';$('lamp').classList.remove('on');dots();
+ if(i>=5){return final()}
+ $('final').style.display='none';$('studio').style.display='block';$('tape').style.display='block';
+ const r=R[i];$('scene').textContent=r.sc;
+ $('tick').className='';$('tick').innerHTML=r.s.replace('[___]','<span class="gap">?</span>');
+ const opts=r.o.slice().sort(()=>Math.random()-.5);
+ $('studio').innerHTML=opts.map(o=>'<button class="mic" data-v="'+o+'"><div class="head"><span>'+o+'</span></div><div class="stand"></div><div class="base"></div></button>').join('');
+ [...document.querySelectorAll('.mic')].forEach(b=>b.onclick=()=>pick(b));
+ requestAnimationFrame(()=>{moveMics(true)});moveT=setInterval(moveMics,2200);
+ S.t0=performance.now();run();}
+function run(){const tp=$('tape').getBoundingClientRect(),tk=$('tick');const tw=tk.offsetWidth;const el=performance.now()-S.t0;const p=Math.min(1,el/S.dur);
+ const target=tp.width*0.05;const k=Math.min(1,el/900);tk.style.left=(target+(tp.width-target)*(1-k)*(1-k))+'px';
+ $('tfill').style.width=S.timer?(100-p*100)+'%':'100%';
+ if(S.timer&&p>=1){timeout();return}
+ raf=requestAnimationFrame(run)}
+function timeout(){if(S.lock)return;S.miss++;snd('bad');const h=$('hint');h.innerHTML='⏰ Time! Try again 💡 '+R[S.m].h.replace(/<b>.*?<\/b>/,'___');h.style.display='block';S.t0=performance.now();raf=requestAnimationFrame(run)}
+function pick(b){if(S.lock)return;const r=R[S.m];if(b.dataset.v===r.a){S.lock=true;stopAll();b.classList.add('good');snd('good');S.pts+=10;S.done.add(S.m);$('pts').textContent=S.pts;$('lamp').classList.add('on');$('tick').className='fill';$('tick').innerHTML=r.s.replace('[___]','<span class="gap">'+r.a+'</span>');$('hint').style.display='none';
+  const bb=b.getBoundingClientRect();for(let k=0;k<4;k++){const w=document.createElement('div');w.className='wave';w.textContent=['🎵','📻','⭐','🎶'][k];w.style.left=(bb.left+bb.width/2-20+k*18-30)+'px';w.style.top=(bb.top)+'px';w.style.animationDelay=k*.1+'s';$('app').appendChild(w);setTimeout(()=>w.remove(),1500)}
+  dots();setTimeout(()=>go(S.m+1),1500)}
+ else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');snd('bad');S.miss++;const h=$('hint');h.innerHTML='💡 Think: '+r.h.replace(/<b>.*?<\/b>/,'___');h.style.display='block'}}
+function final(){S.m=5;dots();$('studio').style.display='none';$('tape').style.display='none';$('scene').textContent='';$('tfill').style.width='100%';$('final').style.display='flex';$('fa').style.display='block';$('fb').style.display='none';snd('ring');
+ [...document.querySelectorAll('#fa .big')].forEach(b=>b.onclick=()=>{snd('click');const yes=b.dataset.v==='yes';const pool=yes?[1,3,4,6,5]:[0,2,5,3];$('chips').innerHTML=(yes?'<div class="chip" style="border-color:#f59e0b">Yes, because…</div>':'<div class="chip" style="border-color:#f59e0b">No, because…</div>')+pool.map(i=>'<div class="chip">'+REASONS[i]+'</div>').join('');$('fa').style.display='none';$('fb').style.display='block';$('lamp').classList.add('on')});
+ $('fdone').onclick=()=>{S.done.add(5);S.pts+=10;$('pts').textContent=S.pts;finish()}}
+function finish(){stopAll();dots();snd('win');const stars=S.miss===0?'⭐⭐⭐':S.miss<=2?'⭐⭐':'⭐';$('endtxt').innerHTML='Your radio show is on air! 📻<br>Points: <b>'+S.pts+'</b> &nbsp; '+stars;
+ for(let i=0;i<36;i++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','⭐','🎙️','✨','📻'][i%5];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';$('app').appendChild(c);setTimeout(()=>c.remove(),3400)}
+ setTimeout(()=>show('end',1),600)}
+function restart(){S.pts=0;S.miss=0;S.done=new Set();$('pts').textContent=0;show('menu',0);show('end',0);show('start',0);go(0)}
+$('play').onclick=()=>{ac();snd('click');show('start',0);go(0)};
+$('menuB').onclick=()=>{snd('click');menuList();show('menu',1)};$('menuS').onclick=$('menuB').onclick;$('menuE').onclick=$('menuB').onclick;
+$('closeM').onclick=()=>{snd('click');show('menu',0)};$('restart').onclick=restart;$('again').onclick=restart;
+$('snd').onclick=()=>{S.sound=!S.sound;$('snd').textContent=S.sound?'🔊':'🔇';$('snd').classList.toggle('off',!S.sound)};
+$('tmb').onclick=()=>{S.timer=!S.timer;$('tmb').classList.toggle('off',!S.timer);$('tbar').style.visibility=S.timer?'visible':'hidden';S.t0=performance.now()};
+dots();
+window.STATE=()=>({m:S.m,pts:S.pts,miss:S.miss,lock:S.lock,done:[...S.done],round:R[S.m]||null});
+</script></body></html>
