@@ -87,6 +87,26 @@ html,body{width:100%;height:100%;overflow:hidden;background:#9fd36b;font-family:
 #confetti{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .cf{position:absolute;top:-20px;width:14px;height:20px;border-radius:4px;animation:fall 1.6s linear forwards}
 @keyframes fall{to{transform:translateY(760px) rotate(540deg)}}
+/* grammar step */
+#gram{position:absolute;left:300px;top:122px;width:940px;height:330px;background:#fffaf0;border-radius:40px;border:8px solid #e88a2e;box-shadow:0 10px 0 rgba(120,60,10,.22);z-index:22;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#gram.show{display:flex;animation:pop .35s}
+#gsent{display:flex;align-items:center;justify-content:center;gap:18px;font-size:50px;font-weight:800;color:#5a3b12;white-space:nowrap}
+#blank{min-width:130px;height:84px;padding:0 18px;border-radius:22px;border:6px dashed #8a6fd1;background:#f1ecfb;color:#8a6fd1;display:flex;align-items:center;justify-content:center;font-size:50px}
+#blank.ok{border:6px solid #2fb36b;background:#dff6e6;color:#1f8f50;animation:pop .35s}
+#blank.bad{animation:bshake .45s;border-color:#e9653f;background:#ffe3da}
+@keyframes bshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+#gchoice{display:flex;gap:40px;align-items:center}
+.gbtn{width:190px;height:96px;font-size:52px;border-radius:30px;background:#8a6fd1;color:#fff}
+.gbtn.alt{background:#e88a2e}
+.gbtn.wrong{animation:bshake .45s;background:#e9653f;opacity:.85}
+.gbtn:disabled{cursor:default}
+#gsay{font-size:56px;position:absolute;right:26px;top:16px}
+#gstar{position:absolute;left:26px;top:14px;font-size:60px;display:none}
+#gstar.show{display:block;animation:pop .4s}
+#gprog{position:absolute;left:50%;transform:translateX(-50%);top:-22px;background:#8a6fd1;color:#fff;border-radius:20px;padding:2px 18px;font-size:22px;display:none;border:4px solid #fff}
+#gprog.show{display:block}
+.spark{position:absolute;font-size:44px;z-index:45;pointer-events:none;animation:spark .9s ease-out forwards}
+@keyframes spark{0%{transform:scale(.2) rotate(0);opacity:1}100%{transform:scale(1.5) rotate(90deg) translateY(-60px);opacity:0}}
 </style></head><body>
 <div id="stage">
  <div class="awn"></div>
@@ -98,6 +118,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#9fd36b;font-family:
  <div id="say">🗣️</div><div id="res">✓</div>
  <div id="belt"><div class="lines"></div></div>
  <div id="items"></div>
+ <div id="gram"><div id="gprog"></div><div id="gstar">⭐</div><div id="gsay">🗣️</div><div id="gsent"><span>There</span><span id="blank">?</span><span id="grest"></span></div><div id="gchoice"><button class="btn gbtn" data-v="is">is</button><button class="btn gbtn alt" data-v="are">are</button></div></div>
  <div id="bag"></div><div id="count"><span class="n" id="cn">0</span><img id="cimg" alt=""></div>
  <div id="controls"><button class="btn big" id="checkBtn">Check</button><button class="btn" id="starBtn">⭐</button><button class="btn" id="nextBtn">▶</button></div>
  <div id="overlay"><div class="ocard" id="ocard"></div></div>
@@ -124,12 +145,12 @@ function menu(){stopBelt();G.phase='menu';const ic=(a)=>a.map(k=>'<img src="'+IM
  '<button class="lcard l3c" data-l="2"><span class="n">Level 3</span><span class="ic">'+ic(['apple_b','pear_b'])+'<span>?</span></span><span class="nm">Find the bad fruit</span></button></div>';
  $('overlay').classList.add('show');document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l))}
 function startLevel(l){G.level=l;G.round=0;G.res=[];$('overlay').classList.remove('show');$('lvPill').textContent='Level '+(l+1);startRound()}
-function clearScene(){stopBelt();$('items').innerHTML='';G.items=[];$('bfruits').innerHTML='';$('say').className='';$('res').className='';$('bag').className='';$('bag').innerHTML='';$('count').className='';$('confetti').innerHTML=''}
+function clearScene(){stopBelt();$('items').innerHTML='';G.items=[];$('bfruits').innerHTML='';$('say').className='';$('res').className='';$('bag').className='';$('bag').innerHTML='';$('count').className='';$('confetti').innerHTML='';$('gram').className='';document.querySelectorAll('.spark').forEach(e=>e.remove())}
 function startRound(){clearScene();dots();
  const l3=G.level===2;['order','basket','belt','items'].forEach(id=>$(id).classList.toggle('hidden',l3));
  if(l3)return startBag();
- if(G.level===0){G.order=[['apple',3+rnd(3)]]}
- else{const t=shuffle(FR.slice()).slice(0,2);G.order=[[t[0],2+rnd(3)],[t[1],1+rnd(3)]]}
+ if(G.level===0){G.order=[['apple',[1,3,2,4][G.round]]]}
+ else{const t=shuffle(FR.slice()).slice(0,2);const pl=[[3,1],[2,4],[1,2],[4,3]][G.round];G.order=[[t[0],pl[0]],[t[1],pl[1]]]}
  G.got={};G.order.forEach(o=>G.got[o[0]]=0);
  $('order').innerHTML=G.order.map(o=>'<div class="orow" data-k="'+o[0]+'"><img src="'+IMG[o[0]+'_g']+'"><span class="x">×</span><span class="num">'+o[1]+'</span><span class="ok">✓</span></div>').join('');
  G.phase='pick';setBtns(false,false,false);startBelt()}
@@ -153,20 +174,36 @@ function tap(o){if(G.phase!=='pick'||o.dead)return;
  setTimeout(()=>{f.remove();const m=document.createElement('img');m.src=IMG[o.k+'_g'];$('bfruits').appendChild(m)},560);
  const row=document.querySelector('.orow[data-k="'+o.k+'"]');if(G.got[o.k]>=need[1])row.classList.add('done');
  if(G.order.every(r=>G.got[r[0]]>=r[1]))setTimeout(sayPhase,650)}
-function sayPhase(){G.phase='say';stopBelt();G.items.forEach(o=>o.el.style.opacity=.25);$('say').className='show';setBtns(true,false,false)}
-function startBag(){const k=G.round<3?FR[G.round%3===0?0:G.round%3]:FR[rnd(4)];const n=8,bad=2+rnd(4);
+
+const NUM=['','one','two','three','four','five','six'];
+function sentence(n,k,adj){return {n,k,rest:(n===1?'one '+adj+' '+k:NUM[n]+' '+adj+' '+k+'s')+'.',ans:n===1?'is':'are'}}
+function startGram(list){G.qs=list;G.qi=0;G.mistakes=0;showQ()}
+function showQ(){const q=G.qs[G.qi];G.phase='gram';
+ $('gram').className='show';$('blank').textContent='?';$('blank').className='';$('grest').textContent=q.rest;
+ $('gstar').className='';$('gprog').textContent=(G.qi+1)+' / '+G.qs.length;$('gprog').className=G.qs.length>1?'show':'';
+ document.querySelectorAll('.gbtn').forEach(b=>{b.disabled=false;b.classList.remove('wrong')});
+ setBtns(false,false,false)}
+function sparkle(){const g=$('gram');for(let i=0;i<7;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','⭐','✨','🌟'][i%4];s.style.left=(g.offsetLeft+60+rnd(820))+'px';s.style.top=(g.offsetTop+20+rnd(260))+'px';s.style.animationDelay=(i*.07)+'s';$('stage').appendChild(s);setTimeout(()=>s.remove(),1400)}}
+function choose(v,b){if(G.phase!=='gram')return;const q=G.qs[G.qi];
+ if(v!==q.ans){G.mistakes++;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');$('blank').className='';void $('blank').offsetWidth;$('blank').className='bad';return}
+ $('blank').textContent=v;$('blank').className='ok';$('gstar').className='show';sparkle();confetti();
+ document.querySelectorAll('.gbtn').forEach(x=>x.disabled=true);
+ G.phase='gramok';setBtns(false,false,true)}
+document.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>choose(b.dataset.v,b));
+function sayPhase(){stopBelt();G.items.forEach(o=>o.el.style.opacity=.25);startGram(G.order.map(o=>sentence(o[1],o[0],'good')))}
+function startBag(){const k=G.round<3?FR[G.round%3===0?0:G.round%3]:FR[rnd(4)];const n=8,bad=[3,1,4,1][G.round];
  G.bagK=k;G.bagBad=shuffle([...Array(n)].map((_,i)=>i<bad));G.sel=new Set();
  $('bag').innerHTML=G.bagBad.map((b,i)=>'<div class="bc" data-i="'+i+'"><img src="'+IMG[k+(b?'_b':'_g')]+'"></div>').join('');$('bag').className='show';
  document.querySelectorAll('.bc').forEach(c=>c.onpointerdown=()=>{if(G.phase!=='find')return;const i=+c.dataset.i;G.sel.has(i)?G.sel.delete(i):G.sel.add(i);c.classList.toggle('sel')});
  G.phase='find';setBtns(true,false,false)}
-function check(){if(G.phase==='say'){$('say').className='';$('res').className='yes';confetti();G.phase='result';setBtns(false,true,true);return}
+function check(){
  if(G.phase==='find'){let ok=true;document.querySelectorAll('.bc').forEach(c=>{const i=+c.dataset.i,b=G.bagBad[i],s=G.sel.has(i);if(b){c.insertAdjacentHTML('beforeend','<span class="mk '+(s?'b':'miss')+'">✗</span>');if(!s)ok=false}else if(s){ok=false;c.classList.remove('sel')}});
-  $('cn').textContent=G.bagBad.filter(Boolean).length;$('cimg').src=IMG[G.bagK+'_b'];$('count').className='show';if(ok)confetti();G.phase='result';setBtns(false,true,true)}}
+  $('cn').textContent=G.bagBad.filter(Boolean).length;$('cimg').src=IMG[G.bagK+'_b'];$('count').className='show';G.phase='checked';setBtns(false,false,false);setTimeout(()=>{if(G.phase==='checked')startGram([sentence(G.bagBad.filter(Boolean).length,G.bagK,'bad')])},1100)}}
 function next(star){if(G.phase!=='result')return;G.res[G.round]=star;if(star){G.stars++;$('stars').textContent=G.stars}G.round++;if(G.round>=G.rounds)return levelEnd();startRound()}
 function levelEnd(){clearScene();G.phase='levelend';dots();const s=G.res.filter(Boolean).length;
  $('ocard').innerHTML='<img class="osnow" src="'+IMG.snow+'"><div class="endstars">'+'⭐'.repeat(s)+'<span style="opacity:.25">'+'⭐'.repeat(G.rounds-s)+'</span></div><div class="obtns">'+(G.level<2?'<button class="btn big" id="nextLv" style="background:#3f9a4c">Level '+(G.level+2)+' ▶</button>':'')+'<button class="btn big" id="toMenu" style="background:#e88a2e">Menu</button></div>';
  $('overlay').classList.add('show');if($('nextLv'))$('nextLv').onclick=()=>startLevel(G.level+1);$('toMenu').onclick=menu;confetti()}
-$('checkBtn').onclick=check;$('starBtn').onclick=()=>next(true);$('nextBtn').onclick=()=>next(false);
+$('checkBtn').onclick=check;$('starBtn').onclick=()=>next(true);$('nextBtn').onclick=()=>{if(G.phase==='gramok'){if(G.qi+1<G.qs.length){G.qi++;showQ();return}$('gram').className='';G.phase='result';next(G.mistakes===0);return}next(false)};
 $('menuBtn').onclick=menu;$('restartBtn').onclick=()=>{if(G.phase!=='menu')startLevel(G.level)};
 $('fsBtn').onclick=()=>{const d=document;if(!d.fullscreenElement&&d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{});else if(d.exitFullscreen)d.exitFullscreen()};
 menu();
