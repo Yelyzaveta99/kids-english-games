@@ -55,7 +55,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#cdeccd;font-family:
 #turnBox .dot{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 #card{width:100%;flex:1;background:#fffaf0;border:5px solid #f0a830;border-radius:26px;box-shadow:0 6px 0 rgba(90,60,10,.18);display:flex;flex-direction:column;align-items:center;padding:10px 14px;position:relative;overflow:hidden}
 #nick{position:absolute;right:-6px;bottom:-4px;width:118px;pointer-events:none;z-index:1}
-#food{width:170px;height:140px;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 4px 0 rgba(90,60,10,.2);position:relative;background:#fff;margin-top:2px}
+#food{width:340px;height:290px;margin-top:24px!important;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 4px 0 rgba(90,60,10,.2);position:relative;background:#fff;margin-top:2px}
 #food img{width:100%;height:100%;object-fit:cover;display:block}
 #food .mark{position:absolute;right:6px;top:6px;width:46px;height:46px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
 #food .mark.yes{background:#43a047}
@@ -105,6 +105,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#cdeccd;font-family:
 #confetti{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 #confetti i{position:absolute;top:-20px;width:14px;height:20px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(780px) rotate(720deg)}}
+#food .mark{width:76px;height:76px;font-size:46px;right:-18px;top:-18px}
+#starbox{height:130px;display:flex;align-items:center;justify-content:center;margin-top:14px}
+.bigstar{font-size:100px;line-height:1;animation:popin .35s}
 </style>
 </head>
 <body>
@@ -225,8 +228,7 @@ function renderTurn(){$('turnDot').style.background=turn===0?'#f28c28':(mode==='
 function dieHTML(n){const map={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};let s='';for(let i=0;i<9;i++)s+='<i class="'+(map[n].includes(i)?'on':'')+'"></i>';return s;}
 function panelRoll(extra){
  $('card').innerHTML='<img class="nickbig" id="nick" src="'+IMG.nick+'" alt="" style="position:static;width:190px;margin-top:6px">'+
-  '<div id="big" style="padding:6px">'+(extra||'Throw the dice!')+'</div>'+
-  '<div style="font-size:20px;color:#6b5a3a;text-align:center;line-height:1.35;padding:0 10px">Land on food: <b>ask</b> “Would you like …?”<br>Partner looks at ✓ / ✗ and <b>answers</b>.</div>';
+  '<div id="big" style="padding:6px">'+(extra||'Throw the dice!')+'</div>';
  $('controls').innerHTML='<div id="die">'+dieHTML(die)+'</div><button class="btn" id="rollBtn">🎲 Roll!</button>';
  $('rollBtn').onclick=roll;
  if(isCPU()){$('rollBtn').disabled=true;}
@@ -235,14 +237,9 @@ function isCPU(){return mode==='cpu'&&turn===1;}
 function panelFood(i){
  const s=SQ[i], f=FOOD[s.f];
  $('card').innerHTML='<div id="food"><img src="'+IMG[f[1]]+'" alt=""><span class="mark '+(s.a?'yes':'no')+'">'+(s.a?'✓':'✗')+'</span></div>'+
-  '<div class="hintlab">Ask:</div><div id="question">Would you like <b>'+f[0]+'</b>?</div>'+
-  '<div id="sayline">Look at '+(s.a?'✓':'✗')+' and answer:</div>'+
-  '<div id="answers"><button class="btn ans" id="yesBtn">Yes, please.</button><button class="btn ans" id="noBtn">No, thank you.</button></div>'+
-  '<div id="reveal"></div><div id="msg"></div>';
+  '<div id="starbox"></div>';
  $('controls').innerHTML='<button class="btn" id="checkBtn">🔍 Check</button><button class="btn" id="nextBtn" disabled>Next ➜</button>';
- picked=null;
- $('yesBtn').onclick=()=>pick(1);$('noBtn').onclick=()=>pick(0);
- $('checkBtn').onclick=check;
+  $('checkBtn').onclick=check;
  $('nextBtn').onclick=()=>{snd.click();endTurn();};
 }
 function panelSpecial(html,btn){
@@ -250,20 +247,12 @@ function panelSpecial(html,btn){
  $('controls').innerHTML=btn?'<button class="btn" id="nextBtn">'+btn+'</button>':'';
  if(btn)$('nextBtn').onclick=()=>{snd.click();endTurn();};
 }
-function pick(v){ if(phase!=='food')return; picked=v; snd.click();
- $('yesBtn').classList.toggle('pick',v===1);$('noBtn').classList.toggle('pick',v===0);
- $('yesBtn').classList.remove('wrong','right');$('noBtn').classList.remove('wrong','right');$('msg').textContent='';}
 function check(){
  if(phase!=='food')return;
- const s=SQ[players[turn].pos];
- if(picked===null){$('msg').textContent='Choose an answer first!';snd.bad();return;}
- const ok=(picked===1)===!!s.a;
- const r=$('reveal');r.textContent=s.a?'Yes, please.':'No, thank you.';r.className='show'+(s.a?'':' no');
- const pb=$(picked===1?'yesBtn':'noBtn');
- if(ok){snd.ok();pb.classList.add('right');$('msg').textContent='Great! ⭐';players[turn].score++;}
- else{snd.bad();pb.classList.add('wrong');$('msg').textContent='Look at the '+(s.a?'✓':'✗')+' again!';}
+ snd.ok();players[turn].score++;
+ $('starbox').innerHTML='<div class="bigstar">⭐</div>';
  phase='checked';
- $('checkBtn').disabled=true;$('yesBtn').disabled=true;$('noBtn').disabled=true;$('nextBtn').disabled=false;
+ $('checkBtn').disabled=true;$('nextBtn').disabled=false;
 }
 
 // ---------- game flow ----------
@@ -326,7 +315,7 @@ function menu(){
  clearTimers();phase='menu';hideOverlay();$('confetti').innerHTML='';
  if(!players.length){players=[{pos:0,score:0},{pos:0,score:0}];buildBoard();renderTokens();renderTurn();panelRoll();}
  overlay.innerHTML='<div class="ocard"><div class="big">🎲 Would You Like? Board Game</div><img class="nickbig" src="'+IMG.nick+'" alt="">'+
-  '<div class="sub">Roll, ask “Would you like …?” and answer: Yes, please. / No, thank you.</div>'+
+
   '<div class="mrow"><button class="btn mbtn'+(mode==='two'?' on':'')+'" data-m="two">👫 2 players</button><button class="btn mbtn'+(mode==='cpu'?' on':'')+'" data-m="cpu">🤖 vs Computer</button></div>'+
   '<button class="btn play" id="startBtn">Play ▶</button></div>';
  overlay.className='show';
