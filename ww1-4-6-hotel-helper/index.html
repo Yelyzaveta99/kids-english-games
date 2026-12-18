@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Hotel Helper: Polite Requests</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+:root{
+  --sky:#0284c7;--skyd:#075985;--skyl:#e0f2fe;--skybg:#f0f9ff;
+  --gold:#f59e0b;--goldl:#fef3c7;--em:#10b981;--eml:#d1fae5;
+  --coral:#ef4444;--corall:#fee2e2;--ink:#0f172a;--muted:#475569;
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#e0f2fe 0%,#f0f9ff 50%,#bae6fd 100%);color:var(--ink)}
+#app{width:100%;height:100%;display:flex;flex-direction:column;position:relative}
+/* Top Bar */
+#bar{height:58px;background:linear-gradient(90deg,var(--skyd),var(--sky));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 3px 12px rgba(7,89,133,.22);z-index:30;flex-shrink:0}
+.bar-l,.bar-r{display:flex;align-items:center;gap:10px}
+.btn-top{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:15px;padding:7px 14px;border-radius:12px;cursor:pointer;transition:.15s}
+.btn-top:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+.brand{font-weight:900;letter-spacing:.6px;font-size:16px;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px}
+.pill{background:rgba(255,255,255,.2);padding:6px 13px;border-radius:20px;font-weight:700;font-size:15px}
+
+/* Main Stage */
+#stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
+.screen{display:none;width:100%;max-width:1060px;height:100%;flex-direction:column;align-items:center;justify-content:center}
+.screen.active{display:flex}
+
+/* Menu Screen */
+.menu-card{background:#fff;border:4px solid var(--sky);border-radius:28px;padding:24px 28px;width:100%;max-width:960px;box-shadow:0 14px 36px rgba(2,132,199,.18);text-align:center}
+.menu-title{font-size:32px;font-weight:900;color:var(--skyd);margin-bottom:4px}
+.menu-sub{font-size:16px;color:var(--muted);margin-bottom:18px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.gcard{background:var(--skybg);border:3px solid #bae6fd;border-radius:18px;padding:12px 10px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.gcard:hover{border-color:var(--sky);background:var(--skyl);transform:translateY(-2px)}
+.gcard.done{border-color:var(--em);background:#ecfdf5}
+.gcard .av{font-size:34px;line-height:1.1}
+.gcard .gn{font-weight:800;font-size:15px;color:var(--skyd)}
+.gcard .gt{font-size:12px;color:var(--muted);font-weight:600}
+.gcard .chk{position:absolute;top:8px;right:10px;font-size:16px}
+.btn-big{background:linear-gradient(180deg,#0ea5e9,var(--sky));color:#fff;border:none;border-radius:18px;padding:13px 34px;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--skyd);transition:.12s}
+.btn-big:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn-big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--skyd)}
+
+/* Play Screen */
+#play-wrap{width:100%;max-width:1020px;height:100%;max-height:600px;background:#fff;border:4px solid var(--sky);border-radius:28px;box-shadow:0 14px 36px rgba(2,132,199,.18);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.lobby-top{flex:1;background:linear-gradient(180deg,#e0f2fe 0%,#f0f9ff 65%,#dbeafe 100%);padding:16px 24px 10px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sit-badge{background:#fff;border:3px solid var(--gold);color:#92400e;font-weight:800;font-size:15px;padding:6px 14px;border-radius:16px;box-shadow:0 2px 8px rgba(245,158,11,.15)}
+.pat-wrap{display:flex;align-items:center;gap:8px;min-width:210px}
+.pat-lbl{font-size:13px;font-weight:800;color:var(--skyd)}
+.pat-bar{flex:1;height:14px;background:#cbd5e1;border-radius:10px;overflow:hidden;border:2px solid #94a3b8}
+#pat-fill{height:100%;width:100%;background:linear-gradient(90deg,#10b981,#0ea5e9);transition:width .25s linear}
+
+.guest-zone{display:flex;align-items:center;justify-content:center;gap:24px;margin:6px 0;padding:10px;border-radius:22px;transition:.2s}
+.guest-zone.drop-over{background:rgba(2,132,199,.14);outline:3px dashed var(--sky)}
+.guest-avatar{width:130px;height:130px;border-radius:50%;background:#fff;border:5px solid var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(2,132,199,.16);flex-shrink:0;transition:transform .25s}
+.guest-avatar .emo{font-size:66px;line-height:1}
+.guest-avatar .gname{font-size:13px;font-weight:800;color:var(--skyd);margin-top:2px}
+.guest-avatar.happy{border-color:var(--em);transform:scale(1.06)}
+.guest-avatar.shake{animation:shake .38s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.bubble{background:#fff;border:4px solid var(--sky);border-radius:24px;padding:18px 24px;max-width:660px;position:relative;box-shadow:0 6px 18px rgba(2,132,199,.12)}
+.bubble:before{content:'';position:absolute;left:-18px;top:50%;transform:translateY(-50%);border:10px solid transparent;border-right-color:var(--sky)}
+.bubble-tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--sky);margin-bottom:4px}
+.bubble-txt{font-size:25px;font-weight:800;color:var(--ink);line-height:1.25}
+#feedback{min-height:36px;text-align:center;font-size:16px;font-weight:800;padding:4px 12px;border-radius:12px;transition:.2s}
+#feedback.ok{color:#065f46;background:var(--eml)}
+#feedback.bad{color:#991b1b;background:var(--corall)}
+
+/* Reception Counter */
+.counter{background:linear-gradient(180deg,#0369a1 0%,#075985 100%);border-top:8px solid #38bdf8;padding:16px 22px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.counter-hint{color:#e0f2fe;font-size:14px;font-weight:700;letter-spacing:.3px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}
+.rcard{background:#fff;border:3px solid #7dd3fc;border-radius:18px;padding:16px 14px;font-size:18px;font-weight:800;color:var(--skyd);text-align:center;cursor:grab;box-shadow:0 5px 0 #0c4a6e;transition:.14s;display:flex;align-items:center;justify-content:center;min-height:76px}
+.rcard:hover{background:#f0f9ff;transform:translateY(-3px);border-color:#fff}
+.rcard:active{cursor:grabbing;transform:translateY(1px)}
+.rcard.correct{background:var(--eml);border-color:var(--em);color:#065f46}
+.rcard.wrong{background:var(--corall);border-color:var(--coral);color:#991b1b;opacity:.75}
+.rcard.disabled{pointer-events:none}
+
+/* Speaking VIP round */
+#speak-box{display:none;width:100%;flex-direction:column;align-items:center;gap:10px}
+.speak-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.sbtn{background:#fff;border:3px solid #7dd3fc;border-radius:16px;padding:12px 20px;font-size:17px;font-weight:800;color:var(--skyd);cursor:pointer;box-shadow:0 4px 0 #0c4a6e}
+.sbtn:hover{background:#f0f9ff;transform:translateY(-2px)}
+#speak-prompt{color:#fff;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:12px;font-size:16px;font-weight:700;display:none}
+#btn-next{display:none;background:linear-gradient(180deg,#34d399,#10b981);color:#fff;border:none;border-radius:16px;padding:11px 28px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #047857}
+
+/* End Screen */
+.end-card{background:#fff;border:4px solid var(--sky);border-radius:28px;padding:30px 36px;max-width:680px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(2,132,199,.2)}
+.end-emo{font-size:64px;margin-bottom:8px}
+.end-title{font-size:32px;font-weight:900;color:var(--skyd);margin-bottom:8px}
+.end-sub{font-size:18px;color:var(--muted);font-weight:600;margin-bottom:20px}
+.end-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <div class="bar-l">
+      <button class="btn-top" id="btn-menu">☰ Menu</button>
+      <span class="brand">MovaLand</span>
+    </div>
+    <div class="bar-r">
+      <span class="pill" id="hud-round">Guest 1/6</span>
+      <span class="pill" id="hud-score">⭐ 0</span>
+      <button class="btn-top" id="btn-mute">🔊</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <!-- MENU SCREEN -->
+    <div class="screen active" id="scr-menu">
+      <div class="menu-card">
+        <div class="menu-title">🛎️ Hotel Helper: Polite Requests</div>
+        <div class="menu-sub">Help each guest at the reception desk! Drag or tap the best polite reply.</div>
+        <div class="grid" id="menu-grid"></div>
+        <button class="btn-big" id="btn-start">▶ Start Shift (Guest 1)</button>
+      </div>
+    </div>
+
+    <!-- PLAY SCREEN -->
+    <div class="screen" id="scr-play">
+      <div id="play-wrap">
+        <div class="lobby-top">
+          <div class="hud-row">
+            <div class="sit-badge" id="sit-badge">Situation</div>
+            <div class="pat-wrap" id="pat-wrap">
+              <span class="pat-lbl">🛎️ Patience</span>
+              <div class="pat-bar"><div id="pat-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="guest-zone" id="drop-zone">
+            <div class="guest-avatar" id="guest-av">
+              <div class="emo" id="guest-emo">🧳</div>
+              <div class="gname" id="guest-name">Guest 1</div>
+            </div>
+            <div class="bubble">
+              <div class="bubble-tag" id="bubble-tag">Guest asks:</div>
+              <div class="bubble-txt" id="bubble-txt">...</div>
+            </div>
+          </div>
+
+          <div id="feedback"></div>
+        </div>
+
+        <div class="counter">
+          <div class="counter-hint" id="counter-hint">Drag a card to the guest — or just tap it!</div>
+          <div id="cards"></div>
+          <div id="speak-box">
+            <div class="speak-btns">
+              <button class="sbtn" id="sp-yes">😊 Say YES politely</button>
+              <button class="sbtn" id="sp-no">🙁 Say NO + give a reason</button>
+            </div>
+            <div id="speak-prompt"></div>
+          </div>
+          <button id="btn-next">Next Guest ➡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div class="screen" id="scr-end">
+      <div class="end-card">
+        <div class="end-emo">🏆🛎️✨</div>
+        <div class="end-title">Awesome Shift, Hotel Helper!</div>
+        <div class="end-sub" id="end-sub">You helped all 6 guests with polite requests!</div>
+        <div class="end-btns">
+          <button class="btn-big" id="btn-again">🔄 Play Again</button>
+          <button class="btn-big" style="background:linear-gradient(180deg,#38bdf8,#0284c7)" id="btn-end-menu">☰ Choose Guest</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROUNDS = [
+  {
+    id: 1, name: "Alex", emo: "📱", short: "Wi-fi code",
+    tag: "Guest asks:",
+    prompt: "Excuse me. Can I have the wi-fi code, please?",
+    situation: "👍 You know the wi-fi code!",
+    type: "choice",
+    options: [
+      { text: "Sure. Here it is.", ok: true, react: "Cheers! Thank you!" },
+      { text: "Sorry, I can't.", ok: false, hint: "Tip: You know the code — say YES politely!" },
+      { text: "Sorry, I'm using it.", ok: false, hint: "Tip: You know the code — say YES politely!" }
+    ]
+  },
+  {
+    id: 2, name: "Sam", emo: "📦", short: "Heavy box",
+    tag: "Guest asks:",
+    prompt: "Can you help me with this box?",
+    situation: "🙁 You are really busy right now!",
+    type: "choice",
+    options: [
+      { text: "Sorry, I can't. I'm really busy.", ok: true, react: "No worries! Thanks anyway." },
+      { text: "Sorry, you can't.", ok: false, hint: "Tip: For «Can you…?», say «Sorry, I can't.»" },
+      { text: "Sorry, I need it.", ok: false, hint: "Tip: For «Can you…?», say «Sorry, I can't.»" }
+    ]
+  },
+  {
+    id: 3, name: "Maya", emo: "💻", short: "The laptop",
+    tag: "Guest asks:",
+    prompt: "Can I use your laptop?",
+    situation: "🙁 You are typing on it right now!",
+    type: "choice",
+    options: [
+      { text: "Sorry, I'm using it.", ok: true, react: "Oh, OK. No worries!" },
+      { text: "Sorry, I can't.", ok: false, hint: "Tip: For «Can I use…?», say «Sorry, I'm using it.»" },
+      { text: "Yes, of course.", ok: false, hint: "Tip: Look at the situation — you are using it!" }
+    ]
+  },
+  {
+    id: 4, name: "Leo", emo: "⌚", short: "The time",
+    tag: "Guest asks:",
+    prompt: "Can you tell me the time, please?",
+    situation: "👍 It's twenty to eight!",
+    type: "choice",
+    options: [
+      { text: "Yes, of course. It's twenty to eight.", ok: true, react: "Awesome! Cheers!" },
+      { text: "Sorry, you can't.", ok: false, hint: "Tip: You can help — say YES politely!" },
+      { text: "Sorry, I need it.", ok: false, hint: "Tip: «I need it» doesn't make sense for the time!" }
+    ]
+  },
+  {
+    id: 5, name: "Loud Guest", emo: "🗣️", short: "Your request!",
+    tag: "Your turn — make a polite request:",
+    prompt: "A guest is talking very loudly near the study corner. What do you say?",
+    situation: "🤫 Ask the guest politely!",
+    type: "choice",
+    options: [
+      { text: "Can you please be quiet?", ok: true, react: "Yes, of course. Sorry!" },
+      { text: "Can I borrow your laptop?", ok: false, hint: "Tip: Ask them to be quiet politely!" },
+      { text: "Can I see it?", ok: false, hint: "Tip: Use «Can you please…?»" }
+    ]
+  },
+  {
+    id: 6, name: "VIP Guest", emo: "🌟", short: "Speak out loud!",
+    tag: "Surprise VIP Guest asks:",
+    prompt: "Can I borrow your phone for a moment?",
+    situation: "🎤 Speak your answer out loud!",
+    type: "speak"
+  }
+];
+
+let idx = 0, score = 0, muted = false, solved = new Set(), timer = null, pat = 100, locked = false;
+let actx = null;
+
+function beep(freq, dur, type='sine', vol=0.12){
+  if(muted) return;
+  try{
+    if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  }catch(e){}
+}
+function sfxBell(){ beep(1046, .18, 'triangle', .14); setTimeout(()=>beep(1318, .25, 'triangle', .12), 110); }
+function sfxOk(){ beep(523, .12, 'sine', .12); setTimeout(()=>beep(659, .12, 'sine', .12), 90); setTimeout(()=>beep(784, .22, 'sine', .14), 180); }
+function sfxBad(){ beep(220, .18, 'sawtooth', .08); setTimeout(()=>beep(180, .2, 'sawtooth', .07), 120); }
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderMenu(){
+  clearInterval(timer);
+  const g = document.getElementById('menu-grid');
+  g.innerHTML = '';
+  ROUNDS.forEach((r, i) => {
+    const d = document.createElement('div');
+    d.className = 'gcard' + (solved.has(r.id) ? ' done' : '');
+    d.innerHTML = `<span class="chk">${solved.has(r.id)?'✅':''}</span><div class="av">${r.emo}</div><div class="gn">Guest ${r.id}: ${r.name}</div><div class="gt">${r.short}</div>`;
+    d.onclick = () => startRound(i);
+    g.appendChild(d);
+  });
+  showScreen('scr-menu');
+}
+
+function shuffle(a){
+  const b = a.slice();
+  for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; }
+  return b;
+}
+
+function startRound(i){
+  idx = i; locked = false; clearInterval(timer);
+  const r = ROUNDS[idx];
+  showScreen('scr-play');
+  document.getElementById('hud-round').textContent = `Guest ${idx+1}/${ROUNDS.length}`;
+  document.getElementById('hud-score').textContent = `⭐ ${score}`;
+  document.getElementById('sit-badge').textContent = r.situation;
+  document.getElementById('guest-emo').textContent = r.emo;
+  document.getElementById('guest-name').textContent = r.name;
+  document.getElementById('guest-av').className = 'guest-avatar';
+  document.getElementById('bubble-tag').textContent = r.tag;
+  document.getElementById('bubble-txt').textContent = r.prompt;
+  const fb = document.getElementById('feedback');
+  fb.textContent = ''; fb.className = '';
+  const nxt = document.getElementById('btn-next');
+  nxt.style.display = 'none';
+  nxt.textContent = idx < ROUNDS.length - 1 ? 'Next Guest ➡' : 'Finish Shift 🏆';
+
+  const cards = document.getElementById('cards');
+  const sp = document.getElementById('speak-box');
+  const pw = document.getElementById('pat-wrap');
+  const ch = document.getElementById('counter-hint');
+
+  sfxBell();
+
+  if(r.type === 'choice'){
+    cards.style.display = 'grid';
+    sp.style.display = 'none';
+    pw.style.display = 'flex';
+    ch.textContent = 'Drag a card to the guest — or just tap it!';
+    cards.innerHTML = '';
+    const opts = shuffle(r.options);
+    opts.forEach((o, k) => {
+      const c = document.createElement('div');
+      c.className = 'rcard';
+      c.draggable = true;
+      c.textContent = o.text;
+      c.dataset.ok = o.ok ? '1' : '0';
+      c.onclick = () => choose(c, o, r);
+      c.ondragstart = (e) => { e.dataTransfer.setData('text/plain', String(k)); window._dragOpt = {el:c, opt:o, round:r}; };
+      cards.appendChild(c);
+    });
+    pat = 100;
+    document.getElementById('pat-fill').style.width = '100%';
+    timer = setInterval(()=>{
+      pat = Math.max(8, pat - 1.5);
+      document.getElementById('pat-fill').style.width = pat + '%';
+    }, 350);
+  } else {
+    cards.style.display = 'none';
+    sp.style.display = 'flex';
+    pw.style.display = 'none';
+    ch.textContent = 'Choose YES or NO, then say your full polite answer out loud!';
+    const pr = document.getElementById('speak-prompt');
+    pr.style.display = 'none';
+    document.getElementById('sp-yes').onclick = () => {
+      sfxOk();
+      pr.textContent = '💬 Say it out loud: "Sure! / Yes, OK. / Yes, no problem. / OK, just a second."';
+      pr.style.display = 'block';
+      finishSpeak(r);
+    };
+    document.getElementById('sp-no').onclick = () => {
+      sfxOk();
+      pr.textContent = '💬 Say it out loud: "Sorry, you can\'t / Sorry, I\'m using it / Sorry, I need it..." + your reason!';
+      pr.style.display = 'block';
+      finishSpeak(r);
+    };
+  }
+}
+
+function finishSpeak(r){
+  if(!solved.has(r.id)){ solved.add(r.id); score += 10; document.getElementById('hud-score').textContent = `⭐ ${score}`; }
+  document.getElementById('guest-av').classList.add('happy');
+  const fb = document.getElementById('feedback');
+  fb.textContent = '🌟 Awesome speaking! Tap Finish Shift when ready.';
+  fb.className = 'ok';
+  document.getElementById('btn-next').style.display = 'inline-block';
+}
+
+function choose(el, opt, r){
+  if(locked) return;
+  const fb = document.getElementById('feedback');
+  const av = document.getElementById('guest-av');
+  if(opt.ok){
+    locked = true; clearInterval(timer);
+    sfxOk();
+    el.classList.add('correct');
+    document.querySelectorAll('.rcard').forEach(c=>c.classList.add('disabled'));
+    av.classList.add('happy');
+    if(!solved.has(r.id)){ solved.add(r.id); score += 10; document.getElementById('hud-score').textContent = `⭐ ${score}`; }
+    fb.textContent = `✅ ${r.name}: "${opt.react}"`;
+    fb.className = 'ok';
+    document.getElementById('btn-next').style.display = 'inline-block';
+  } else {
+    sfxBad();
+    el.classList.add('wrong');
+    av.classList.remove('shake'); void av.offsetWidth; av.classList.add('shake');
+    fb.textContent = `💡 ${opt.hint}`;
+    fb.className = 'bad';
+  }
+}
+
+const dz = document.getElementById('drop-zone');
+dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('drop-over'); };
+dz.ondragleave = () => dz.classList.remove('drop-over');
+dz.ondrop = (e) => {
+  e.preventDefault(); dz.classList.remove('drop-over');
+  if(window._dragOpt){ choose(window._dragOpt.el, window._dragOpt.opt, window._dragOpt.round); window._dragOpt = null; }
+};
+
+document.getElementById('btn-next').onclick = () => {
+  if(idx < ROUNDS.length - 1) startRound(idx + 1);
+  else {
+    clearInterval(timer); sfxOk();
+    document.getElementById('end-sub').textContent = `You scored ⭐ ${score} and helped ${solved.size}/${ROUNDS.length} guests with polite requests!`;
+    showScreen('scr-end');
+  }
+};
+document.getElementById('btn-menu').onclick = renderMenu;
+document.getElementById('btn-end-menu').onclick = renderMenu;
+document.getElementById('btn-start').onclick = () => startRound(0);
+document.getElementById('btn-again').onclick = () => { score = 0; solved.clear(); startRound(0); };
+document.getElementById('btn-mute').onclick = () => {
+  muted = !muted;
+  document.getElementById('btn-mute').textContent = muted ? '🔇' : '🔊';
+};
+
+window.GAME_STATE = () => ({ idx, score, solved: solved.size, screen: document.querySelector('.screen.active').id });
+renderMenu();
+</script>
+</body>
+</html>
