@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sadness's Memory Orbs — Warm-up</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+body{font-family:'Poppins','Nunito','Segoe UI',sans-serif;background:radial-gradient(circle at 20% 15%,#2b3a78 0%,#171d42 60%,#0f132e 100%);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(255,255,255,0.08);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.14)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{font-size:clamp(16px,2.1vw,24px);font-weight:800;letter-spacing:.3px;background:linear-gradient(90deg,#9be7ff,#ffd86b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.controls{display:flex;align-items:center;gap:8px}
+.pill{background:rgba(255,255,255,0.14);border:1.5px solid rgba(255,255,255,0.25);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.pill:hover{background:rgba(255,255,255,0.24);transform:translateY(-1px)}
+.star-box{background:rgba(255,216,107,0.18);border:1.5px solid #ffd86b;color:#ffe58f;border-radius:999px;padding:5px 14px;font-weight:800;font-size:16px}
+.orb-bar{display:flex;justify-content:center;gap:10px;padding:10px 14px 4px;flex-wrap:wrap}
+.orb-btn{width:42px;height:42px;border-radius:50%;border:2.5px solid rgba(255,255,255,0.35);background:radial-gradient(circle at 35% 30%,#8ed6ff,#3b6fd8);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:.2s;box-shadow:0 0 12px rgba(110,190,255,0.45)}
+.orb-btn:hover{transform:scale(1.1)}
+.orb-btn.active{border-color:#ffd86b;box-shadow:0 0 18px #ffd86b;transform:scale(1.14)}
+.orb-btn.done{background:radial-gradient(circle at 35% 30%,#ffe98a,#f59e0b);border-color:#fff;color:#2b1d00}
+main{flex:1;display:grid;grid-template-columns:240px 1fr;gap:18px;padding:12px 22px 18px;align-items:center;max-width:1180px;width:100%;margin:0 auto}
+.char-panel{display:flex;flex-direction:column;align-items:center;gap:10px}
+.speech{background:#fff;color:#1e244d;border-radius:20px;padding:12px 16px;font-weight:700;font-size:15px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.28);position:relative;min-height:60px;display:flex;align-items:center;justify-content:center}
+.speech::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+.stage{background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.22);border-radius:28px;padding:22px 28px;display:flex;flex-direction:column;align-items:center;gap:18px;box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.scene{display:flex;align-items:center;justify-content:center;gap:16px;background:rgba(255,255,255,0.94);color:#1f254d;border-radius:22px;padding:14px 28px;min-width:260px;box-shadow:inset 0 -4px 0 #d9e6ff}
+.scene-ico{font-size:52px;line-height:1}
+.scene-tag{font-size:18px;font-weight:800;color:#4f46e5;background:#eef2ff;padding:6px 14px;border-radius:12px}
+.sentence{font-size:clamp(22px,3vw,34px);font-weight:800;text-align:center;line-height:1.35}
+.gap{display:inline-block;min-width:110px;border-bottom:4px solid #ffd86b;color:#ffd86b;padding:0 10px;margin:0 4px}
+.choices{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.choice{min-width:140px;padding:14px 24px;border-radius:999px;border:3px solid rgba(255,255,255,0.4);background:radial-gradient(circle at 30% 25%,#60a5fa,#3b5bdb);color:#fff;font-size:24px;font-weight:800;cursor:pointer;transition:.18s;box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+.choice:hover{transform:translateY(-3px) scale(1.04)}
+.choice.sel{border-color:#ffd86b;background:radial-gradient(circle at 30% 25%,#fbbf24,#d97706);color:#1e1600;box-shadow:0 0 22px rgba(255,216,107,0.7)}
+.choice.ok{background:radial-gradient(circle at 30% 25%,#4ade80,#16a34a);border-color:#fff;color:#fff}
+.choice.no{background:radial-gradient(circle at 30% 25%,#fb7185,#e11d48);border-color:#fff;color:#fff}
+.actions{display:flex;gap:14px;align-items:center;min-height:54px}
+.btn-main{padding:12px 32px;border-radius:999px;border:none;font-size:20px;font-weight:800;cursor:pointer;transition:.18s;box-shadow:0 6px 16px rgba(0,0,0,0.28)}
+.btn-check{background:linear-gradient(135deg,#ffd86b,#f59e0b);color:#231800}
+.btn-check:disabled{opacity:.4;cursor:not-allowed}
+.btn-next{background:linear-gradient(135deg,#34d399,#059669);color:#fff;display:none}
+.say-tip{font-size:18px;font-weight:700;color:#ffe58f;display:none}
+.win{display:none;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.win h2{font-size:38px;color:#ffd86b}
+.mova{position:fixed;bottom:8px;right:14px;font-size:13px;font-weight:700;opacity:.55;letter-spacing:.5px}
+@media(max-width:760px){main{grid-template-columns:1fr}.char-panel{flex-direction:row}.char-panel svg{width:95px;height:110px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>🔮</span><h1>Sadness's Memory Orbs</h1></div>
+  <div class="controls">
+    <div class="star-box">⭐ <span id="stars">0</span> / 8</div>
+    <button class="pill" id="muteBtn" onclick="toggleMute()">🔊 Sound</button>
+    <button class="pill" onclick="resetGame()">↻ Restart</button>
+  </div>
+</header>
+<div class="orb-bar" id="orbBar"></div>
+<main>
+  <div class="char-panel">
+    <div class="speech" id="speech">Tap an orb and choose the right word!</div>
+    <svg width="180" height="220" viewBox="0 0 180 220" aria-label="Sadness">
+      <!-- Cozy cream turtleneck -->
+      <path d="M44 150 Q90 132 136 150 L146 214 L34 214 Z" fill="#f3f4f6" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="64" y="132" width="52" height="26" rx="10" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+      <!-- Blue hair bob -->
+      <path d="M34 95 C30 34, 150 34, 146 95 C148 132, 134 148, 122 146 L58 146 C44 148, 32 132, 34 95 Z" fill="#2563eb"/>
+      <!-- Blue face -->
+      <circle cx="90" cy="96" r="44" fill="#60a5fa"/>
+      <!-- Side bangs -->
+      <path d="M46 78 Q78 52 134 78 Q112 62 90 66 Q66 64 46 78 Z" fill="#1d4ed8"/>
+      <!-- Round glasses -->
+      <circle cx="71" cy="98" r="18" fill="#dbeafe" stroke="#1e293b" stroke-width="4"/>
+      <circle cx="109" cy="98" r="18" fill="#dbeafe" stroke="#1e293b" stroke-width="4"/>
+      <line x1="89" y1="98" x2="91" y2="98" stroke="#1e293b" stroke-width="4"/>
+      <!-- Eyes -->
+      <circle cx="71" cy="98" r="6" fill="#1e3a8a"/>
+      <circle cx="109" cy="98" r="6" fill="#1e3a8a"/>
+      <circle cx="69" cy="95" r="2.2" fill="#fff"/>
+      <circle cx="107" cy="95" r="2.2" fill="#fff"/>
+      <!-- Mouth (changes on happy!) -->
+      <path id="mouth" d="M78 124 Q90 116 102 124" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Glowing orb in hand -->
+      <circle cx="136" cy="176" r="20" fill="url(#og)" stroke="#fff" stroke-width="2"/>
+      <defs><radialGradient id="og" cx="35%" cy="30%"><stop offset="0%" stop-color="#fff7cc"/><stop offset="60%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></radialGradient></defs>
+    </svg>
+  </div>
+  <div class="stage" id="stage">
+    <div class="scene"><span class="scene-ico" id="ico">⏰🛏️</span><span class="scene-tag" id="tag">7:00</span></div>
+    <div class="sentence" id="sent"></div>
+    <div class="choices" id="choices"></div>
+    <div class="actions">
+      <button class="btn-main btn-check" id="checkBtn" onclick="checkAns()" disabled>🔍 Check</button>
+      <span class="say-tip" id="sayTip">🗣️ Read the sentence aloud!</span>
+      <button class="btn-main btn-next" id="nextBtn" onclick="nextOrb()">Next Orb →</button>
+    </div>
+    <div class="win" id="win">
+      <h2>🎉 All 8 Memory Orbs Lit!</h2>
+      <p style="font-size:22px">You earned <strong id="finalStars"></strong> ⭐ on the first try!</p>
+      <button class="btn-main btn-check" onclick="resetGame()">Play Again</button>
+    </div>
+  </div>
+</main>
+<div class="mova">MovaLand</div>
+<script>
+const ITEMS=[
+  {ico:'⏰🛏️',tag:'7:00',pre:'He ',post:' up at seven o\'clock.',opts:['gets','get','getting'],ans:'gets'},
+  {ico:'🐒🍌',tag:'zoo',pre:'The monkey ',post:' bananas.',opts:['like','likes','don\'t like'],ans:'likes'},
+  {ico:'🛏️⚽🚪',tag:'where?',pre:'The ball is ',post:' the bed and the wardrobe.',opts:['on','under','between'],ans:'between'},
+  {ico:'🧸🛏️',tag:'1 teddy',pre:'There ',post:' a teddy bear on the bed.',opts:['is','are','am'],ans:'is'},
+  {ico:'🍎🍎🍎',tag:'3 apples',pre:'There ',post:' three apples on the table.',opts:['is','are','has'],ans:'are'},
+  {ico:'👟👟',tag:'near',pre:'I like ',post:' shoes!',opts:['this','that','these'],ans:'these'},
+  {ico:'🚪',tag:'far',pre:'',post:' wardrobe is big!',opts:['This','That','These'],ans:'That'},
+  {ico:'🧢',tag:'Ben',pre:'',post:' cap is this? — It\'s Ben\'s.',opts:['Who','Where','Whose'],ans:'Whose'}
+];
+let cur=0,sel=null,tries=0,stars=0,muted=false,done=Array(8).fill(false),firstStar=Array(8).fill(false);
+const AC=window.AudioContext||window.webkitAudioContext;let ac=null;
+function beep(f,d,t='sine'){if(muted)return;if(!ac)ac=new AC();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.14,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}
+function toggleMute(){muted=!muted;document.getElementById('muteBtn').textContent=muted?'🔇 Muted':'🔊 Sound';}
+function renderBar(){
+  const b=document.getElementById('orbBar');b.innerHTML='';
+  ITEMS.forEach((_,i)=>{
+    const btn=document.createElement('button');
+    btn.className='orb-btn'+(i===cur?' active':'')+(done[i]?' done':'');
+    btn.textContent=done[i]?'⭐':(i+1);
+    btn.onclick=()=>loadOrb(i);
+    b.appendChild(btn);
+  });
+}
+function loadOrb(i){
+  cur=i;sel=null;tries=0;
+  document.getElementById('win').style.display='none';
+  ['sent','choices'].forEach(id=>document.getElementById(id).style.display='flex');
+  document.querySelector('.scene').style.display='flex';
+  document.querySelector('.actions').style.display='flex';
+  const it=ITEMS[i];
+  document.getElementById('ico').textContent=it.ico;
+  document.getElementById('tag').textContent=it.tag;
+  document.getElementById('sent').innerHTML=it.pre+'<span class="gap" id="gap">___</span>'+it.post;
+  document.getElementById('sent').style.display='block';
+  const ch=document.getElementById('choices');ch.innerHTML='';
+  it.opts.forEach(o=>{
+    const btn=document.createElement('button');btn.className='choice';btn.textContent=o;
+    btn.onclick=()=>{beep(520,.08);sel=o;document.getElementById('gap').textContent=o;[...ch.children].forEach(c=>c.classList.remove('sel','no'));btn.classList.add('sel');document.getElementById('checkBtn').disabled=false;};
+    ch.appendChild(btn);
+  });
+  document.getElementById('checkBtn').style.display='inline-block';
+  document.getElementById('checkBtn').disabled=true;
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('sayTip').style.display='none';
+  document.getElementById('speech').textContent='Orb '+(i+1)+' of 8 — pick the right word!';
+  document.getElementById('mouth').setAttribute('d','M78 124 Q90 116 102 124');
+  renderBar();
+}
+function checkAns(){
+  if(!sel)return;
+  const it=ITEMS[cur];const btns=[...document.getElementById('choices').children];
+  const chosen=btns.find(b=>b.textContent===sel);
+  if(sel===it.ans){
+    beep(660,.12);setTimeout(()=>beep(880,.2),110);
+    chosen.classList.remove('sel');chosen.classList.add('ok');
+    btns.forEach(b=>b.disabled=true);
+    if(!done[cur]){done[cur]=true;if(tries===0){firstStar[cur]=true;stars++;document.getElementById('stars').textContent=stars;}}
+    document.getElementById('speech').textContent=tries===0?'Yay! ⭐ First try! Now read it aloud!':'Nice! Now read the sentence aloud!';
+    document.getElementById('mouth').setAttribute('d','M76 118 Q90 132 104 118');
+    document.getElementById('checkBtn').style.display='none';
+    document.getElementById('sayTip').style.display='inline';
+    document.getElementById('nextBtn').style.display='inline-block';
+    document.getElementById('nextBtn').textContent=done.every(Boolean)?'Finish 🎉':'Next Orb →';
+    renderBar();
+  }else{
+    tries++;beep(220,.22,'sawtooth');
+    chosen.classList.remove('sel');chosen.classList.add('no');
+    document.getElementById('speech').textContent='Hmm, try another orb!';
+  }
+}
+function nextOrb(){
+  beep(580,.08);
+  if(done.every(Boolean)){
+    document.querySelector('.scene').style.display='none';
+    document.getElementById('sent').style.display='none';
+    document.getElementById('choices').style.display='none';
+    document.querySelector('.actions').style.display='none';
+    document.getElementById('win').style.display='flex';
+    document.getElementById('finalStars').textContent=stars+' / 8';
+    document.getElementById('speech').textContent='All memory orbs are bright! Amazing!';
+    document.getElementById('mouth').setAttribute('d','M76 118 Q90 134 104 118');
+    beep(523,.12);setTimeout(()=>beep(659,.12),120);setTimeout(()=>beep(784,.25),240);
+    return;
+  }
+  const nxt=done.findIndex((d,idx)=>!d&&idx>cur);
+  loadOrb(nxt!==-1?nxt:done.findIndex(d=>!d));
+}
+function resetGame(){done=Array(8).fill(false);firstStar=Array(8).fill(false);stars=0;document.getElementById('stars').textContent=0;loadOrb(0);}
+loadOrb(0);
+</script>
+</body>
+</html>
