@@ -44,6 +44,17 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
 .pright{flex:1;display:flex;flex-direction:column;align-items:center;background:#fff;border:4px solid #f0a3c4;border-radius:26px;padding:14px 18px 14px;min-width:0;position:relative}
 .prompt{font-size:34px;font-weight:800;color:#fff;background:linear-gradient(90deg,#e0508f,#f08a24);border-radius:999px;padding:6px 34px;box-shadow:0 4px 0 rgba(0,0,0,.12);min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center}
 .prompt.wait{background:#fff;color:#b8326a;border:3px dashed #f0a3c4;box-shadow:none}
+.gapbox{width:100%;display:none;flex-direction:column;align-items:center;gap:10px;margin:0 0 8px;flex:none}
+.gapbox.show{display:flex}
+.sent{font-size:36px;font-weight:800;color:#3a2a4a;text-align:center;line-height:1.25}
+.gap{display:inline-block;min-width:130px;border-bottom:5px solid #e0508f;color:#c2326f;padding:0 12px;margin:0 4px}
+.gap.filled{border-bottom-color:#3aa55d;color:#2a7d44}
+.chips{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.chip{padding:8px 28px;border-radius:18px;border:4px solid #e0508f;background:#fff;color:#b8326a;font-size:30px;font-weight:800;cursor:pointer;font-family:inherit}
+.chip.sel{background:#e0508f;color:#fff}
+.chip.ok{background:#3aa55d;border-color:#2a7d44;color:#fff}
+.chip.bad{background:#f7d6d6;border-color:#d9534f;color:#a33}
+.fb.no{color:#c0392b}
 .cardzone{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;margin:10px 0}
 .cardzone img.card{max-width:100%;max-height:100%;border-radius:22px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
 .cardzone img.drop{animation:drop .8s cubic-bezier(.2,.8,.3,1.2)}
@@ -86,6 +97,7 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
     <div class="pright" id="pright">
       <div class="prompt wait" id="prompt">What falls out? Hit the piñata!</div>
       <div class="cardzone" id="cardzone"></div>
+      <div class="gapbox" id="gapbox"><div class="sent" id="sent"></div><div class="chips" id="chips"></div></div>
       <div class="foot">
         <div class="fb" id="fb">Hit the piñata 3 times!</div>
         <div><button class="btn check" id="chk" onclick="check()" disabled>Check</button><button class="btn next" id="nxt" onclick="next()" style="display:none">Next &rarr;</button></div>
@@ -108,20 +120,22 @@ function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);document.getEle
 addEventListener("resize",fit); fit();
 
 const CARDS=[
- {img:"c1", p:"Say the month."},
- {img:"c2", p:"What comes after May?"},
- {img:"c3", p:"Who? Our or Their?"},
- {img:"c4", p:"Who? Our or Their?"},
- {img:"c5", p:"How many? There is / There are\u2026"},
- {img:"c6", p:"What is on the table? There is / There are\u2026"},
- {img:"c7", p:"What has he got?"},
- {img:"c8", p:"Whose is it?"}
+ {img:"c1", s:"It's ___.", o:["March","April","May"], a:"April"},
+ {img:"c2", s:"May, ___?", o:["April","June","July"], a:"June"},
+ {img:"c3", s:"___ birthdays are in July.", o:["Our","Their"], a:"Our"},
+ {img:"c4", s:"___ birthdays are in October.", o:["Our","Their"], a:"Their"},
+ {img:"c5", s:"There ___ three balloons.", o:["is","are"], a:"are"},
+ {img:"c6", s:"There ___ a cake on the table.", o:["is","are"], a:"is"},
+ {img:"c7", s:"He ___ got a present.", o:["have","has"], a:"has"},
+ {img:"c8", s:"___ present is it? It's Ben's.", o:["Who","Whose","What"], a:"Whose"}
 ];
 const HITS=3;
 let idx=0, stars=0, hits=0, state="hit", earned=new Set(), soundOn=true, busy=false;
+let sel=null, wrongTry=false;
 let AC=null;
 function tone(f,d,type,v){ if(!soundOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.value=v||.12; o.connect(g); g.connect(AC.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.stop(AC.currentTime+d);}catch(e){} }
 function noise(d){ if(!soundOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const n=Math.floor(AC.sampleRate*d), b=AC.createBuffer(1,n,AC.sampleRate), ch=b.getChannelData(0); for(let i=0;i<n;i++) ch[i]=(Math.random()*2-1)*(1-i/n); const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=.25; s.connect(g); g.connect(AC.destination); s.start(); }catch(e){} }
+function err(){ tone(200,.25,"square"); }
 function win(){ tone(660,.15); setTimeout(function(){tone(880,.25);},130); }
 function fanfare(){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){tone(f,.3);},i*150); }); }
 function toggleSound(){ soundOn=!soundOn; document.getElementById("snd").textContent=soundOn?"\uD83D\uDD0A Sound":"\uD83D\uDD07 Muted"; }
@@ -145,6 +159,7 @@ function go(i){
   document.getElementById("pow").className="pow";
   document.getElementById("prompt").className="prompt wait"; document.getElementById("prompt").textContent="What falls out? Hit the piñata!";
   document.getElementById("cardzone").innerHTML=mysteryHTML();
+  document.getElementById("gapbox").className="gapbox"; sel=null; wrongTry=false;
   document.getElementById("hitLbl").textContent="Tap the piñata!";
   document.getElementById("fb").textContent="Hit the piñata 3 times!"; document.getElementById("fb").className="fb";
   const chk=document.getElementById("chk"); chk.style.display="inline-block"; chk.disabled=true;
@@ -178,22 +193,47 @@ function confetti(){
     c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px) rotate("+rot+"deg)",opacity:0}],{duration:1100+Math.random()*500,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=function(){c.remove();};
   }
 }
-function reveal(){
-  state="card"; busy=false;
+function sentHTML(c,fill){
+  const g=fill?'<span class="gap filled">'+fill+'<\/span>':'<span class="gap">&nbsp;<\/span>';
+  return c.s.replace("___",g);
+}
+function drawChips(){
   const c=CARDS[idx];
-  document.getElementById("prompt").className="prompt"; document.getElementById("prompt").textContent=c.p;
+  document.getElementById("chips").innerHTML=c.o.map(function(w,k){return '<button class="chip'+(sel===w?' sel':'')+'" data-w="'+w+'" onclick="pick('+k+')">'+w+'<\/button>';}).join("");
+}
+function pick(k){
+  if(state!=="card") return;
+  sel=CARDS[idx].o[k]; tone(440,.06); drawChips();
+  document.getElementById("fb").className="fb"; document.getElementById("fb").textContent="Now say the sentence, then press Check.";
+}
+function reveal(){
+  state="card"; busy=false; sel=null; wrongTry=false;
+  const c=CARDS[idx];
+  document.getElementById("prompt").className="prompt"; document.getElementById("prompt").textContent="Choose the missing word!";
   document.getElementById("cardzone").innerHTML='<img class="card drop" id="card" src="'+A[c.img]+'" alt="">';
-  document.getElementById("fb").textContent="Say it aloud, then press Check.";
+  document.getElementById("sent").innerHTML=sentHTML(c,null);
+  document.getElementById("gapbox").className="gapbox show"; drawChips();
+  document.getElementById("fb").className="fb"; document.getElementById("fb").textContent="Choose, say the sentence, then press Check.";
   document.getElementById("chk").disabled=false;
   document.getElementById("hitLbl").textContent="Surprise!";
   tone(700,.12); setTimeout(function(){tone(950,.18);},120);
 }
 function check(){
   if(state!=="card") return;
+  const c=CARDS[idx]; const fb=document.getElementById("fb");
+  if(!sel){ fb.className="fb no"; fb.textContent="Choose a word first."; return; }
+  if(sel!==c.a){
+    wrongTry=true; err();
+    document.querySelectorAll(".chip").forEach(function(b){ if(b.dataset.w===sel){ b.classList.remove("sel"); b.classList.add("bad"); } });
+    fb.className="fb no"; fb.textContent="Try again! Look at the picture.";
+    return;
+  }
   state="checked"; win();
-  const fb=document.getElementById("fb"); fb.className="fb ok";
-  if(!earned.has(idx)){ earned.add(idx); stars++; document.getElementById("stars").textContent="\u2B50 "+stars; fb.textContent="\u2B50 Great job!"; starFly(); }
-  else fb.textContent="Well done!";
+  document.getElementById("sent").innerHTML=sentHTML(c,c.a);
+  document.querySelectorAll(".chip").forEach(function(b){ b.classList.remove("sel","bad"); if(b.dataset.w===c.a) b.classList.add("ok"); b.style.pointerEvents="none"; });
+  fb.className="fb ok";
+  if(!wrongTry && !earned.has(idx)){ earned.add(idx); stars++; document.getElementById("stars").textContent="\u2B50 "+stars; fb.textContent="\u2B50 Great job!"; starFly(); }
+  else fb.textContent = earned.has(idx) ? "Well done!" : "Correct! Well done!";
   document.getElementById("chk").style.display="none";
   const nx=document.getElementById("nxt"); nx.style.display="inline-block"; nx.innerHTML=(idx===CARDS.length-1)?"Finish &#127881;":"Next &rarr;";
   drawDots();
