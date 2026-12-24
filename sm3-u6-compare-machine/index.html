@@ -55,7 +55,7 @@ let snd=true,ac;function tone(fs,d=.12,t="sine",v=.12){if(!snd)return;try{ac=ac|
 const S={i:0,r:Array(12).fill(0),tries:0,step:0};
 function lamps(){$("#stars").textContent=S.r.filter(x=>x===2).length;$("#lamps").innerHTML="";Q.forEach((_,i)=>{const b=document.createElement("button");b.className="lp"+(S.r[i]===2?" s":S.r[i]===1?" d":"")+(i===S.i?" now":"");b.textContent=i+1;b.onclick=()=>{tone([600]);S.i=i;show()};$("#lamps").append(b)})}
 function sen(){const q=Q[S.i],a=S.step?q[1+q[3]]:0,b=S.step?q[2-q[3]]:0,g='<span class="gap"></span>',e=$("#sen");e.className="";e.innerHTML="<span>The "+(a||g)+' is</span><input id="in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="22" aria-label="Write the word"><i>('+q[0]+")</i><span>than the "+(b||g)+".</span>";
-$("#in").disabled=!S.step;$("#in").onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();check()}};let z=42;e.style.fontSize="42px";while(e.scrollWidth>e.clientWidth-12&&z>30){z--;e.style.fontSize=z+"px"}}
+$("#in").disabled=!S.step;$("#in").onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();check()}};let z=42;e.style.fontSize="42px";while(e.scrollWidth>e.clientWidth&&z>30){z--;e.style.fontSize=z+"px"}}
 function tip(h,c){$("#tip").className=c||"";$("#tip").innerHTML="<div>"+h+"</div>"}
 function show(){const q=Q[S.i];S.tries=0;S.step=0;$("#adj").textContent=q[0];const p=$("#pic");p.style.backgroundImage="url("+IMG[q[0]]+")";p.innerHTML="";
 [0,1].forEach(k=>{const b=document.createElement("button");b.className="half";b.setAttribute("aria-label",q[1+k]);b.style.left=k?q[4]+"%":0;b.style.width=(k?100-q[4]:q[4])+"%";if(q[7])b.innerHTML='<span class="tag">'+q[7+k]+"</span>";b.onclick=()=>tap(k,b);p.append(b)});
