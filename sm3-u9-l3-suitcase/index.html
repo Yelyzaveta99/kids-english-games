@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time-Travel Suitcase: Present vs Past!</title>
+<style>
+  :root {
+    --teal: #0e7490;
+    --teal-dark: #155e75;
+    --sun: #f59e0b;
+    --sun-soft: #fef3c7;
+    --past: #7c3aed;
+    --past-soft: #ede9fe;
+    --ok: #16a34a;
+    --bad: #dc2626;
+    --ink: #0f172a;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 55%, #ede9fe 100%);
+    color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .app {
+    width: 100%; max-width: 920px; background: #fff; border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(15,23,42,0.14); border: 4px solid #fff; overflow: hidden;
+  }
+  .top {
+    background: linear-gradient(90deg, #0e7490, #0284c7);
+    color: #fff; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-size: 13px; font-weight: 700; opacity: 0.9; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 999px; }
+  .title { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .hud { display: flex; align-items: center; gap: 10px; }
+  .pill { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 16px; }
+  .btn-icon {
+    background: rgba(255,255,255,0.22); border: none; color: #fff; font-size: 18px;
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-weight: 700;
+  }
+  .body { padding: 24px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .tab {
+    border: 3px solid #cbd5e1; background: #f8fafc; border-radius: 18px; padding: 14px 10px;
+    cursor: pointer; text-align: center; transition: 0.18s; font-weight: 800; font-size: 16px; color: #334155;
+  }
+  .tab small { display: block; font-weight: 600; font-size: 12px; color: #64748b; margin-top: 4px; }
+  .tab.active { border-color: var(--teal); background: #ecfeff; color: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(14,116,144,0.14); }
+  .suitcases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .case {
+    border-radius: 22px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+    border: 3px solid transparent; transition: 0.2s;
+  }
+  .case.present { background: var(--sun-soft); border-color: var(--sun); color: #92400e; }
+  .case.past { background: var(--past-soft); border-color: var(--past); color: #5b21b6; }
+  .case.pulse { transform: scale(1.04); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+  .case-name { font-weight: 900; font-size: 17px; }
+  .case-sub { font-size: 13px; font-weight: 700; opacity: 0.85; }
+  .case-count { font-size: 22px; font-weight: 900; background: #fff; padding: 6px 14px; border-radius: 999px; }
+  .card {
+    background: #fffbeb; border: 3px dashed #f59e0b; border-radius: 24px; padding: 24px;
+    text-align: center; margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    background: #e0f2fe; color: #0369a1; margin-bottom: 10px;
+  }
+  .prompt { font-size: 28px; font-weight: 800; line-height: 1.35; margin: 6px 0 12px; color: #0f172a; }
+  .hint { font-size: 16px; color: #475569; font-weight: 600; margin-bottom: 14px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 14px 0; }
+  .choice {
+    min-width: 150px; padding: 14px 22px; border-radius: 16px; border: 3px solid #cbd5e1;
+    background: #fff; font-size: 22px; font-weight: 800; cursor: pointer; transition: 0.15s; color: #0f172a;
+  }
+  .choice:hover { border-color: var(--teal); background: #f0f9ff; }
+  .choice.selected { border-color: var(--teal); background: #cffafe; transform: scale(1.03); }
+  .choice.correct { border-color: var(--ok); background: #dcfce7; color: #166534; }
+  .choice.wrong { border-color: var(--bad); background: #fee2e2; color: #991b1b; }
+  .type-row { display: flex; gap: 10px; justify-content: center; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+  input[type=text] {
+    font-size: 24px; font-weight: 800; padding: 12px 18px; border-radius: 16px;
+    border: 3px solid #94a3b8; width: 260px; text-align: center; outline: none;
+  }
+  input[type=text]:focus { border-color: var(--teal); }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .btn { padding: 13px 24px; border-radius: 16px; border: none; font-size: 18px; font-weight: 800; cursor: pointer; transition: 0.15s; }
+  .btn-check { background: var(--teal); color: #fff; }
+  .btn-oral { background: #f59e0b; color: #fff; }
+  .btn-next { background: #16a34a; color: #fff; }
+  .btn-yes { background: #16a34a; color: #fff; }
+  .btn-no { background: #ef4444; color: #fff; }
+  .feedback { min-height: 36px; font-size: 20px; font-weight: 800; margin-top: 12px; }
+  .feedback.ok { color: var(--ok); }
+  .feedback.bad { color: var(--bad); }
+  .progress { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .bar { height: 100%; background: linear-gradient(90deg, #0e7490, #f59e0b); width: 0%; transition: 0.3s; }
+  .finish { text-align: center; padding: 28px 16px; }
+  .finish h2 { font-size: 36px; margin: 8px 0; color: var(--teal-dark); }
+  .big-stars { font-size: 46px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">🧳 Time-Travel Suitcase <span class="brand">MovaLand</span></div>
+    <div class="hud">
+      <div class="pill">⭐ <span id="stars">0</span></div>
+      <div class="pill"><span id="qnum">1</span> / <span id="qtot">8</span></div>
+      <button class="btn-icon" id="sndBtn" title="Sound on/off">🔊</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="tabs">
+      <button class="tab active" data-r="0">✉️ Round 1: Postcard Sort<small>Present vs Past Simple (8)</small></button>
+      <button class="tab" data-r="1">🛂 Round 2: Verb Passport<small>Irregular Past Forms (7)</small></button>
+      <button class="tab" data-r="2">✈️ Round 3: Past Check-in<small>Past Simple Questions (6)</small></button>
+    </div>
+    <div class="suitcases">
+      <div class="case present" id="casePresent">
+        <div><div class="case-name">☀️ NOW / USUALLY</div><div class="case-sub">Present Simple (every day, usually)</div></div>
+        <div class="case-count" id="cntPresent">0</div>
+      </div>
+      <div class="case past" id="casePast">
+        <div><div class="case-name">⏳ YESTERDAY / LAST SUMMER</div><div class="case-sub">Past Simple (yesterday, last week)</div></div>
+        <div class="case-count" id="cntPast">0</div>
+      </div>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div id="stage"></div>
+  </div>
+</div>
+<script>
+const ROUNDS = [
+  {
+    name: "Postcard Sort — Present vs Past",
+    mode: "choice",
+    items: [
+      { prompt: "Every summer I ___ to the sea.", hint: "Look at the clue: Every summer", opts: ["go", "went", "going"], ans: "go", box: "present" },
+      { prompt: "Yesterday we ___ a big fish!", hint: "Look at the clue: Yesterday", opts: ["catch", "caught", "catches"], ans: "caught", box: "past" },
+      { prompt: "My sister usually ___ books in bed.", hint: "Look at the clue: usually", opts: ["read", "reads", "reading"], ans: "reads", box: "present" },
+      { prompt: "Last holiday they ___ in a hotel.", hint: "Look at the clue: Last holiday", opts: ["stay", "stays", "stayed"], ans: "stayed", box: "past" },
+      { prompt: "Ben ___ like rainy days.", hint: "Present Simple negative!", opts: ["doesn't", "didn't", "don't"], ans: "doesn't", box: "present" },
+      { prompt: "We ___ go to school yesterday.", hint: "Past Simple negative!", opts: ["don't", "doesn't", "didn't"], ans: "didn't", box: "past" },
+      { prompt: "On Sundays Dad always ___ pancakes.", hint: "Look at the clue: On Sundays", opts: ["cook", "cooks", "cooked"], ans: "cooks", box: "present" },
+      { prompt: "Last week Lucy ___ her grandma.", hint: "Look at the clue: Last week", opts: ["phone", "phones", "phoned"], ans: "phoned", box: "past" },
+    ]
+  },
+  {
+    name: "Verb Passport — Irregular Past Forms",
+    mode: "type",
+    items: [
+      { prompt: "teach  →  ___", hint: "Grandma ___ me how to cook yesterday!", ans: ["taught"], box: "past" },
+      { prompt: "sleep  →  ___", hint: "I ___ in a cosy bed last night.", ans: ["slept"], box: "past" },
+      { prompt: "read  →  ___", hint: "Yesterday she ___ her favourite book.", ans: ["read"], box: "past" },
+      { prompt: "sing  →  ___", hint: "We ___ a happy holiday song!", ans: ["sang"], box: "past" },
+      { prompt: "win  →  ___", hint: "Our team ___ the beach game!", ans: ["won"], box: "past" },
+      { prompt: "tell  →  ___", hint: "Grandpa ___ us a funny story.", ans: ["told"], box: "past" },
+      { prompt: "hear  →  ___", hint: "We ___ the loud thunderstorm.", ans: ["heard"], box: "past" },
+    ]
+  },
+  {
+    name: "Past Check-in — Past Simple Questions",
+    mode: "choice",
+    items: [
+      { prompt: "___ you travel far away last summer?", hint: "Past Simple question", opts: ["Do", "Did", "Are"], ans: "Did", box: "past" },
+      { prompt: "Where did you ___ on holiday?", hint: "After 'did', use the base verb!", opts: ["go", "went", "going"], ans: "go", box: "past" },
+      { prompt: "What did she ___ for breakfast?", hint: "After 'did', use the base verb!", opts: ["ate", "eat", "eats"], ans: "eat", box: "past" },
+      { prompt: "Did they ___ in the sun?", hint: "After 'did', use the base verb!", opts: ["lie", "lay", "lies"], ans: "lie", box: "past" },
+      { prompt: "___ he usually pack an umbrella?", hint: "Look at the clue: usually!", opts: ["Does", "Did", "Do"], ans: "Does", box: "present" },
+      { prompt: "Did Ben ___ his raincoat?", hint: "After 'did', use the base verb!", opts: ["wore", "wear", "wears"], ans: "wear", box: "past" },
+    ]
+  }
+];
+
+let rIdx = 0, qIdx = 0, stars = 0, soundOn = true;
+let selected = null, tried = false, solved = false, oralShown = false;
+let cntPresent = 0, cntPast = 0;
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+function beep(freq, dur, type='sine') {
+  if (!soundOn) return;
+  if (!actx) actx = new AudioCtx();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.14, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(); o.stop(actx.currentTime + dur);
+}
+function playOk(){ beep(587,0.12); setTimeout(()=>beep(880,0.22),110); }
+function playBad(){ beep(220,0.2,'sawtooth'); }
+
+document.getElementById('sndBtn').onclick = () => {
+  soundOn = !soundOn;
+  document.getElementById('sndBtn').textContent = soundOn ? '🔊' : '🔇';
+};
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    rIdx = +btn.dataset.r; qIdx = 0;
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  };
+});
+
+function pulseCase(box) {
+  const el = document.getElementById(box === 'present' ? 'casePresent' : 'casePast');
+  if (box === 'present') { cntPresent++; document.getElementById('cntPresent').textContent = cntPresent; }
+  else { cntPast++; document.getElementById('cntPast').textContent = cntPast; }
+  el.classList.add('pulse');
+  setTimeout(() => el.classList.remove('pulse'), 450);
+}
+
+function render() {
+  const R = ROUNDS[rIdx];
+  document.getElementById('stars').textContent = stars;
+  document.getElementById('qtot').textContent = R.items.length;
+  if (qIdx >= R.items.length) {
+    document.getElementById('qnum').textContent = R.items.length;
+    document.getElementById('bar').style.width = '100%';
+    document.getElementById('stage').innerHTML = `
+      <div class="finish">
+        <div class="big-stars">🧳 ⭐ 🎉 ⭐ ✈️</div>
+        <h2>Round Complete!</h2>
+        <p style="font-size:20px;font-weight:700;color:#475569;">You packed ${cntPresent + cntPast} postcards and earned <b>${stars} ⭐</b>!</p>
+        <div class="actions">
+          <button class="btn btn-check" onclick="replayRound()">🔄 Play Again</button>
+          ${rIdx < ROUNDS.length - 1 ? '<button class="btn btn-next" onclick="nextRound()">➡️ Next Round</button>' : ''}
+        </div>
+      </div>`;
+    return;
+  }
+  const item = R.items[qIdx];
+  selected = null; tried = false; solved = false; oralShown = false;
+  document.getElementById('qnum').textContent = qIdx + 1;
+  document.getElementById('bar').style.width = (qIdx / R.items.length * 100) + '%';
+
+  let inputHtml = '';
+  if (R.mode === 'choice') {
+    inputHtml = '<div class="choices">' + item.opts.map(o =>
+      `<button class="choice" data-v="${o}">${o}</button>`
+    ).join('') + '</div>';
+  } else {
+    inputHtml = '<div class="type-row"><input id="inp" type="text" placeholder="Type past form..." autocomplete="off"></div>';
+  }
+
+  document.getElementById('stage').innerHTML = `
+    <div class="card">
+      <div class="badge">${R.name}</div>
+      <div class="prompt">${item.prompt}</div>
+      <div class="hint">${item.hint}</div>
+      ${inputHtml}
+      <div class="actions" id="actRow">
+        <button class="btn btn-check" id="chkBtn">🔍 Check</button>
+        <button class="btn btn-oral" id="oralBtn">🗣️ Say it! Show answer</button>
+      </div>
+      <div class="feedback" id="fb"></div>
+    </div>`;
+
+  if (R.mode === 'choice') {
+    document.querySelectorAll('.choice').forEach(b => {
+      b.onclick = () => {
+        if (solved) return;
+        selected = b.dataset.v;
+        document.querySelectorAll('.choice').forEach(x => x.classList.remove('selected', 'wrong'));
+        b.classList.add('selected');
+      };
+    });
+  } else {
+    const inp = document.getElementById('inp');
+    inp.focus();
+    inp.onkeydown = e => { if (e.key === 'Enter') checkAns(); };
+  }
+
+  document.getElementById('chkBtn').onclick = checkAns;
+  document.getElementById('oralBtn').onclick = showOral;
+}
+
+function checkAns() {
+  if (solved) return;
+  const R = ROUNDS[rIdx], item = R.items[qIdx];
+  const fb = document.getElementById('fb');
+  let val = '';
+  if (R.mode === 'choice') {
+    if (!selected) { fb.className = 'feedback bad'; fb.textContent = 'Pick a stamp first! 👆'; return; }
+    val = selected;
+  } else {
+    val = document.getElementById('inp').value.trim().toLowerCase();
+    if (!val) { fb.className = 'feedback bad'; fb.textContent = 'Type the past form first! ✏️'; return; }
+  }
+  const ok = R.mode === 'choice' ? (val === item.ans) : item.ans.includes(val);
+  if (ok) {
+    solved = true;
+    playOk();
+    if (!tried) stars++;
+    document.getElementById('stars').textContent = stars;
+    pulseCase(item.box);
+    if (R.mode === 'choice') {
+      document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === item.ans) b.classList.add('correct'); });
+    }
+    fb.className = 'feedback ok';
+    fb.textContent = (!tried ? '⭐ Brilliant! First try! ' : '✅ Great job! ') + 'Packed into the ' + (item.box === 'present' ? '☀️ NOW' : '⏳ PAST') + ' suitcase!';
+    showNextBtn();
+  } else {
+    tried = true;
+    playBad();
+    if (R.mode === 'choice') {
+      document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === val) b.classList.add('wrong'); });
+    }
+    fb.className = 'feedback bad';
+    fb.textContent = 'Not quite! Try again! 💪';
+  }
+}
+
+function showOral() {
+  if (solved || oralShown) return;
+  oralShown = true;
+  const R = ROUNDS[rIdx], item = R.items[qIdx];
+  const ansText = R.mode === 'choice' ? item.ans : item.ans[0];
+  document.getElementById('fb').className = 'feedback ok';
+  document.getElementById('fb').textContent = 'Answer: ' + ansText + ' — Did you say it right?';
+  document.getElementById('actRow').innerHTML = `
+    <button class="btn btn-yes" onclick="oralMark(true)">✔ Yes, I got it!</button>
+    <button class="btn btn-no" onclick="oralMark(false)">✘ Let's remember it</button>`;
+}
+
+window.oralMark = (yes) => {
+  const item = ROUNDS[rIdx].items[qIdx];
+  solved = true;
+  if (yes) { playOk(); if (!tried) stars++; pulseCase(item.box); }
+  else { tried = true; pulseCase(item.box); }
+  document.getElementById('stars').textContent = stars;
+  showNextBtn();
+};
+
+function showNextBtn() {
+  document.getElementById('actRow').innerHTML = '<button class="btn btn-next" onclick="nextQ()">➡️ Next</button>';
+}
+window.nextQ = () => { qIdx++; render(); };
+window.replayRound = () => { qIdx = 0; render(); };
+window.nextRound = () => {
+  rIdx++; qIdx = 0;
+  document.querySelectorAll('.tab').forEach((b, i) => b.classList.toggle('active', i === rIdx));
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
