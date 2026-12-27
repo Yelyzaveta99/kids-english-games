@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Castle: Comparatives &amp; Superlatives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(180deg, #ddd6fe 0%, #fce7f3 60%, #fef3c7 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 18px;
+    color: #064e3b;
+  }
+  .topbar {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .title { font-size: 20px; font-weight: 900; color: #065f46; }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .pill, .btn-sm {
+    background: #fff;
+    border: 3px solid #0d9488;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0f766e;
+    box-shadow: 0 3px 0 #99f6e4;
+  }
+  .btn-sm { cursor: pointer; }
+  .btn-sm:active { transform: translateY(2px); }
+
+  .rounds {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .round-btn {
+    flex: 1;
+    background: #fff;
+    border: 3px solid #0d9488;
+    border-radius: 14px;
+    padding: 8px 10px;
+    font-weight: 900;
+    font-size: 14px;
+    color: #0f766e;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #99f6e4;
+  }
+  .round-btn.active {
+    background: #0d9488;
+    color: #fff;
+    border-color: #065f46;
+    box-shadow: 0 4px 0 #065f46;
+  }
+
+  .nav-dots {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #0d9488;
+    font-weight: 900;
+    font-size: 16px;
+    color: #0f766e;
+    cursor: pointer;
+  }
+  .dot.cur { background: #f59e0b; border-color: #b45309; color: #fff; transform: scale(1.12); }
+  .dot.done { background: #10b981; border-color: #047857; color: #fff; }
+
+  .card {
+    width: 100%;
+    max-width: 820px;
+    background: #fffbeb;
+    border: 4px solid #0d9488;
+    border-radius: 24px;
+    padding: 20px 24px 22px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(6,78,59,0.12);
+  }
+  .unit-tag {
+    display: inline-block;
+    background: #d97706;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .emoji { font-size: 52px; margin-bottom: 8px; }
+  .prompt {
+    font-size: 25px;
+    font-weight: 900;
+    color: #064e3b;
+    line-height: 1.38;
+    margin-bottom: 10px;
+  }
+  .hint {
+    font-size: 16px;
+    font-weight: 800;
+    color: #b45309;
+    margin-bottom: 16px;
+  }
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ans-input {
+    width: 280px;
+    padding: 11px 16px;
+    font-size: 21px;
+    font-weight: 800;
+    border: 3px solid #0d9488;
+    border-radius: 14px;
+    color: #064e3b;
+    background: #fff;
+    outline: none;
+    text-align: center;
+  }
+  .ans-input:focus { border-color: #d97706; }
+  .btn-check {
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 24px;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #047857;
+  }
+  .btn-show {
+    background: #f59e0b;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 11px 20px;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b45309;
+  }
+  .btn-next {
+    background: #0d9488;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 24px;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #065f46;
+    display: none;
+    margin: 8px auto 0;
+  }
+  .btn-next.show { display: inline-block; }
+  .feedback {
+    min-height: 30px;
+    font-size: 19px;
+    font-weight: 900;
+    margin-top: 6px;
+  }
+  .ok { color: #047857; }
+  .bad { color: #b45309; }
+  .shake { animation: shake 0.35s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    55% { transform: translateX(7px); }
+    80% { transform: translateX(-4px); }
+  }
+
+  .finish {
+    display: none;
+    width: 100%;
+    max-width: 820px;
+    background: #fff;
+    border: 4px solid #10b981;
+    border-radius: 24px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(16,185,129,0.18);
+  }
+  .finish.show { display: block; }
+  .finish h2 { font-size: 30px; color: #047857; margin-bottom: 10px; }
+  .finish p { font-size: 20px; font-weight: 800; color: #064e3b; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">🏰 Compare Castle: Comparatives &amp; Superlatives</div>
+    <div class="controls">
+      <div class="pill" id="stars">⭐ 0 / 6</div>
+      <button type="button" class="btn-sm" id="sound">🔊 Sound on</button>
+    </div>
+  </div>
+
+  <div class="rounds" id="rounds">
+    <button type="button" class="round-btn active" data-r="0">1. Comparatives (-er / more … than)</button>
+    <button type="button" class="round-btn" data-r="1">2. Superlatives (the -est / the most)</button>
+    <button type="button" class="round-btn" data-r="2">3. Mixed: Comparative or Superlative?</button>
+  </div>
+
+  <div class="nav-dots" id="dots"></div>
+
+  <div class="card" id="card">
+    <div class="unit-tag" id="tag">Unit</div>
+    <div class="emoji" id="emoji">🗺️</div>
+    <div class="prompt" id="prompt"></div>
+    <div class="hint" id="hint"></div>
+    <div class="input-row">
+      <input type="text" class="ans-input" id="inp" placeholder="Type or say orally..." autocomplete="off">
+      <button type="button" class="btn-check" id="checkBtn">Check</button>
+      <button type="button" class="btn-show" id="showBtn">Show answer</button>
+    </div>
+    <div class="feedback" id="fb"></div>
+    <button type="button" class="btn-next" id="nextBtn">Next ➜</button>
+  </div>
+
+  <div class="finish" id="finish">
+    <h2>🏆 Round Complete!</h2>
+    <p id="finMsg"></p>
+    <div class="input-row">
+      <button type="button" class="btn-check" id="replayBtn">Play Round Again</button>
+      <button type="button" class="btn-show" id="nextRoundBtn">Next Round ➜</button>
+    </div>
+  </div>
+
+<script>
+const ROUNDS = [
+  [
+    { tag: "Door 1 · Comparative", pic: "🦒🐒", q: "The giraffe is ___ the monkey.", hint: "(tall)", ans: ["taller than"] },
+    { tag: "Door 2 · Comparative", pic: "🐘🐤", q: "The elephant is ___ the duckling.", hint: "(big)", ans: ["bigger than"] },
+    { tag: "Door 3 · Comparative", pic: "🐆🐢", q: "The cheetah is ___ the turtle.", hint: "(fast)", ans: ["faster than"] },
+    { tag: "Door 4 · Comparative", pic: "💻🔦", q: "A laptop is ___ a torch.", hint: "(heavy)", ans: ["heavier than"] },
+    { tag: "Door 5 · Comparative", pic: "🦋🕷️", q: "The butterfly is ___ the spider.", hint: "(beautiful)", ans: ["more beautiful than"] },
+    { tag: "Door 6 · Comparative", pic: "🐬🐌", q: "A dolphin is ___ a snail at swimming.", hint: "(good)", ans: ["better than"] },
+    { tag: "Door 7 · Comparative", pic: "📱💻", q: "A mobile phone is ___ a laptop.", hint: "(expensive)", ans: ["more expensive than"] }
+  ],
+  [
+    { tag: "Door 1 · Superlative", pic: "🐭🐱🦒", q: "The giraffe is ___ animal in the picture.", hint: "(tall)", ans: ["the tallest"] },
+    { tag: "Door 2 · Superlative", pic: "🐋", q: "The blue whale is ___ animal in the sea.", hint: "(big)", ans: ["the biggest"] },
+    { tag: "Door 3 · Superlative", pic: "🐌", q: "The snail is ___ animal in the garden.", hint: "(slow)", ans: ["the slowest"] },
+    { tag: "Door 4 · Superlative", pic: "😄", q: "My dad is ___ person in my family.", hint: "(funny)", ans: ["the funniest"] },
+    { tag: "Door 5 · Superlative", pic: "🏆", q: "This is ___ game in the shop.", hint: "(good)", ans: ["the best"] },
+    { tag: "Door 6 · Superlative", pic: "🌧️", q: "Monday is ___ day of the week.", hint: "(bad)", ans: ["the worst"] },
+    { tag: "Door 7 · Superlative", pic: "🐯", q: "The tiger is ___ animal in the zoo.", hint: "(dangerous)", ans: ["the most dangerous"] }
+  ],
+  [
+    { tag: "Door 1 · Mixed", pic: "🐴🐱", q: "A horse is ___ a cat.", hint: "(strong)", ans: ["stronger than"] },
+    { tag: "Door 2 · Mixed", pic: "🏠", q: "Our house is ___ in the street.", hint: "(big)", ans: ["the biggest"] },
+    { tag: "Door 3 · Mixed", pic: "🐙⭐", q: "An octopus is ___ a starfish.", hint: "(clever)", ans: ["cleverer than", "more clever than"] },
+    { tag: "Door 4 · Mixed", pic: "📚", q: "This is ___ book in the library.", hint: "(interesting)", ans: ["the most interesting"] },
+    { tag: "Door 5 · Mixed", pic: "🎧🔦", q: "A CD player is ___ a torch.", hint: "(old)", ans: ["older than"] },
+    { tag: "Door 6 · Mixed", pic: "🌸", q: "This is ___ flower in the garden.", hint: "(beautiful)", ans: ["the most beautiful"] },
+    { tag: "Door 7 · Mixed", pic: "🚲🚌", q: "A bike is ___ a bus.", hint: "(slow)", ans: ["slower than"] },
+    { tag: "Door 8 · Mixed", pic: "👧", q: "She is ___ girl in the class.", hint: "(happy)", ans: ["the happiest"] }
+  ]
+];
+
+let rIdx = 0, qIdx = 0, soundOn = true;
+let state = [];
+
+function initRound(r) {
+  rIdx = r; qIdx = 0;
+  state = ROUNDS[r].map(() => ({ done: false, star: false, tried: false }));
+  document.querySelectorAll(".round-btn").forEach((b, i) => b.classList.toggle("active", i === r));
+  document.getElementById("finish").classList.remove("show");
+  document.getElementById("card").style.display = "block";
+  render();
+}
+
+function beep(ok) {
+  if (!soundOn) return;
+  try {
+    const a = new (window.AudioContext || window.webkitAudioContext)();
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = ok ? "triangle" : "sawtooth";
+    o.frequency.setValueAtTime(ok ? 540 : 210, a.currentTime);
+    if (ok) o.frequency.exponentialRampToValueAtTime(810, a.currentTime + 0.15);
+    g.gain.setValueAtTime(0.13, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.22);
+    o.connect(g); g.connect(a.destination);
+    o.start(); o.stop(a.currentTime + 0.23);
+  } catch (e) {}
+}
+
+function renderDots() {
+  const dots = document.getElementById("dots");
+  dots.innerHTML = "";
+  state.forEach((st, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot" + (st.done ? " done" : "") + (i === qIdx ? " cur" : "");
+    b.textContent = st.star ? "★" : String(i + 1);
+    b.onclick = () => { qIdx = i; render(); };
+    dots.appendChild(b);
+  });
+  const sc = state.filter(s => s.star).length;
+  document.getElementById("stars").textContent = "⭐ " + sc + " / " + state.length;
+}
+
+function render() {
+  renderDots();
+  const item = ROUNDS[rIdx][qIdx];
+  const st = state[qIdx];
+  document.getElementById("tag").textContent = item.tag;
+  document.getElementById("emoji").textContent = item.pic;
+  document.getElementById("prompt").textContent = item.q;
+  document.getElementById("hint").textContent = item.hint;
+  const inp = document.getElementById("inp");
+  inp.value = st.done ? item.ans[0] : "";
+  inp.focus();
+  const fb = document.getElementById("fb");
+  fb.className = "feedback" + (st.done ? " ok" : "");
+  fb.textContent = st.done ? (st.star ? "⭐ Great! Answer: " + item.ans[0] : "✓ Answer: " + item.ans[0]) : "";
+  document.getElementById("nextBtn").classList.toggle("show", st.done);
+}
+
+function norm(s) {
+  return s.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
+}
+
+function check() {
+  const item = ROUNDS[rIdx][qIdx];
+  const st = state[qIdx];
+  const val = norm(document.getElementById("inp").value);
+  const fb = document.getElementById("fb");
+  if (!val) {
+    fb.className = "feedback bad";
+    fb.textContent = "Type your answer or click Show answer!";
+    return;
+  }
+  if (item.ans.some(a => norm(a) === val)) {
+    if (!st.done) {
+      st.done = true;
+      if (!st.tried) st.star = true;
+    }
+    fb.className = "feedback ok";
+    fb.textContent = st.star ? "⭐ Brilliant! First try!" : "✓ Well done!";
+    beep(true);
+    renderDots();
+    document.getElementById("nextBtn").classList.add("show");
+  } else {
+    st.tried = true;
+    fb.className = "feedback bad";
+    fb.textContent = "Not quite — try again!";
+    const c = document.getElementById("card");
+    c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+    beep(false);
+  }
+}
+
+function showAnswer() {
+  const item = ROUNDS[rIdx][qIdx];
+  const st = state[qIdx];
+  st.done = true;
+  st.tried = true;
+  document.getElementById("inp").value = item.ans[0];
+  const fb = document.getElementById("fb");
+  fb.className = "feedback ok";
+  fb.textContent = "✓ Answer: " + item.ans[0];
+  renderDots();
+  document.getElementById("nextBtn").classList.add("show");
+}
+
+function next() {
+  const nextUndone = state.findIndex((s, i) => i > qIdx && !s.done);
+  if (nextUndone !== -1) { qIdx = nextUndone; render(); return; }
+  const anyUndone = state.findIndex(s => !s.done);
+  if (anyUndone !== -1) { qIdx = anyUndone; render(); return; }
+  document.getElementById("card").style.display = "none";
+  const fin = document.getElementById("finish");
+  fin.classList.add("show");
+  const sc = state.filter(s => s.star).length;
+  document.getElementById("finMsg").textContent = "You earned ⭐ " + sc + " / " + state.length + " first-try stars!";
+  document.getElementById("nextRoundBtn").style.display = rIdx < ROUNDS.length - 1 ? "inline-block" : "none";
+}
+
+document.getElementById("checkBtn").onclick = check;
+document.getElementById("showBtn").onclick = showAnswer;
+document.getElementById("nextBtn").onclick = next;
+document.getElementById("inp").addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+document.getElementById("sound").onclick = () => {
+  soundOn = !soundOn;
+  document.getElementById("sound").textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
+};
+document.getElementById("replayBtn").onclick = () => initRound(rIdx);
+document.getElementById("nextRoundBtn").onclick = () => initRound((rIdx + 1) % ROUNDS.length);
+document.querySelectorAll(".round-btn").forEach(b => b.onclick = () => initRound(Number(b.dataset.r)));
+initRound(0);
+</script>
+</body>
+</html>
