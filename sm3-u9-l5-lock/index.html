@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treasure Chest Locks: Crack the Grammar Code!</title>
+<style>
+  :root {
+    --gold: #d97706; --gold-soft: #fef3c7; --teal: #0e7490;
+    --ok: #16a34a; --bad: #dc2626; --ink: #0f172a;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 45%, #78350f 100%);
+    color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .app {
+    width: 100%; max-width: 940px; background: #fffbeb; border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.38); border: 4px solid #fbbf24; overflow: hidden;
+  }
+  .top {
+    background: linear-gradient(90deg, #92400e, #d97706);
+    color: #fff; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .title { font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .brand { font-size: 13px; font-weight: 700; background: rgba(255,255,255,0.22); padding: 4px 12px; border-radius: 999px; }
+  .hud { display: flex; align-items: center; gap: 10px; }
+  .pill { background: rgba(255,255,255,0.22); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 16px; }
+  .btn-icon { background: rgba(255,255,255,0.24); border: none; color: #fff; font-size: 18px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+  .body { padding: 22px; }
+  .locks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 720px) { .locks { grid-template-columns: repeat(3, 1fr); } }
+  .lock {
+    background: #fff; border: 3px solid #cbd5e1; border-radius: 18px; padding: 12px 6px;
+    text-align: center; cursor: pointer; transition: 0.18s; font-weight: 800; font-size: 13px; color: #334155;
+  }
+  .lock .ico { font-size: 28px; display: block; margin-bottom: 4px; }
+  .lock.active { border-color: var(--gold); background: #fef3c7; transform: translateY(-3px); box-shadow: 0 8px 16px rgba(217,119,6,0.22); }
+  .lock.open { border-color: var(--ok); background: #dcfce7; color: #166534; }
+  .card {
+    background: #fff; border: 3px solid #fbbf24; border-radius: 24px; padding: 24px;
+    text-align: center; min-height: 310px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .badge {
+    display: inline-block; margin: 0 auto 10px; padding: 5px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 900; background: #fef3c7; color: #92400e;
+  }
+  .prompt { font-size: 27px; font-weight: 800; line-height: 1.35; margin: 8px 0 10px; }
+  .hint { font-size: 15px; color: #475569; font-weight: 600; margin-bottom: 14px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 12px 0; }
+  .choice {
+    min-width: 150px; padding: 13px 20px; border-radius: 16px; border: 3px solid #cbd5e1;
+    background: #fff; font-size: 21px; font-weight: 800; cursor: pointer; transition: 0.15s;
+  }
+  .choice:hover { border-color: var(--gold); background: #fffbeb; }
+  .choice.selected { border-color: var(--gold); background: #fef3c7; }
+  .choice.correct { border-color: var(--ok); background: #dcfce7; color: #166534; }
+  .choice.wrong { border-color: var(--bad); background: #fee2e2; color: #991b1b; }
+  input[type=text] {
+    font-size: 24px; font-weight: 800; padding: 12px 18px; border-radius: 16px;
+    border: 3px solid #94a3b8; width: 250px; text-align: center; outline: none; margin: 10px auto;
+  }
+  input[type=text]:focus { border-color: var(--gold); }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .btn { padding: 12px 22px; border-radius: 16px; border: none; font-size: 17px; font-weight: 800; cursor: pointer; }
+  .btn-check { background: var(--teal); color: #fff; }
+  .btn-oral { background: var(--gold); color: #fff; }
+  .btn-next { background: var(--ok); color: #fff; }
+  .btn-no { background: #ef4444; color: #fff; }
+  .fb { min-height: 30px; font-size: 19px; font-weight: 800; margin-top: 12px; }
+  .fb.ok { color: var(--ok); }
+  .fb.bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">🔐 Treasure Chest Locks <span class="brand">MovaLand</span></div>
+    <div class="hud">
+      <div class="pill">🔑 <span id="keys">0</span> / 6</div>
+      <div class="pill">⭐ <span id="stars">0</span></div>
+      <button class="btn-icon" id="sndBtn">🔊</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="locks" id="locksRow"></div>
+    <div class="card" id="stage"></div>
+  </div>
+</div>
+<script>
+const LOCKS = [
+  { name: "Lock 1: Past Negative", mode: "choice", qs: [
+    { p: "We ___ see anyone in the castle.", h: "Past Simple negative", o: ["didn't", "don't", "wasn't"], a: "didn't" },
+    { p: "Ben didn't ___ the book to Zelda.", h: "Base verb after didn't!", o: ["gave", "give", "gives"], a: "give" },
+    { p: "The secret door ___ open.", h: "Past of be (singular)", o: ["wasn't", "weren't", "didn't"], a: "wasn't" },
+  ]},
+  { name: "Lock 2: Irregular Past", mode: "type", qs: [
+    { p: "find  →  ___", h: "Yesterday they ___ a shiny key!", a: ["found"] },
+    { p: "know  →  ___", h: "Lucy ___ the right answer!", a: ["knew"] },
+    { p: "get  →  ___", h: "We ___ a postcard from France.", a: ["got"] },
+  ]},
+  { name: "Lock 3: Present Simple", mode: "choice", qs: [
+    { p: "Every morning Buster ___ in the park.", h: "Present Simple (he/it)", o: ["run", "runs", "ran"], a: "runs" },
+    { p: "My brother ___ like thunderstorms.", h: "Present Simple negative (he)", o: ["don't", "doesn't", "didn't"], a: "doesn't" },
+    { p: "___ you usually read before bed?", h: "Present Simple question", o: ["Do", "Does", "Did"], a: "Do" },
+  ]},
+  { name: "Lock 4: Past Questions", mode: "choice", qs: [
+    { p: "___ you hear that funny noise?", h: "Past Simple question", o: ["Did", "Do", "Are"], a: "Did" },
+    { p: "Where did Lucy ___ her map?", h: "Base verb after did!", o: ["put", "puts", "putting"], a: "put" },
+    { p: "What did they ___ in the museum?", h: "Base verb after did!", o: ["saw", "see", "sees"], a: "see" },
+  ]},
+  { name: "Lock 5: Compare!", mode: "choice", qs: [
+    { p: "Gold is ___ silver.", h: "Comparative + than (expensive)", o: ["more expensive than", "expensiver than", "most expensive"], a: "more expensive than" },
+    { p: "That was ___ puzzle of all!", h: "Superlative of hard", o: ["harder than", "the hardest", "the most hard"], a: "the hardest" },
+    { p: "A dog is ___ a snail.", h: "Comparative + than (fast)", o: ["faster than", "fastest", "more fast"], a: "faster than" },
+  ]},
+  { name: "Lock 6: Mixed Choice!", mode: "choice", qs: [
+    { p: "___ they going to visit the castle tomorrow?", h: "Question with be going to", o: ["Are", "Did", "Do"], a: "Are" },
+    { p: "Last Sunday we ___ a funny film.", h: "Past Simple (watch)", o: ["watch", "watches", "watched"], a: "watched" },
+    { p: "She usually ___ her yellow raincoat.", h: "Present Simple (she)", o: ["wear", "wears", "wore"], a: "wears" },
+  ]},
+];
+
+const opened = LOCKS.map(() => false);
+let lIdx = 0, qIdx = 0, stars = 0, soundOn = true;
+let selected = null, tried = false, solved = false, oralShown = false;
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+function beep(freq, dur, type='sine') {
+  if (!soundOn) return;
+  if (!actx) actx = new AudioCtx();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.14, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(); o.stop(actx.currentTime + dur);
+}
+function playOk(){ beep(587,0.12); setTimeout(()=>beep(880,0.22),110); }
+function playUnlock(){ beep(523,0.1); setTimeout(()=>beep(659,0.1),100); setTimeout(()=>beep(1046,0.28),200); }
+function playBad(){ beep(220,0.2,'sawtooth'); }
+
+document.getElementById('sndBtn').onclick = () => {
+  soundOn = !soundOn;
+  document.getElementById('sndBtn').textContent = soundOn ? '🔊' : '🔇';
+};
+
+function renderLocks() {
+  const row = document.getElementById('locksRow');
+  row.innerHTML = LOCKS.map((L, i) => `
+    <button class="lock ${i===lIdx ? 'active' : ''} ${opened[i] ? 'open' : ''}" onclick="pickLock(${i})">
+      <span class="ico">${opened[i] ? '🔓' : '🔒'}</span>
+      ${L.name.replace(/^Lock \d+: /, '')}
+    </button>`).join('');
+  document.getElementById('keys').textContent = opened.filter(Boolean).length;
+  document.getElementById('stars').textContent = stars;
+}
+
+window.pickLock = (i) => { lIdx = i; qIdx = 0; renderLocks(); renderQ(); };
+
+function renderQ() {
+  const L = LOCKS[lIdx];
+  if (opened.every(Boolean) && qIdx >= L.qs.length) {
+    document.getElementById('stage').innerHTML = `
+      <div style="font-size:64px;margin:8px 0;">🏆 💎 🗝️ 💎 🏆</div>
+      <h2 style="font-size:34px;color:#92400e;margin:6px 0;">TREASURE CHEST UNLOCKED!</h2>
+      <p style="font-size:20px;font-weight:700;color:#475569;">You cracked all 6 locks and earned <b>${stars} ⭐</b>!</p>
+      <div class="actions"><button class="btn btn-check" onclick="resetAll()">🔄 Play Again</button></div>`;
+    return;
+  }
+  if (qIdx >= L.qs.length) {
+    const nextLocked = opened.findIndex(v => !v);
+    document.getElementById('stage').innerHTML = `
+      <div style="font-size:58px;margin:8px 0;">🔓 ✨ 🔑</div>
+      <h2 style="font-size:30px;color:#166534;margin:6px 0;">${L.name} Opened!</h2>
+      <p style="font-size:19px;font-weight:700;color:#475569;">${opened.filter(Boolean).length} of 6 locks open · <b>${stars} ⭐</b></p>
+      <div class="actions">
+        ${nextLocked !== -1 ? `<button class="btn btn-next" onclick="pickLock(${nextLocked})">➡️ Next Lock</button>` : ''}
+        <button class="btn btn-check" onclick="pickLock(${lIdx})">🔄 Replay Lock</button>
+      </div>`;
+    return;
+  }
+  const q = L.qs[qIdx];
+  selected = null; tried = false; solved = false; oralShown = false;
+  const inpHtml = L.mode === 'choice'
+    ? '<div class="choices">' + q.o.map(o => `<button class="choice" data-v="${o}">${o}</button>`).join('') + '</div>'
+    : '<div><input id="inp" type="text" placeholder="Type past form..." autocomplete="off"></div>';
+
+  document.getElementById('stage').innerHTML = `
+    <div class="badge">${L.name} · Clue ${qIdx+1} of ${L.qs.length}</div>
+    <div class="prompt">${q.p}</div>
+    <div class="hint">${q.h}</div>
+    ${inpHtml}
+    <div class="actions" id="actRow">
+      <button class="btn btn-check" id="chkBtn">🔍 Check</button>
+      <button class="btn btn-oral" id="oralBtn">🗣️ Say it! Show answer</button>
+    </div>
+    <div class="fb" id="fb"></div>`;
+
+  if (L.mode === 'choice') {
+    document.querySelectorAll('.choice').forEach(b => {
+      b.onclick = () => {
+        if (solved) return;
+        selected = b.dataset.v;
+        document.querySelectorAll('.choice').forEach(x => x.classList.remove('selected', 'wrong'));
+        b.classList.add('selected');
+      };
+    });
+  } else {
+    const inp = document.getElementById('inp');
+    inp.focus();
+    inp.onkeydown = e => { if (e.key === 'Enter') checkAns(); };
+  }
+  document.getElementById('chkBtn').onclick = checkAns;
+  document.getElementById('oralBtn').onclick = showOral;
+}
+
+function checkAns() {
+  if (solved) return;
+  const L = LOCKS[lIdx], q = L.qs[qIdx], fb = document.getElementById('fb');
+  let val = '';
+  if (L.mode === 'choice') {
+    if (!selected) { fb.className = 'fb bad'; fb.textContent = 'Pick an option first! 👆'; return; }
+    val = selected;
+  } else {
+    val = document.getElementById('inp').value.trim().toLowerCase();
+    if (!val) { fb.className = 'fb bad'; fb.textContent = 'Type the past form first! ✏️'; return; }
+  }
+  const ok = L.mode === 'choice' ? (val === q.a) : q.a.includes(val);
+  if (ok) {
+    solved = true;
+    if (!tried) stars++;
+    if (qIdx === L.qs.length - 1) { opened[lIdx] = true; playUnlock(); } else { playOk(); }
+    renderLocks();
+    if (L.mode === 'choice') {
+      document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === q.a) b.classList.add('correct'); });
+    }
+    fb.className = 'fb ok';
+    fb.textContent = !tried ? '⭐ Brilliant! First try!' : '✅ Great job!';
+    document.getElementById('actRow').innerHTML = '<button class="btn btn-next" onclick="nextQ()">➡️ Next</button>';
+  } else {
+    tried = true; playBad();
+    if (L.mode === 'choice') {
+      document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === val) b.classList.add('wrong'); });
+    }
+    fb.className = 'fb bad';
+    fb.textContent = 'Not quite! Try again! 💪';
+  }
+}
+
+function showOral() {
+  if (solved || oralShown) return;
+  oralShown = true;
+  const L = LOCKS[lIdx], q = L.qs[qIdx];
+  const ansText = L.mode === 'choice' ? q.a : q.a[0];
+  document.getElementById('fb').className = 'fb ok';
+  document.getElementById('fb').textContent = 'Answer: ' + ansText + ' — Did you say it right?';
+  document.getElementById('actRow').innerHTML = `
+    <button class="btn btn-next" onclick="oralMark(true)">✔ Yes!</button>
+    <button class="btn btn-no" onclick="oralMark(false)">✘ Almost</button>`;
+}
+
+window.oralMark = (yes) => {
+  const L = LOCKS[lIdx];
+  solved = true;
+  if (yes && !tried) stars++;
+  if (qIdx === L.qs.length - 1) { opened[lIdx] = true; playUnlock(); } else if (yes) playOk();
+  renderLocks();
+  document.getElementById('actRow').innerHTML = '<button class="btn btn-next" onclick="nextQ()">➡️ Next</button>';
+};
+
+window.nextQ = () => { qIdx++; renderQ(); };
+window.resetAll = () => { opened.fill(false); stars = 0; lIdx = 0; qIdx = 0; renderLocks(); renderQ(); };
+
+renderLocks();
+renderQ();
+</script>
+</body>
+</html>
