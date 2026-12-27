@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Quiz Wheel: Mixed Grammar Spin!</title>
+<style>
+  :root {
+    --teal: #0e7490; --teal-dark: #155e75;
+    --ok: #16a34a; --bad: #dc2626; --ink: #0f172a;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 50%, #fce7f3 100%);
+    color: var(--ink); display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .app {
+    width: 100%; max-width: 960px; background: #fff; border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(15,23,42,0.14); border: 4px solid #fff; overflow: hidden;
+  }
+  .top {
+    background: linear-gradient(90deg, #0e7490, #f59e0b);
+    color: #fff; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .title { font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .brand { font-size: 13px; font-weight: 700; background: rgba(255,255,255,0.22); padding: 4px 12px; border-radius: 999px; }
+  .hud { display: flex; align-items: center; gap: 10px; }
+  .pill { background: rgba(255,255,255,0.22); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 16px; }
+  .btn-icon { background: rgba(255,255,255,0.24); border: none; color: #fff; font-size: 18px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 22px; padding: 22px; align-items: center; }
+  @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } }
+  .wheel-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .wheel-wrap { position: relative; width: 300px; height: 300px; }
+  .pointer {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
+    border-top: 28px solid #dc2626; z-index: 5; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+  }
+  #wheelSvg { width: 300px; height: 300px; transition: transform 2.4s cubic-bezier(0.18, 0.88, 0.22, 1); cursor: pointer; }
+  .spin-btn {
+    padding: 14px 30px; border-radius: 999px; border: none; font-size: 20px; font-weight: 900;
+    background: linear-gradient(90deg, #ea580c, #f59e0b); color: #fff; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(234,88,12,0.32); transition: 0.15s;
+  }
+  .spin-btn:hover { transform: scale(1.04); }
+  .spin-btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+  .card {
+    background: #f8fafc; border: 3px solid #cbd5e1; border-radius: 24px; padding: 22px;
+    min-height: 360px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+  }
+  .cat-badge {
+    display: inline-block; margin: 0 auto 10px; padding: 6px 16px; border-radius: 999px;
+    font-size: 14px; font-weight: 900; color: #fff; background: var(--teal);
+  }
+  .prompt { font-size: 26px; font-weight: 800; line-height: 1.35; margin: 8px 0 10px; }
+  .hint { font-size: 15px; color: #475569; font-weight: 600; margin-bottom: 14px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0; }
+  .choice {
+    min-width: 145px; padding: 12px 18px; border-radius: 16px; border: 3px solid #cbd5e1;
+    background: #fff; font-size: 20px; font-weight: 800; cursor: pointer; transition: 0.15s;
+  }
+  .choice:hover { border-color: var(--teal); background: #f0f9ff; }
+  .choice.selected { border-color: var(--teal); background: #cffafe; }
+  .choice.correct { border-color: var(--ok); background: #dcfce7; color: #166534; }
+  .choice.wrong { border-color: var(--bad); background: #fee2e2; color: #991b1b; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .btn { padding: 12px 22px; border-radius: 16px; border: none; font-size: 17px; font-weight: 800; cursor: pointer; }
+  .btn-check { background: var(--teal); color: #fff; }
+  .btn-oral { background: #f59e0b; color: #fff; }
+  .btn-yes { background: #16a34a; color: #fff; }
+  .btn-no { background: #ef4444; color: #fff; }
+  .fb { min-height: 30px; font-size: 19px; font-weight: 800; margin-top: 12px; }
+  .fb.ok { color: var(--ok); }
+  .fb.bad { color: var(--bad); }
+  .topic-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
+  .tp {
+    font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    border: 2px solid #cbd5e1; background: #fff; cursor: pointer; color: #334155;
+  }
+  .tp:hover { border-color: var(--teal); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="title">🎡 Holiday Quiz Wheel <span class="brand">MovaLand</span></div>
+    <div class="hud">
+      <div class="pill">⭐ <span id="stars">0</span></div>
+      <div class="pill">Spins: <span id="done">0</span> / 12</div>
+      <button class="btn-icon" id="sndBtn">🔊</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="wheel-col">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <svg id="wheelSvg" viewBox="0 0 300 300"></svg>
+      </div>
+      <button class="spin-btn" id="spinBtn">🎡 SPIN THE WHEEL!</button>
+      <div class="topic-pills" id="topicPills"></div>
+    </div>
+    <div class="card" id="card">
+      <div style="font-size:52px;margin-bottom:8px;">🎡 ✨ 🧳</div>
+      <div class="prompt">Spin the wheel to revise grammar!</div>
+      <div class="hint">Comparatives, Superlatives, Past Questions, Past Negative, Irregular Verbs & Mixed Choice — no timer!</div>
+    </div>
+  </div>
+</div>
+<script>
+const CATS = [
+  { name: "Comparatives", short: "Compare", color: "#0284c7", qs: [
+    { p: "Summer is ___ winter.", h: "Use comparative + than (warm)", o: ["warmer than", "warmest than", "more warm"], a: "warmer than" },
+    { p: "Snorkelling is ___ staying in bed.", h: "Long adjective: exciting", o: ["excitinger than", "more exciting than", "most exciting"], a: "more exciting than" },
+    { p: "A plane is ___ a bicycle.", h: "Short adjective: fast", o: ["faster than", "fastest than", "more fast"], a: "faster than" },
+  ]},
+  { name: "Superlatives", short: "Superlative", color: "#7c3aed", qs: [
+    { p: "That was ___ holiday ever!", h: "Superlative of good", o: ["the better", "the best", "best than"], a: "the best" },
+    { p: "July is ___ month of the year.", h: "Superlative of hot", o: ["the hottest", "hotter than", "the most hot"], a: "the hottest" },
+    { p: "This museum is ___ place in town.", h: "Long adjective: interesting", o: ["interestingest", "more interesting", "the most interesting"], a: "the most interesting" },
+  ]},
+  { name: "Past Questions", short: "Past ?", color: "#059669", qs: [
+    { p: "___ you visit a museum yesterday?", h: "Past Simple question", o: ["Did", "Do", "Are"], a: "Did" },
+    { p: "Where did they ___ last summer?", h: "After 'did', use the base verb!", o: ["went", "go", "going"], a: "go" },
+    { p: "What did Lucy ___ on the beach?", h: "After 'did', use the base verb!", o: ["found", "find", "finds"], a: "find" },
+  ]},
+  { name: "Past Negative", short: "Past –", color: "#dc2626", qs: [
+    { p: "We ___ climb trees in the rain.", h: "Past Simple negative", o: ["didn't", "don't", "wasn't"], a: "didn't" },
+    { p: "Ben didn't ___ his umbrella.", h: "After 'didn't', use the base verb!", o: ["took", "take", "takes"], a: "take" },
+    { p: "They ___ at school yesterday.", h: "Past of 'be' (they)", o: ["wasn't", "weren't", "didn't"], a: "weren't" },
+  ]},
+  { name: "Irregular Past", short: "Irregular", color: "#d97706", qs: [
+    { p: "Yesterday we ___ in the warm sea.", h: "Past form of swim", o: ["swimmed", "swam", "swim"], a: "swam" },
+    { p: "My grandma ___ me how to cook.", h: "Past form of teach", o: ["teached", "taught", "teach"], a: "taught" },
+    { p: "Last night I ___ a great book!", h: "Past form of read", o: ["readed", "read", "reads"], a: "read" },
+  ]},
+  { name: "Mixed Choice!", short: "Mixed", color: "#db2777", qs: [
+    { p: "Every Sunday he ___ computer games.", h: "Present Simple (he)", o: ["play", "plays", "played"], a: "plays" },
+    { p: "___ you going to travel far away?", h: "Question with be going to", o: ["Do", "Are", "Did"], a: "Are" },
+    { p: "Are you going to eat sweets? — Yes, ___.", h: "Short answer", o: ["I am", "I do", "I did"], a: "I am" },
+  ]},
+];
+
+const svg = document.getElementById('wheelSvg');
+const cx = 150, cy = 150, r = 142;
+CATS.forEach((cat, i) => {
+  const a1 = (i * 60 - 90) * Math.PI / 180;
+  const a2 = ((i + 1) * 60 - 90) * Math.PI / 180;
+  const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+  const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', `M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`);
+  path.setAttribute('fill', cat.color);
+  path.setAttribute('stroke', '#fff');
+  path.setAttribute('stroke-width', '4');
+  svg.appendChild(path);
+
+  const mid = (i * 60 + 30 - 90) * Math.PI / 180;
+  const tx = cx + 92 * Math.cos(mid), ty = cy + 92 * Math.sin(mid);
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute('x', tx); t.setAttribute('y', ty);
+  t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '14'); t.setAttribute('font-weight', '900');
+  t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'middle');
+  t.setAttribute('transform', `rotate(${i*60+30}, ${tx}, ${ty})`);
+  t.textContent = cat.short;
+  svg.appendChild(t);
+});
+const hub = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+hub.setAttribute('cx', cx); hub.setAttribute('cy', cy); hub.setAttribute('r', '26');
+hub.setAttribute('fill', '#fff'); hub.setAttribute('stroke', '#0e7490'); hub.setAttribute('stroke-width', '5');
+svg.appendChild(hub);
+
+const pills = document.getElementById('topicPills');
+CATS.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'tp'; b.textContent = c.short;
+  b.style.borderColor = c.color;
+  b.onclick = () => { if (!spinning) loadQuestion(i); };
+  pills.appendChild(b);
+});
+
+let rot = 0, spinning = false, stars = 0, done = 0, soundOn = true;
+let curCat = null, curQ = null, selected = null, tried = false, solved = false, oralShown = false;
+const qIdx = CATS.map(() => 0);
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null;
+function beep(freq, dur, type='sine') {
+  if (!soundOn) return;
+  if (!actx) actx = new AudioCtx();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.14, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(); o.stop(actx.currentTime + dur);
+}
+function playOk(){ beep(587,0.12); setTimeout(()=>beep(880,0.22),110); }
+function playBad(){ beep(220,0.2,'sawtooth'); }
+
+document.getElementById('sndBtn').onclick = () => {
+  soundOn = !soundOn;
+  document.getElementById('sndBtn').textContent = soundOn ? '🔊' : '🔇';
+};
+
+function spin() {
+  if (spinning) return;
+  spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  const pick = Math.floor(Math.random() * 6);
+  const targetMod = (360 - (pick * 60 + 30)) % 360;
+  const base = rot + 1080;
+  rot = base + ((targetMod - (base % 360) + 360) % 360);
+  svg.style.transform = `rotate(${rot}deg)`;
+  beep(440, 0.08);
+  setTimeout(() => {
+    spinning = false;
+    document.getElementById('spinBtn').disabled = false;
+    loadQuestion(pick);
+  }, 2450);
+}
+document.getElementById('spinBtn').onclick = spin;
+svg.onclick = spin;
+
+function loadQuestion(ci) {
+  curCat = CATS[ci];
+  curQ = curCat.qs[qIdx[ci] % curCat.qs.length];
+  qIdx[ci]++;
+  selected = null; tried = false; solved = false; oralShown = false;
+  document.getElementById('card').innerHTML = `
+    <div class="cat-badge" style="background:${curCat.color}">${curCat.name}</div>
+    <div class="prompt">${curQ.p}</div>
+    <div class="hint">${curQ.h}</div>
+    <div class="choices">${curQ.o.map(o => `<button class="choice" data-v="${o}">${o}</button>`).join('')}</div>
+    <div class="actions" id="actRow">
+      <button class="btn btn-check" id="chkBtn">🔍 Check</button>
+      <button class="btn btn-oral" id="oralBtn">🗣️ Say it! Show answer</button>
+    </div>
+    <div class="fb" id="fb"></div>`;
+  document.querySelectorAll('.choice').forEach(b => {
+    b.onclick = () => {
+      if (solved) return;
+      selected = b.dataset.v;
+      document.querySelectorAll('.choice').forEach(x => x.classList.remove('selected', 'wrong'));
+      b.classList.add('selected');
+    };
+  });
+  document.getElementById('chkBtn').onclick = checkAns;
+  document.getElementById('oralBtn').onclick = showOral;
+}
+
+function checkAns() {
+  if (solved) return;
+  const fb = document.getElementById('fb');
+  if (!selected) { fb.className = 'fb bad'; fb.textContent = 'Pick an option first! 👆'; return; }
+  if (selected === curQ.a) {
+    solved = true; playOk();
+    if (!tried) stars++;
+    done++;
+    document.getElementById('stars').textContent = stars;
+    document.getElementById('done').textContent = done;
+    document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === curQ.a) b.classList.add('correct'); });
+    fb.className = 'fb ok';
+    fb.textContent = (!tried ? '⭐ Spot on! First try!' : '✅ Correct!') + ' Spin again!';
+    document.getElementById('actRow').innerHTML = '<button class="btn btn-check" onclick="spin()">🎡 Spin Again!</button>';
+  } else {
+    tried = true; playBad();
+    document.querySelectorAll('.choice').forEach(b => { if (b.dataset.v === selected) b.classList.add('wrong'); });
+    fb.className = 'fb bad';
+    fb.textContent = 'Not quite — try another one! 💪';
+  }
+}
+
+function showOral() {
+  if (solved || oralShown) return;
+  oralShown = true;
+  document.getElementById('fb').className = 'fb ok';
+  document.getElementById('fb').textContent = 'Answer: ' + curQ.a + ' — Did you say it right?';
+  document.getElementById('actRow').innerHTML = `
+    <button class="btn btn-yes" onclick="oralMark(true)">✔ Yes!</button>
+    <button class="btn btn-no" onclick="oralMark(false)">✘ Almost</button>`;
+}
+
+window.oralMark = (yes) => {
+  solved = true; done++;
+  if (yes) { playOk(); if (!tried) stars++; }
+  document.getElementById('stars').textContent = stars;
+  document.getElementById('done').textContent = done;
+  document.getElementById('actRow').innerHTML = '<button class="btn btn-check" onclick="spin()">🎡 Spin Again!</button>';
+};
+window.spin = spin;
+</script>
+</body>
+</html>
