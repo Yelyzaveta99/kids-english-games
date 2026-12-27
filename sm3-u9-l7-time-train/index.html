@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time-Machine Seaside Train: Past & Now!</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 55%, #fef3c7 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 18px;
+    color: #0f2942;
+    user-select: none;
+  }
+  .topbar {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    background: #fff;
+    border: 3px solid #0284c7;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-weight: 800;
+    font-size: 15px;
+    color: #0c4a6e;
+    box-shadow: 0 3px 0 #bae6fd;
+  }
+  .btn-sm {
+    background: #fff;
+    border: 3px solid #0284c7;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0c4a6e;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #bae6fd;
+  }
+  .btn-sm:active { transform: translateY(2px); }
+
+  /* Railway Track */
+  .track-wrap {
+    width: 100%;
+    max-width: 820px;
+    background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #86efac 52%, #4ade80 100%);
+    border: 4px solid #0369a1;
+    border-radius: 22px;
+    padding: 18px 22px 14px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 0 rgba(3,105,161,0.22);
+  }
+  .track-rail {
+    position: relative;
+    height: 62px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+  .track-line {
+    position: absolute;
+    left: 14px; right: 14px; bottom: 12px;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #78350f 0 12px, #b45309 12px 22px);
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 2px solid #451a03;
+    border-radius: 4px;
+  }
+  .train-icon {
+    position: absolute;
+    bottom: 16px;
+    font-size: 38px;
+    transform: scaleX(-1);
+    transition: left 0.55s cubic-bezier(.34,1.56,.64,1);
+    z-index: 4;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,0.25));
+  }
+  .station-dot {
+    position: relative;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #0369a1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 13px;
+    color: #0369a1;
+    transition: all 0.25s;
+  }
+  .station-dot.done {
+    background: #facc15;
+    border-color: #b45309;
+    color: #78350f;
+  }
+  .station-dot.active {
+    background: #fb923c;
+    border-color: #fff;
+    color: #fff;
+    transform: scale(1.22);
+    box-shadow: 0 0 0 4px rgba(251,146,60,0.45);
+  }
+  .years {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 900;
+    color: #064e3b;
+    margin-top: 4px;
+    padding: 0 6px;
+  }
+
+  /* Ticket Card */
+  .ticket {
+    width: 100%;
+    max-width: 820px;
+    background: #fffbeb;
+    border: 4px dashed #d97706;
+    border-radius: 24px;
+    padding: 22px 26px 24px;
+    box-shadow: 0 8px 20px rgba(15,41,66,0.12);
+    text-align: center;
+    position: relative;
+  }
+  .ticket-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+  .station-lbl {
+    font-size: 14px;
+    font-weight: 800;
+    color: #b45309;
+  }
+  .pic {
+    font-size: 56px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .sentence {
+    font-size: 26px;
+    font-weight: 900;
+    color: #0f2942;
+    margin-bottom: 22px;
+    line-height: 1.35;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 110px;
+    border-bottom: 4px solid #0284c7;
+    color: #15803d;
+    padding: 0 8px;
+  }
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .opt {
+    background: #fff;
+    border: 3px solid #0284c7;
+    border-radius: 16px;
+    padding: 12px 26px;
+    font-size: 21px;
+    font-weight: 900;
+    color: #0c4a6e;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #7dd3fc;
+    transition: transform 0.12s, background 0.15s;
+    min-width: 150px;
+  }
+  .opt:hover { background: #e0f2fe; transform: translateY(-2px); }
+  .opt:active { transform: translateY(2px); }
+  .opt.bad {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+    box-shadow: 0 4px 0 #fca5a5;
+  }
+  .opt.good {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    box-shadow: 0 4px 0 #86efac;
+  }
+  .feedback {
+    margin-top: 16px;
+    min-height: 30px;
+    font-size: 19px;
+    font-weight: 900;
+    color: #15803d;
+  }
+  .shake { animation: shake 0.36s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    55% { transform: translateX(8px); }
+    80% { transform: translateX(-5px); }
+  }
+
+  .finish {
+    display: none;
+    width: 100%;
+    max-width: 820px;
+    background: #fff;
+    border: 4px solid #16a34a;
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(22,163,74,0.18);
+  }
+  .finish.show { display: block; }
+  .finish h2 { font-size: 30px; color: #15803d; margin-bottom: 10px; }
+  .finish p { font-size: 20px; font-weight: 700; color: #0f2942; margin-bottom: 18px; }
+  .again-btn {
+    background: #f97316;
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 13px 32px;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #c2410c;
+  }
+  .again-btn:active { transform: translateY(2px); }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="title">🚂 Time-Machine Seaside Train</div>
+    <div class="controls">
+      <div class="pill" id="score">⭐ 0 / 8</div>
+      <button type="button" class="btn-sm" id="sound">🔊 Sound on</button>
+    </div>
+  </div>
+
+  <div class="track-wrap">
+    <div class="track-rail" id="rail">
+      <div class="track-line"></div>
+      <div class="train-icon" id="train" style="left: 2%">🚂</div>
+    </div>
+    <div class="years">
+      <span>1926 · Past</span>
+      <span>1976 · 50 years ago</span>
+      <span>2026 · Now!</span>
+    </div>
+  </div>
+
+  <div class="ticket" id="ticket">
+    <div class="ticket-head">
+      <span class="badge" id="topic">Topic</span>
+      <span class="station-lbl" id="stationLbl">Station 1 of 8</span>
+    </div>
+    <div class="pic" id="pic">✈️</div>
+    <div class="sentence" id="sentence"></div>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div class="finish" id="finish">
+    <h2>🎉 All Aboard! You reached 2026!</h2>
+    <p id="finalMsg"></p>
+    <button type="button" class="again-btn" id="again">🚂 Ride Again</button>
+  </div>
+
+<script>
+const stations = [
+  { pic: "✈️", topic: "Past Simple negative", before: "100 years ago, people ", after: " go on holiday by plane.", opts: ["didn't", "don't", "wasn't"], ans: "didn't" },
+  { pic: "🕶️", topic: "Past Simple negative", before: "People ", after: " wear sunglasses in the water.", opts: ["didn't", "doesn't", "aren't"], ans: "didn't" },
+  { pic: "🚄", topic: "Comparatives", before: "A modern train is ", after: " than a steam train.", opts: ["faster", "fast", "fastest"], ans: "faster" },
+  { pic: "🏖️", topic: "Comparatives", before: "The seaside beach is ", after: " than the quiet park.", opts: ["more crowded", "crowdeder", "most crowded"], ans: "more crowded" },
+  { pic: "🍦", topic: "Superlatives", before: "Ice cream on the beach is the ", after: " holiday treat!", opts: ["best", "better", "good"], ans: "best" },
+  { pic: "🧺", topic: "Irregular verbs", before: "Many families ", after: " sandwiches in their picnic baskets.", opts: ["had", "have", "haved"], ans: "had" },
+  { pic: "🐴", topic: "Past Simple question", before: "", after: " children like going on donkey rides?", opts: ["Did", "Do", "Were"], ans: "Did" },
+  { pic: "🚗", topic: "Present Simple", before: "Today, many families ", after: " to the seaside by car.", opts: ["go", "went", "goes"], ans: "go" }
+];
+
+let cur = 0, stars = 0, missed = false, locked = false, soundOn = true;
+const ctx = () => new (window.AudioContext || window.webkitAudioContext)();
+
+function playTone(ok) {
+  if (!soundOn) return;
+  try {
+    const a = ctx(), o = a.createOscillator(), g = a.createGain();
+    o.type = ok ? "triangle" : "sawtooth";
+    o.frequency.setValueAtTime(ok ? 523 : 210, a.currentTime);
+    if (ok) o.frequency.exponentialRampToValueAtTime(784, a.currentTime + 0.16);
+    g.gain.setValueAtTime(0.14, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.24);
+    o.connect(g); g.connect(a.destination);
+    o.start(); o.stop(a.currentTime + 0.25);
+  } catch (e) {}
+}
+
+function buildRail() {
+  const rail = document.getElementById("rail");
+  rail.querySelectorAll(".station-dot").forEach(el => el.remove());
+  stations.forEach((_, i) => {
+    const d = document.createElement("div");
+    d.className = "station-dot" + (i < cur ? " done" : i === cur ? " active" : "");
+    d.textContent = i < cur ? "★" : String(i + 1);
+    rail.appendChild(d);
+  });
+  const pct = 2 + (cur / (stations.length - 1)) * 88;
+  document.getElementById("train").style.left = Math.min(90, pct) + "%";
+}
+
+function render() {
+  document.getElementById("score").textContent = "⭐ " + stars + " / " + stations.length;
+  buildRail();
+  if (cur >= stations.length) {
+    document.getElementById("ticket").style.display = "none";
+    document.getElementById("finish").classList.add("show");
+    document.getElementById("finalMsg").textContent = "You collected " + stars + " of " + stations.length + " golden stars on your first try!";
+    return;
+  }
+  document.getElementById("ticket").style.display = "block";
+  document.getElementById("finish").classList.remove("show");
+  const st = stations[cur];
+  missed = false;
+  locked = false;
+  document.getElementById("topic").textContent = st.topic;
+  document.getElementById("stationLbl").textContent = "Station " + (cur + 1) + " of " + stations.length;
+  document.getElementById("pic").textContent = st.pic;
+  document.getElementById("sentence").innerHTML = st.before + '<span class="blank" id="blank">&nbsp;</span>' + st.after;
+  document.getElementById("feedback").textContent = "";
+  const opts = document.getElementById("opts");
+  opts.innerHTML = "";
+  st.opts.slice().sort(() => Math.random() - 0.5).forEach(word => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.textContent = word;
+    b.onclick = () => pick(word, b);
+    opts.appendChild(b);
+  });
+}
+
+function pick(word, btn) {
+  if (locked) return;
+  const st = stations[cur];
+  if (word === st.ans) {
+    locked = true;
+    btn.classList.add("good");
+    document.getElementById("blank").textContent = word;
+    if (!missed) stars++;
+    document.getElementById("score").textContent = "⭐ " + stars + " / " + stations.length;
+    document.getElementById("feedback").textContent = missed ? "🚂 Great! Moving to the next station!" : "⭐ Choo-choo! First try!";
+    playTone(true);
+    setTimeout(() => { cur++; render(); }, 950);
+  } else {
+    missed = true;
+    btn.classList.add("bad");
+    const t = document.getElementById("ticket");
+    t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake");
+    document.getElementById("feedback").textContent = "Try another ticket!";
+    playTone(false);
+    setTimeout(() => btn.classList.remove("bad"), 500);
+  }
+}
+
+document.getElementById("sound").onclick = () => {
+  soundOn = !soundOn;
+  document.getElementById("sound").textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
+};
+document.getElementById("again").onclick = () => { cur = 0; stars = 0; render(); };
+render();
+</script>
+</body>
+</html>
