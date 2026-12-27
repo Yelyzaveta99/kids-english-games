@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Trapdoor Bridge: Past Negative & Superlatives</title>
+<style>
+  * { box-sizing: border-box; user-select: none; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; overflow: hidden; }
+  body {
+    background: linear-gradient(180deg, #1b6b59 0%, #2b9374 44%, #8bd17c 68%, #2176ae 68%, #155380 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .topbar {
+    width: 100%; max-width: 1120px; display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; z-index: 10;
+  }
+  .brand { font-size: 13px; font-weight: 800; color: rgba(255,255,255,0.88); background: rgba(15,45,35,0.38); padding: 4px 10px; border-radius: 999px; }
+  .hud { display: flex; gap: 10px; align-items: center; }
+  .pill, .btn-icon {
+    background: rgba(255,255,255,0.95); color: #22304a; font-weight: 800; font-size: 16px;
+    padding: 7px 14px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,0.16); border: none;
+  }
+  .btn-icon { cursor: pointer; transition: transform .12s; }
+  .btn-icon:hover { transform: scale(1.05); }
+
+  .stage {
+    flex: 1; width: 100%; max-width: 1060px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 6px 18px 18px;
+  }
+  .card {
+    background: rgba(255,253,245,0.97); border: 5px solid #d97706; border-radius: 28px;
+    box-shadow: 0 12px 32px rgba(10,35,30,0.28); padding: 22px 28px; width: 100%; max-width: 880px;
+    text-align: center;
+  }
+  h1 { margin: 0 0 8px; color: #1f2e4d; font-size: 33px; }
+  .sub { margin: 0 0 16px; color: #4a5a78; font-size: 18px; font-weight: 700; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
+  .round-btn {
+    border: 4px solid #d97706; background: #fff9ec; border-radius: 22px; padding: 18px 14px;
+    cursor: pointer; text-align: center; transition: transform .15s, box-shadow .15s;
+  }
+  .round-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(217,119,6,0.22); }
+  .round-btn.r2 { border-color: #128c82; background: #f0fbfa; }
+  .round-btn.r3 { border-color: #7846b4; background: #f9f4ff; }
+  .round-emoji { font-size: 40px; margin-bottom: 6px; }
+  .round-title { font-size: 19px; font-weight: 900; color: #1f2e4d; margin-bottom: 4px; }
+  .round-desc { font-size: 14px; font-weight: 700; color: #546380; }
+
+  /* Rope Bridge Progress */
+  .bridge-wrap {
+    display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 14px;
+    padding: 8px 12px; background: #e8f5f1; border-radius: 18px; border: 3px solid #9fd3c7;
+  }
+  .plank {
+    width: 58px; height: 32px; border-radius: 8px; background: #c58b4b; border: 3px solid #8a5a26;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #fff;
+    transition: all .25s;
+  }
+  .plank.active { background: #f59e0b; transform: scale(1.12); border-color: #b45309; }
+  .plank.done { background: #2ea44f; border-color: #1c7435; }
+  .temple { font-size: 28px; margin-left: 4px; }
+
+  .tag {
+    display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 800;
+    background: #fef3c7; color: #b45309; margin-bottom: 8px;
+  }
+  .prompt { font-size: 27px; font-weight: 900; color: #1f2e4d; margin: 6px 0 14px; line-height: 1.3; }
+  .hint-small { font-size: 17px; font-weight: 700; color: #5f6f8e; margin-top: -8px; margin-bottom: 12px; }
+
+  .stones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 10px 0 16px; }
+  .stone-btn {
+    border: 5px solid #b08968; background: #f7ede2; border-radius: 20px; padding: 20px 16px;
+    font-size: 22px; font-weight: 900; color: #22304a; cursor: pointer; transition: all .18s;
+    box-shadow: 0 6px 0 #8a5a26;
+  }
+  .stone-btn:hover { background: #fff6ea; transform: translateY(-2px); }
+  .stone-btn.selected { border-color: #f59e0b; background: #fef3c7; box-shadow: 0 6px 0 #b45309; }
+  .stone-btn.safe { border-color: #2ea44f; background: #e6faec; color: #166534; box-shadow: 0 6px 0 #1c7435; }
+  .stone-btn.trap { border-color: #dc2626; background: #fee2e2; color: #991b1b; opacity: 0.55; transform: translateY(8px) rotate(-2deg); box-shadow: none; }
+
+  .type-row { display: flex; justify-content: center; margin: 8px 0 14px; }
+  .ans-input {
+    font-size: 23px; font-weight: 800; color: #1f2e4d; padding: 12px 18px; border-radius: 16px;
+    border: 4px solid #128c82; width: 440px; max-width: 94%; text-align: center; outline: none; user-select: text;
+  }
+  .ans-input:focus { border-color: #d97706; box-shadow: 0 0 0 4px rgba(217,119,6,0.2); }
+
+  .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .btn {
+    border: none; border-radius: 16px; padding: 12px 22px; font-size: 18px; font-weight: 900;
+    cursor: pointer; transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,0,0,0.16); }
+  .btn-check { background: #128c82; color: #fff; }
+  .btn-oral { background: #7846b4; color: #fff; }
+  .btn-next { background: #d97706; color: #fff; }
+  .btn-yes { background: #2ea44f; color: #fff; }
+  .btn-no { background: #d9534f; color: #fff; }
+
+  .feedback { min-height: 34px; margin-top: 10px; font-size: 21px; font-weight: 900; }
+  .feedback.ok { color: #1b7f37; }
+  .feedback.bad { color: #c53030; }
+  .feedback.info { color: #1f2e4d; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 720px) {
+    .menu-grid, .stones { grid-template-columns: 1fr; }
+    .prompt { font-size: 21px; }
+    .plank { width: 38px; height: 26px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">MovaLand</div>
+    <div class="hud">
+      <div class="pill">⭐ <span id="starCount">0</span></div>
+      <button class="btn-icon" id="menuBtn">🏠 Menu</button>
+      <button class="btn-icon" id="soundBtn">🔊 Sound</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- MENU -->
+    <div class="card" id="menuView">
+      <h1>🌉 Trapdoor Bridge</h1>
+      <p class="sub">Step on the safe planks to cross the river! Pick a round.</p>
+      <div class="menu-grid">
+        <button class="round-btn r1" data-round="0">
+          <div class="round-emoji">🐊</div>
+          <div class="round-title">1. Safe Stone or Trap?</div>
+          <div class="round-desc">7 planks · Past Simple Negative</div>
+        </button>
+        <button class="round-btn r2" data-round="1">
+          <div class="round-emoji">🔄</div>
+          <div class="round-title">2. Make It Negative!</div>
+          <div class="round-desc">6 planks · Turn Past Simple into didn't</div>
+        </button>
+        <button class="round-btn r3" data-round="2">
+          <div class="round-emoji">🏔️</div>
+          <div class="round-title">3. Superlative Summit</div>
+          <div class="round-desc">6 planks · the -est / the most ...</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- PLAY -->
+    <div class="card hidden" id="playView">
+      <div class="bridge-wrap" id="bridgeBar"></div>
+      <div class="tag" id="tagText"></div>
+      <div class="prompt" id="promptText"></div>
+      <div class="hint-small hidden" id="hintText"></div>
+
+      <div class="stones hidden" id="stonesBox"></div>
+      <div class="type-row hidden" id="typeBox">
+        <input class="ans-input" id="ansInput" type="text" autocomplete="off" placeholder="Type your answer..." />
+      </div>
+
+      <div class="actions" id="mainActions">
+        <button class="btn btn-check" id="checkBtn">🔍 Check</button>
+        <button class="btn btn-oral" id="oralBtn">🗣️ Say it! Show answer</button>
+        <button class="btn btn-next hidden" id="nextBtn">Step forward ➡</button>
+      </div>
+
+      <div class="actions hidden" id="oralActions">
+        <button class="btn btn-yes" id="oralYesBtn">✔ I said it right!</button>
+        <button class="btn btn-no" id="oralNoBtn">✘ Not yet</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- FINISH -->
+    <div class="card hidden" id="finishView">
+      <h1>🏛️ You Crossed the Bridge!</h1>
+      <p class="sub" id="finishMsg"></p>
+      <div style="font-size:54px;margin:10px 0;">🏆 ⭐ 🌴</div>
+      <div class="actions">
+        <button class="btn btn-next" id="playAgainBtn">🔄 Play this round again</button>
+        <button class="btn btn-check" id="backMenuBtn">🏠 Choose another round</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const ROUNDS = [
+  {
+    name: "Safe Stone or Trap?",
+    mode: "trap",
+    items: [
+      { tag: "Past Simple Negative", q: "Which plank is safe?", opts: ["He didn't go to the beach.", "He didn't went to the beach."], ans: "He didn't go to the beach." },
+      { tag: "Past Simple Negative", q: "Which plank is safe?", opts: ["We didn't see any lions.", "We didn't saw any lions."], ans: "We didn't see any lions." },
+      { tag: "Past Simple Negative", q: "Which plank is safe?", opts: ["She didn't eat ice cream.", "She didn't ate ice cream."], ans: "She didn't eat ice cream." },
+      { tag: "Past Simple Negative", q: "Which plank is safe?", opts: ["They didn't play football.", "They didn't played football."], ans: "They didn't play football." },
+      { tag: "Past Simple Negative", q: "Which plank is safe?", opts: ["I didn't buy a raincoat.", "I didn't bought a raincoat."], ans: "I didn't buy a raincoat." },
+      { tag: "Past Simple Negative", q: "Which plank is safe?", opts: ["Ben didn't swim in the sea.", "Ben didn't swam in the sea."], ans: "Ben didn't swim in the sea." },
+      { tag: "Past Simple Negative", q: "Which plank is safe?", opts: ["Lucy didn't take her umbrella.", "Lucy didn't took her umbrella."], ans: "Lucy didn't take her umbrella." }
+    ]
+  },
+  {
+    name: "Make It Negative!",
+    mode: "type",
+    items: [
+      { tag: "Past Negative", q: "We went to Spain. → We ___ to Spain.", hint: "Type only the missing verb (didn't + base verb)", ans: ["didn't go", "did not go"] },
+      { tag: "Past Negative", q: "He ate a banana. → He ___ a banana.", hint: "didn't + base verb", ans: ["didn't eat", "did not eat"] },
+      { tag: "Past Negative", q: "She saw a dolphin. → She ___ a dolphin.", hint: "didn't + base verb", ans: ["didn't see", "did not see"] },
+      { tag: "Past Negative", q: "They watched TV. → They ___ TV.", hint: "didn't + base verb", ans: ["didn't watch", "did not watch"] },
+      { tag: "Past Negative", q: "I had a raincoat. → I ___ a raincoat.", hint: "didn't + base verb", ans: ["didn't have", "did not have"] },
+      { tag: "Past Negative", q: "Ben rode his bike. → Ben ___ his bike.", hint: "didn't + base verb", ans: ["didn't ride", "did not ride"] }
+    ]
+  },
+  {
+    name: "Superlative Summit",
+    mode: "type",
+    items: [
+      { tag: "Superlative", q: "Mount Everest is ___ mountain. (high)", hint: "Don't forget 'the'!", ans: ["the highest"] },
+      { tag: "Superlative", q: "August is ___ month of the year. (hot)", hint: "Double the 't' + the!", ans: ["the hottest"] },
+      { tag: "Superlative", q: "The blue whale is ___ animal. (big)", hint: "Double the 'g' + the!", ans: ["the biggest"] },
+      { tag: "Superlative", q: "Summer holiday is ___ time! (good)", hint: "Irregular superlative!", ans: ["the best"] },
+      { tag: "Superlative", q: "A thunderstorm is ___ weather for a picnic. (bad)", hint: "Irregular superlative!", ans: ["the worst"] },
+      { tag: "Superlative", q: "This adventure is ___ trip ever! (exciting)", hint: "Long adjective: the most ...", ans: ["the most exciting"] }
+    ]
+  }
+];
+
+let soundOn = true, roundIdx = 0, itemIdx = 0, stars = 0, roundStars = 0;
+let firstTry = true, solved = false, selectedOpt = null;
+let ctx = null;
+
+function beep(freq, dur, type='sine') {
+  if (!soundOn) return;
+  try {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+const sfxClick = () => beep(500, 0.06, 'triangle');
+const sfxOk = () => { beep(600, 0.1); setTimeout(()=>beep(900, 0.16), 90); };
+const sfxSplash = () => { beep(240, 0.12, 'sawtooth'); setTimeout(()=>beep(150, 0.18, 'sawtooth'), 80); };
+const sfxWin = () => { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,0.16), i*100)); };
+
+const $ = id => document.getElementById(id);
+function showView(name) { ['menuView','playView','finishView'].forEach(v => $(v).classList.toggle('hidden', v !== name)); }
+function shuffle(a) { const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
+function norm(s) { return s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[’‘]/g,"'"); }
+
+function startRound(idx) { sfxClick(); roundIdx = idx; itemIdx = 0; roundStars = 0; showView('playView'); renderItem(); }
+
+function renderBridge() {
+  const n = ROUNDS[roundIdx].items.length;
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const cls = i < itemIdx ? 'done' : (i === itemIdx ? 'active' : '');
+    const icon = i < itemIdx ? '✔' : (i === itemIdx ? '🧭' : (i + 1));
+    h += '<div class="plank ' + cls + '">' + icon + '</div>';
+  }
+  h += '<span class="temple">🏛️</span>';
+  $('bridgeBar').innerHTML = h;
+}
+
+function renderItem() {
+  const round = ROUNDS[roundIdx];
+  const item = round.items[itemIdx];
+  firstTry = true; solved = false; selectedOpt = null;
+  renderBridge();
+  $('tagText').textContent = round.name + ' · Plank ' + (itemIdx + 1) + ' of ' + round.items.length;
+  $('promptText').textContent = item.q;
+  $('feedback').textContent = ''; $('feedback').className = 'feedback';
+  $('nextBtn').classList.add('hidden');
+  $('oralActions').classList.add('hidden');
+  $('mainActions').classList.remove('hidden');
+
+  if (round.mode === 'trap') {
+    $('hintText').classList.add('hidden');
+    $('typeBox').classList.add('hidden');
+    $('stonesBox').classList.remove('hidden');
+    const opts = shuffle(item.opts);
+    $('stonesBox').innerHTML = opts.map(o =>
+      '<button class="stone-btn" data-opt="' + o.replace(/"/g,'&quot;') + '">' + o + '</button>'
+    ).join('');
+    $('stonesBox').querySelectorAll('.stone-btn').forEach(btn => {
+      btn.onclick = () => {
+        if (solved) return;
+        sfxClick();
+        selectedOpt = btn.dataset.opt;
+        $('stonesBox').querySelectorAll('.stone-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      };
+    });
+  } else {
+    $('stonesBox').classList.add('hidden');
+    $('typeBox').classList.remove('hidden');
+    $('hintText').textContent = item.hint || '';
+    $('hintText').classList.toggle('hidden', !item.hint);
+    $('ansInput').value = ''; $('ansInput').disabled = false;
+    setTimeout(() => $('ansInput').focus(), 50);
+  }
+}
+
+function markSolved(earnedStar, msg) {
+  solved = true;
+  if (earnedStar) {
+    stars++; roundStars++;
+    $('starCount').textContent = stars;
+    $('feedback').textContent = '⭐ ' + msg; $('feedback').className = 'feedback ok';
+    sfxOk();
+  } else {
+    $('feedback').textContent = '✔ ' + msg; $('feedback').className = 'feedback info';
+    sfxClick();
+  }
+  $('oralActions').classList.add('hidden');
+  $('mainActions').classList.remove('hidden');
+  $('nextBtn').classList.remove('hidden');
+  $('nextBtn').textContent = itemIdx === ROUNDS[roundIdx].items.length - 1 ? 'Reach the Temple! 🏛️' : 'Step forward ➡';
+}
+
+$('checkBtn').onclick = () => {
+  const round = ROUNDS[roundIdx];
+  const item = round.items[itemIdx];
+  if (solved) { $('nextBtn').click(); return; }
+
+  if (round.mode === 'trap') {
+    if (!selectedOpt) {
+      $('feedback').textContent = 'Tap a plank first, or click "Say it! Show answer".';
+      $('feedback').className = 'feedback info'; sfxClick(); return;
+    }
+    const btns = Array.from($('stonesBox').querySelectorAll('.stone-btn'));
+    const chosen = btns.find(b => b.dataset.opt === selectedOpt);
+    if (selectedOpt === item.ans) {
+      chosen.classList.remove('selected'); chosen.classList.add('safe');
+      markSolved(firstTry, firstTry ? 'Safe plank! First-try star!' : 'Safe plank! Step across!');
+    } else {
+      firstTry = false;
+      chosen.classList.remove('selected'); chosen.classList.add('trap');
+      $('feedback').textContent = '💦 Splash! That was a trapdoor — try the other plank!';
+      $('feedback').className = 'feedback bad'; sfxSplash();
+    }
+  } else {
+    const val = norm($('ansInput').value);
+    if (!val) {
+      $('feedback').textContent = 'Type your answer, or click "Say it! Show answer".';
+      $('feedback').className = 'feedback info'; sfxClick(); return;
+    }
+    if (item.ans.map(norm).includes(val)) {
+      $('ansInput').disabled = true;
+      markSolved(firstTry, firstTry ? 'Safe plank! "' + item.ans[0] + '" — first-try star!' : 'Correct! "' + item.ans[0] + '"');
+    } else {
+      firstTry = false;
+      $('feedback').textContent = '💦 Careful! Try again, or click "Say it! Show answer".';
+      $('feedback').className = 'feedback bad'; sfxSplash();
+    }
+  }
+};
+
+$('oralBtn').onclick = () => {
+  if (solved) return;
+  sfxClick();
+  const round = ROUNDS[roundIdx];
+  const item = round.items[itemIdx];
+  const ansText = Array.isArray(item.ans) ? item.ans[0] : item.ans;
+  $('feedback').textContent = 'Answer: ' + ansText; $('feedback').className = 'feedback info';
+  if (round.mode === 'trap') {
+    $('stonesBox').querySelectorAll('.stone-btn').forEach(b => { if (b.dataset.opt === ansText) b.classList.add('safe'); });
+  } else {
+    $('ansInput').value = ansText; $('ansInput').disabled = true;
+  }
+  $('mainActions').classList.add('hidden');
+  $('oralActions').classList.remove('hidden');
+};
+
+$('oralYesBtn').onclick = () => markSolved(firstTry, firstTry ? 'Great speaking! First-try star!' : 'Nice job!');
+$('oralNoBtn').onclick = () => markSolved(false, 'Good practice! Let’s try the next plank.');
+
+$('nextBtn').onclick = () => {
+  sfxClick();
+  itemIdx++;
+  if (itemIdx >= ROUNDS[roundIdx].items.length) {
+    sfxWin();
+    const total = ROUNDS[roundIdx].items.length;
+    $('finishMsg').textContent = 'You crossed all ' + total + ' planks in ' + ROUNDS[roundIdx].name + ' and earned ' + roundStars + ' / ' + total + ' ⭐!';
+    showView('finishView');
+  } else { renderItem(); }
+};
+
+$('ansInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('checkBtn').click(); });
+document.querySelectorAll('.round-btn').forEach(b => { b.onclick = () => startRound(Number(b.dataset.round)); });
+$('menuBtn').onclick = () => { sfxClick(); showView('menuView'); };
+$('backMenuBtn').onclick = () => { sfxClick(); showView('menuView'); };
+$('playAgainBtn').onclick = () => startRound(roundIdx);
+$('soundBtn').onclick = () => { soundOn = !soundOn; $('soundBtn').textContent = soundOn ? '🔊 Sound' : '🔇 Muted'; if (soundOn) sfxClick(); };
+</script>
+</body>
+</html>
