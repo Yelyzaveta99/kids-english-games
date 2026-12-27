@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seaside Postcard Album</title>
+<style>
+  :root { --ink:#12324a; --teal:#0e7490; --gold:#f59e0b; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 42%, #fef3c7 100%);
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 18px 6px;
+  }
+  h1 { margin: 0; font-size: clamp(22px, 3.4vw, 36px); color: #0c4a6e; }
+  .sub { margin: 2px 0 0; font-size: 16px; color: #155e75; }
+  button { font: inherit; cursor: pointer; }
+  #sound {
+    border: 3px solid #0e7490; background: #fff; border-radius: 999px;
+    padding: 8px 14px; font-weight: 700; color: #0e7490;
+  }
+  .stars { font-size: 22px; font-weight: 800; color: #b45309; }
+  main { padding: 8px 16px 24px; }
+  .album {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #fffdf7;
+    border: 4px solid #f59e0b;
+    border-radius: 18px;
+    min-height: 250px;
+    padding: 12px;
+    box-shadow: 0 8px 0 rgba(14, 116, 144, .18);
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .card.done { border-color: #16a34a; background: #f0fdf4; }
+  .card.shake { animation: shake .35s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .pic { font-size: 42px; text-align: center; line-height: 1.1; }
+  .topic {
+    align-self: center; margin: 4px 0 8px;
+    background: #e0f2fe; color: #075985;
+    border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700;
+  }
+  .sentence { font-size: 18px; font-weight: 700; text-align: center; min-height: 52px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .opt {
+    border: 3px solid #0e7490; background: #ecfeff; color: #0c4a6e;
+    border-radius: 12px; padding: 8px 6px; font-weight: 800; font-size: 18px;
+  }
+  .opt:hover { background: #cffafe; }
+  .opt.bad { background: #fee2e2; border-color: #ef4444; }
+  .stamp {
+    position: absolute; right: 8px; top: 8px;
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 3px dashed #16a34a; color: #15803d;
+    display: none; align-items: center; justify-content: center;
+    font-size: 28px; background: #dcfce7; transform: rotate(-12deg);
+  }
+  .card.done .stamp { display: flex; }
+  .card.done .opt { display: none; }
+  .answer { display: none; text-align: center; font-weight: 800; color: #166534; margin-top: 8px; }
+  .card.done .answer { display: block; }
+  #finish {
+    display: none; max-width: 720px; margin: 18px auto 0;
+    background: #fff; border: 5px solid #f59e0b; border-radius: 22px;
+    padding: 18px; text-align: center;
+  }
+  #finish.show { display: block; }
+  #finish h2 { margin: 0 0 6px; color: #0c4a6e; }
+  #again {
+    margin-top: 10px; border: 0; background: #0e7490; color: white;
+    border-radius: 999px; padding: 10px 22px; font-weight: 800;
+  }
+  .brand { text-align: right; font-size: 12px; color: #64748b; padding: 0 16px 10px; }
+  @media (max-width: 900px) { .album { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .album { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Seaside Postcard Album</h1>
+    <p class="sub">Choose the right words. Stick a stamp on every postcard!</p>
+  </div>
+  <div style="text-align:right">
+    <div class="stars" id="score">⭐ 0 / 8</div>
+    <button id="sound" type="button">🔊 Sound on</button>
+  </div>
+</header>
+<main>
+  <div class="album" id="album"></div>
+  <div id="finish">
+    <h2>Album complete!</h2>
+    <p>You chose the right words on every postcard. Great revision!</p>
+    <button id="again" type="button">Play again</button>
+  </div>
+</main>
+<div class="brand">MovaLand</div>
+<script>
+const items = [
+  {pic:"🎲", topic:"Present Simple", before:"Liam ", after:" board games on rainy days.", opts:["plays","play"], ans:"plays"},
+  {pic:"🎵", topic:"Present Simple", before:"", after:" Liam like music?", opts:["Does","Do"], ans:"Does"},
+  {pic:"⛈️", topic:"Comparatives", before:"A thunderstorm is ", after:" than rain.", opts:["louder","loudest"], ans:"louder"},
+  {pic:"🏆", topic:"Superlatives", before:"It was the ", after:" holiday of the year.", opts:["best","better"], ans:"best"},
+  {pic:"✈️", topic:"Past Simple", before:"They ", after:" to Florida.", opts:["went","go"], ans:"went"},
+  {pic:"🏊", topic:"Past Simple negative", before:"Liam ", after:" swimming.", opts:["didn't go","doesn't went"], ans:"didn't go"},
+  {pic:"⚡", topic:"Irregular verbs", before:"Liam ", after:" a big thunderstorm.", opts:["saw","see"], ans:"saw"},
+  {pic:"❓", topic:"Past Simple questions", before:"", after:" they have fun inside?", opts:["Did","Do"], ans:"Did"}
+];
+
+let soundOn = true;
+let stars = 0;
+const album = document.getElementById("album");
+const score = document.getElementById("score");
+const finish = document.getElementById("finish");
+
+function beep(ok) {
+  if (!soundOn) return;
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  o.frequency.value = ok ? 740 : 180;
+  g.gain.value = 0.06;
+  o.start();
+  setTimeout(() => { o.stop(); ctx.close(); }, ok ? 180 : 220);
+}
+
+function render() {
+  album.innerHTML = "";
+  stars = 0;
+  score.textContent = "⭐ 0 / 8";
+  finish.classList.remove("show");
+  items.forEach((it, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = '<div class="stamp">★</div><div class="pic">' + it.pic + '</div>' +
+      '<div class="topic">' + it.topic + '</div>' +
+      '<div class="sentence">' + it.before + '___' + it.after + '</div>' +
+      '<div class="opts"></div>' +
+      '<div class="answer"></div>';
+    const opts = card.querySelector(".opts");
+    const order = it.opts.slice().sort(() => Math.random() - 0.5);
+    order.forEach(word => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.textContent = word;
+      b.addEventListener("click", () => choose(card, it, word, b));
+      opts.appendChild(b);
+    });
+    album.appendChild(card);
+  });
+}
+
+function choose(card, it, word, btn) {
+  if (card.classList.contains("done")) return;
+  if (word === it.ans) {
+    const first = !card.dataset.miss;
+    card.classList.add("done");
+    card.querySelector(".sentence").textContent = it.before + it.ans + it.after;
+    card.querySelector(".answer").textContent = first ? "⭐ Great!" : "Well done!";
+    if (first) stars++;
+    score.textContent = "⭐ " + stars + " / 8";
+    beep(true);
+    if (document.querySelectorAll(".card.done").length === items.length) {
+      finish.classList.add("show");
+    }
+  } else {
+    card.dataset.miss = "1";
+    btn.classList.add("bad");
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+    beep(false);
+    setTimeout(() => btn.classList.remove("bad"), 500);
+  }
+}
+
+document.getElementById("sound").addEventListener("click", () => {
+  soundOn = !soundOn;
+  document.getElementById("sound").textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
+});
+document.getElementById("again").addEventListener("click", render);
+render();
+</script>
+</body>
+</html>
