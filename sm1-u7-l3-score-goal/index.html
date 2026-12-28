@@ -213,35 +213,16 @@ $("sound").onclick=()=>{muted=!muted;$("sound").textContent=muted?"🔇":"🔊";
 rounds.forEach(r=>{
  const set=new Set();
  r.names.forEach(n=>{
-  const variants=[n,...r.colours.map(c=>c+" "+n)];
-  variants.forEach(p=>{
+  [n,...r.colours.map(c=>c+" "+n)].forEach(p=>{
    if(r.plural){
-    const articles=["","some ","the ","my ","these ","those "];
-    if(r.count>1)articles.push(r.count===2?"two ":"three ");
-    articles.forEach(a=>{
-     ["these are ","they are ","those are ","there are ","here are "].forEach(pre=>set.add(pre+a+p));
-    });
-    if(r.pair){
-     ["this is a pair of ","it is a pair of ","that is a pair of ","there is a pair of "].forEach(pre=>set.add(pre+p));
-    }
+    ["these are ","they are "].forEach(pre=>set.add(pre+p));
    }else{
-    ["a ","the ","my "].forEach(a=>{
-     ["this is ","it is ","that is ","there is ","here is "].forEach(pre=>set.add(pre+a+p));
-    });
+    const article=/^[aeiou]/i.test(p)?"an ":"a ";
+    ["this is ","it is "].forEach(pre=>set.add(pre+article+p));
    }
   });
  });
  r.show=(r.plural?"These are ":"This is a ")+r.name+".";
- if(KIND==="dress"){
-  [...set].forEach(s=>{
-   set.add(s+". You look good!");
-   set.add(s+". You look good like that!");
-  });
- }
- [...set].forEach(s=>{
-   const fixed=s.replace(/\ba ([aeiou])/g,'an $1');
-   if(fixed!==s){set.delete(s);set.add(fixed);}
-  });
  r.ok=[...set].map(norm);
 });
 
