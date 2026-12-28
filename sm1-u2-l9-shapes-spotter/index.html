@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=1280,initial-scale=1'>
+<title>Shape Detective Spotlight!</title><style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;}
+html,body{width:100vw;height:100vh;overflow:hidden;background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#334155 100%);display:flex;flex-direction:column;color:#fff;}
+.top{height:64px;background:rgba(255,255,255,0.95);border-bottom:3px solid #fde047;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#0f172a;z-index:10;}
+.brand{font-size:24px;font-weight:900;color:#b45309;}.lvls{display:flex;gap:8px;}
+.lbtn{border:none;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer;background:#fef3c7;color:#b45309;}
+.lbtn.active{background:#d97706;color:#fff;}
+.ctrls{display:flex;align-items:center;gap:8px;}
+.ibtn{border:none;background:#f1f5f9;color:#334155;height:40px;padding:0 13px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;}
+.ibtn.active{background:#fef08a;color:#854d0e;}
+.score{background:#fef08a;color:#854d0e;border:2px solid #facc15;border-radius:999px;padding:6px 16px;font-size:18px;font-weight:900;}
+.tdisp{display:none;align-items:center;background:#fee2e2;color:#b91c1c;border-radius:999px;padding:6px 14px;font-size:16px;font-weight:900;}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 28px;gap:14px;}
+.prompt{font-size:26px;font-weight:900;color:#fef08a;}
+.lens{width:460px;height:310px;border-radius:40px;background:#020617;border:8px solid #facc15;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 50px rgba(250,204,21,0.22);transition:background .35s;}
+.lens.lit{background:#fffbeb;box-shadow:0 0 70px rgba(250,204,21,0.55);}
+.lens.dark svg{filter:brightness(0) invert(0.16);}
+.ans{background:#ecfdf5;border:3px solid #10b981;color:#047857;padding:10px 28px;border-radius:18px;font-size:26px;font-weight:900;display:none;}
+.btns{display:flex;gap:14px;}
+.btn{border:none;padding:13px 28px;border-radius:18px;font-size:20px;font-weight:900;cursor:pointer;color:#fff;}
+.btn-lit{background:#f59e0b;color:#451a03;}.btn-chk{background:#6366f1;}.btn-ok{background:#10b981;}.btn-no{background:#f43f5e;}
+.wm{position:fixed;bottom:10px;right:16px;font-size:14px;font-weight:800;color:rgba(255,255,255,0.4);pointer-events:none;}
+</style></head><body>
+<div class='top'><div class='brand'>🔦 Shape Detective Spotlight!</div><div class='lvls' id='lvls'></div><div class='ctrls'><span class='tdisp' id='tdisp'>⏱ 20s</span><button class='ibtn' id='tbtn'>⏱</button><button class='ibtn' id='sbtn'>🔊</button><div class='score' id='score'>⭐ 0</div></div></div>
+<div class='main'><div class='prompt' id='prompt'>What shape is hiding?</div><div class='lens dark' id='lens'></div><div class='ans' id='ans'></div>
+<div class='btns'><button class='btn btn-lit' id='blit'>🔦 Shine Light!</button><button class='btn btn-chk' id='bchk' style='display:none'>🔍 Check</button><button class='btn btn-ok' id='bok' style='display:none'>✔ Got it!</button><button class='btn btn-no' id='bno' style='display:none'>✘ Not this time</button></div></div>
+<div class='wm'>MovaLand</div><script>
+const DATA = {"levels":[{"name":"1. Name the Shape","cards":[{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"150,39 67.91999999999999,179.6 232.08,179.6\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"What shape is hiding?","ans":"It's a triangle!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"115\" r=\"76\" fill=\"#f97316\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"What shape is hiding?","ans":"It's a circle!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"74\" y=\"39\" width=\"152\" height=\"152\" fill=\"#3b82f6\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"What shape is hiding?","ans":"It's a square!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"47.39999999999999\" y=\"58\" width=\"205.20000000000002\" height=\"114\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"What shape is hiding?","ans":"It's a rectangle!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"150,29.879999999999995 212.32,101.32 150,200.12 87.68,101.32\" fill=\"#facc15\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"What shape is hiding?","ans":"It's a kite!"}]},{"name":"2. Colour + Shape","cards":[{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"150,39 67.91999999999999,179.6 232.08,179.6\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"Shine the light! Say colour + shape!","ans":"It's a green triangle!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"115\" r=\"76\" fill=\"#f97316\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"Shine the light! Say colour + shape!","ans":"It's an orange circle!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"74\" y=\"39\" width=\"152\" height=\"152\" fill=\"#eab308\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"Shine the light! Say colour + shape!","ans":"It's a yellow square!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"47.39999999999999\" y=\"58\" width=\"205.20000000000002\" height=\"114\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"Shine the light! Say colour + shape!","ans":"It's a red rectangle!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"150,29.879999999999995 212.32,101.32 150,200.12 87.68,101.32\" fill=\"#a855f7\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"Shine the light! Say colour + shape!","ans":"It's a purple kite!"}]},{"name":"3. Count the Shapes","cards":[{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"58,77 16.959999999999994,147.3 99.04,147.3\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"5\"/><polygon points=\"150,77 108.96,147.3 191.04000000000002,147.3\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"5\"/><polygon points=\"242,77 200.95999999999998,147.3 283.04,147.3\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"How many shapes? Count and say!","ans":"Three green triangles!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"90\" cy=\"115\" r=\"48\" fill=\"#3b82f6\" stroke=\"#1e293b\" stroke-width=\"5\"/><circle cx=\"210\" cy=\"115\" r=\"48\" fill=\"#3b82f6\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"How many shapes? Count and say!","ans":"Two blue circles!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"17\" y=\"87\" width=\"56\" height=\"56\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"5\"/><rect x=\"87\" y=\"87\" width=\"56\" height=\"56\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"5\"/><rect x=\"157\" y=\"87\" width=\"56\" height=\"56\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"5\"/><rect x=\"227\" y=\"87\" width=\"56\" height=\"56\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"How many shapes? Count and say!","ans":"Four yellow squares!"},{"svg":"<svg viewBox=\"0 0 300 230\" width=\"290\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"25.19999999999999\" y=\"79\" width=\"129.60000000000002\" height=\"72\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"5\"/><rect x=\"145.2\" y=\"79\" width=\"129.60000000000002\" height=\"72\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"5\"/></svg>","prompt":"How many shapes? Count and say!","ans":"Two red rectangles!"}]}]};
+const SFX = (() => {
+  let ctx = null, muted = false;
+  function getCtx(){ if(!ctx) ctx = new (window.AudioContext||window.webkitAudioContext)(); return ctx; }
+  function tone(freq, dur, type='sine', vol=0.14, delay=0){
+    if(muted) return;
+    try{ const c=getCtx(), o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.value=freq;
+      g.gain.setValueAtTime(vol, c.currentTime+delay); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+delay+dur);
+      o.connect(g); g.connect(c.destination); o.start(c.currentTime+delay); o.stop(c.currentTime+delay+dur); }catch(e){}
+  }
+  return {
+    click(){ tone(520,0.07,'triangle',0.12); },
+    flip(){ tone(640,0.09,'sine',0.11); tone(820,0.08,'sine',0.09,0.05); },
+    good(){ tone(523,0.12,'triangle',0.15,0); tone(659,0.12,'triangle',0.15,0.1); tone(784,0.22,'triangle',0.16,0.2); },
+    bad(){ tone(260,0.16,'sawtooth',0.09,0); tone(210,0.22,'sawtooth',0.08,0.14); },
+    win(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.22,'triangle',0.15,i*0.11)); },
+    toggle(){ muted=!muted; return muted; }
+  };
+})();
+let timerOn=false, timerSec=0, timerIv=null;
+function toggleTimer(btn, disp){
+  SFX.click(); timerOn=!timerOn; btn.classList.toggle('active', timerOn);
+  disp.style.display = timerOn ? 'inline-flex' : 'none';
+  if(timerOn){ resetTimer(disp); } else { clearInterval(timerIv); }
+}
+function resetTimer(disp){
+  clearInterval(timerIv); if(!timerOn) return;
+  timerSec=20; disp.textContent = '⏱ ' + timerSec + 's';
+  timerIv=setInterval(()=>{ timerSec--; disp.textContent = '⏱ ' + Math.max(0,timerSec) + 's'; if(timerSec<=0){ clearInterval(timerIv); SFX.bad(); } },1000);
+}
+let curL=0, idx=0, stars=0;
+const lvlsEl=document.getElementById('lvls'), promptEl=document.getElementById('prompt'), lensEl=document.getElementById('lens'), ansEl=document.getElementById('ans'), blit=document.getElementById('blit'), bchk=document.getElementById('bchk'), bok=document.getElementById('bok'), bno=document.getElementById('bno'), scoreEl=document.getElementById('score'), tdisp=document.getElementById('tdisp');
+DATA.levels.forEach((l,i)=>{ const b=document.createElement('button'); b.className='lbtn'; b.textContent=l.name; b.onclick=()=>{ SFX.click(); startLvl(i); }; lvlsEl.appendChild(b); });
+document.getElementById('tbtn').onclick=e=>toggleTimer(e.currentTarget, tdisp);
+document.getElementById('sbtn').onclick=e=>{ const m=SFX.toggle(); e.currentTarget.textContent=m?'🔇':'🔊'; };
+function startLvl(l){ curL=l; idx=0; [...lvlsEl.children].forEach((b,i)=>b.classList.toggle('active', i===l)); showCard(); }
+function showCard(){ const L=DATA.levels[curL]; if(idx>=L.cards.length){ SFX.win(); promptEl.textContent='🏆 Super Detective! Level complete! ⭐ '+stars; blit.style.display='none'; bchk.style.display='none'; bok.style.display='none'; bno.style.display='none'; return; } const c=L.cards[idx]; promptEl.textContent='Case '+(idx+1)+' / '+L.cards.length+': '+c.prompt; lensEl.innerHTML=c.svg; lensEl.className='lens dark'; ansEl.textContent=c.ans; ansEl.style.display='none'; blit.style.display='inline-block'; bchk.style.display='none'; bok.style.display='none'; bno.style.display='none'; resetTimer(tdisp); }
+blit.onclick=()=>{ SFX.flip(); lensEl.className='lens lit'; blit.style.display='none'; bchk.style.display='inline-block'; };
+bchk.onclick=()=>{ SFX.click(); ansEl.style.display='block'; bchk.style.display='none'; bok.style.display='inline-block'; bno.style.display='inline-block'; };
+function nextC(ok){ if(ok){ SFX.good(); stars++; scoreEl.textContent='⭐ '+stars; } else { SFX.bad(); } idx++; showCard(); }
+bok.onclick=()=>nextC(true); bno.onclick=()=>nextC(false);
+startLvl(0);</script></body></html>
