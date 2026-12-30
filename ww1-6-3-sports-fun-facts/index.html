@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="game-version" content="no-answer-emojis-20261230">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Sports Fun Facts Challenge</title>
@@ -81,6 +82,8 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',system-u
 .card.drag{cursor:grab;touch-action:none}
 .card.dragging{opacity:.4}
 .ghost{position:fixed;z-index:999;pointer-events:none;opacity:.9;transform:scale(1.05)}
+#opts2 .card .ct{font-size:clamp(24px,3.2vw,42px);font-weight:800;text-align:center;overflow-wrap:anywhere}
+#opts2 .card{display:flex;align-items:center;justify-content:center;min-height:100px}
 </style>
 </head>
 <body>
@@ -137,18 +140,18 @@ const LEVELS = [
   {name:'Round 3', sub:'was / were in the past', icon:'⏳', task:'Choose was or were!'},
 ];
 const ITEMS = [
-  {l:0, who:'🏟️ places to play sport', q:'We swim in a swimming ___.', a:'pool', o:[['🏊','pool'],['🎾','court'],['🏃','track']]},
-  {l:0, who:'🏟️ places to play sport', q:'Runners train on a running ___.', a:'track', o:[['🏃','track'],['🏊','pool'],['⚽','field']]},
-  {l:0, who:'🏟️ places to play sport', q:'Tennis players play on a tennis ___.', a:'court', o:[['🎾','court'],['🏊','pool'],['🏃','track']]},
-  {l:0, who:'🏟️ places to play sport', q:'Football players play on a football ___.', a:'field', o:[['⚽','field'],['🏊','pool'],['🏀','court']]},
-  {l:1, who:'🦅 sports fun facts', q:'Rufus the hawk keeps ___ away from the tennis courts at Wimbledon.', a:'pigeons', o:[['🐦','pigeons'],['🐱','cats'],['🐶','dogs']]},
-  {l:1, who:'🦅 sports fun facts', q:'In early basketball, there were ___ players in each team.', a:'nine', o:[['9️⃣','nine'],['5️⃣','five'],['7️⃣','seven']]},
-  {l:1, who:'🦅 sports fun facts', q:'The early basketball baskets had no ___ at the bottom.', a:'hole', o:[['🕳️','hole'],['🥅','net'],['🏀','ball']]},
-  {l:1, who:'🦅 sports fun facts', q:'Cycle ball players can only move the ball with their ___.', a:'bikes', o:[['🚲','bikes'],['✋','hands'],['🦶','feet']]},
-  {l:2, who:'⏳ was / were', q:'Before Rufus, there ___ Hamish, another hawk.', a:'was', o:[['✅','was'],['👥','were']]},
-  {l:2, who:'⏳ was / were', q:'There ___ nine players in each team.', a:'were', o:[['👥','were'],['✅','was']]},
-  {l:2, who:'⏳ was / were', q:'The basketball court ___ about half the size of today’s courts.', a:'was', o:[['✅','was'],['👥','were']]},
-  {l:2, who:'⏳ was / were', q:'The baskets ___ real baskets.', a:'were', o:[['👥','were'],['✅','was']]},
+  {l:0, who:'🏟️ places to play sport', q:'We swim in a swimming ___.', a:'pool', o:[['','pool'],['','court'],['','track']]},
+  {l:0, who:'🏟️ places to play sport', q:'Runners train on a running ___.', a:'track', o:[['','track'],['','pool'],['','field']]},
+  {l:0, who:'🏟️ places to play sport', q:'Tennis players play on a tennis ___.', a:'court', o:[['','court'],['','pool'],['','track']]},
+  {l:0, who:'🏟️ places to play sport', q:'Football players play on a football ___.', a:'field', o:[['','field'],['','pool'],['','court']]},
+  {l:1, who:'🦅 sports fun facts', q:'Rufus the hawk keeps ___ away from the tennis courts at Wimbledon.', a:'pigeons', o:[['','pigeons'],['','cats'],['','dogs']]},
+  {l:1, who:'🦅 sports fun facts', q:'In early basketball, there were ___ players in each team.', a:'nine', o:[['','nine'],['','five'],['','seven']]},
+  {l:1, who:'🦅 sports fun facts', q:'The early basketball baskets had no ___ at the bottom.', a:'hole', o:[['','hole'],['','net'],['','ball']]},
+  {l:1, who:'🦅 sports fun facts', q:'Cycle ball players can only move the ball with their ___.', a:'bikes', o:[['','bikes'],['','hands'],['','feet']]},
+  {l:2, who:'⏳ was / were', q:'Before Rufus, there ___ Hamish, another hawk.', a:'was', o:[['','was'],['','were']]},
+  {l:2, who:'⏳ was / were', q:'There ___ nine players in each team.', a:'were', o:[['','were'],['','was']]},
+  {l:2, who:'⏳ was / were', q:'The basketball court ___ about half the size of today’s courts.', a:'was', o:[['','was'],['','were']]},
+  {l:2, who:'⏳ was / were', q:'The baskets ___ real baskets.', a:'were', o:[['','were'],['','was']]},
 ];
 let idx = 0, score = 0, muted = false, solved = new Set(), actx = null, locked = false;
 function beep(freq,dur,type='sine',vol=0.12){
@@ -190,7 +193,7 @@ function startRound(i){
   o.style.gridTemplateColumns='repeat('+it.o.length+',1fr)';
   it.o.slice().sort(()=>Math.random()-.5).forEach(([ic,t])=>{
     const b=document.createElement('div'); b.className='card'; b.dataset.t=t;
-    b.innerHTML='<div class="ci">'+ic+'</div><div class="ct">'+t+'</div>';
+    b.innerHTML=(ic?'<div class="ci">'+ic+'</div>':'')+'<div class="ct">'+t+'</div>';
     b.onclick=()=>pick(b,t,it,i);
     o.appendChild(b);
   });
